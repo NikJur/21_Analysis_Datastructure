@@ -1,27 +1,41 @@
 import os
-from tqdm import tqdm
 from concurrent.futures import ProcessPoolExecutor
+from tqdm import tqdm
+import Checksum
 
 # Globals
 root_directory = "./"
 
 def process_file(file_path):
     # Replace this with your specific action
-    print("Processing:", file_path, flush=True)
+    print("Processing:", file_path)
+    # Compute and store checksum
+    checksum = Checksum.compute_checksum_CRC32(file_path)
+    Checksum.store_checksum(file_path, checksum)
 
 def traverse_directory_tree_parallel(root_path):
     file_list = []
     for root, dirs, files in os.walk(root_path):
         for file in files:
             file_path = os.path.join(root, file)
-            if file_path.endswith(".tpr"):
+            if file_path.endswith(".xtc") and "_noWater.xtc" not in file_path:
                 file_list.append(file_path)
 
     cpu_avail = os.cpu_count() or 1
-    with ProcessPoolExecutor(max_workers=cpu_avail) as executor, tqdm(total=len(file_list), desc="Processing Files") as pbar:
+    print(f"Maximum available cpu used: {cpu_avail}")
+
+    existing_checksums = Checksum.load_checksums()
+
+    with ProcessPoolExecutor(max_workers=4) as executor, tqdm(total=len(file_list), desc="Processing Files", colour='yellow') as pbar:
+        futures = []
         for file_path in file_list:
-            executor.submit(process_file, file_path)
-            pbar.update(1)
+            if file_path not in existing_checksums or existing_checksums[file_path] != compute_checksum(file_path):
+                # Process the file only if it hasn't been processed or has changed
+                future = executor.submit(process_file, file_path)
+                future.add_done_callback(lambda p: pbar.update(1))
+                futures.append(future)
+        for future in futures:
+            future.result()
 
 if __name__ == "__main__":
     traverse_directory_tree_parallel(root_directory)
