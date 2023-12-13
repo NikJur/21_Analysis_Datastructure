@@ -2,16 +2,20 @@ import os
 from concurrent.futures import ProcessPoolExecutor
 from tqdm import tqdm
 import Checksum
+import multiprocessing
 
-# Globals
-root_directory = "./"
+# Lock for file writing
+file_write_lock = multiprocessing.Lock()
 
 def process_file(file_path):
-    # Replace this with your specific action
-    print("Processing:", file_path)
-    # Compute and store checksum
-    checksum = Checksum.compute_checksum_CRC32(file_path)
-    Checksum.store_checksum(file_path, checksum)
+    try:
+        print("Processing:", file_path)
+        checksum = Checksum.compute_checksum_CRC32(file_path)
+        with file_write_lock:
+            Checksum.store_checksum(file_path, checksum)
+        print("Processed:", file_path)
+    except Exception as e:
+        print(f"Error processing file {file_path}: {e}")
 
 def traverse_directory_tree_parallel(root_path):
     file_list = []
@@ -26,10 +30,10 @@ def traverse_directory_tree_parallel(root_path):
 
     existing_checksums = Checksum.load_checksums()
 
-    with ProcessPoolExecutor(max_workers=4) as executor, tqdm(total=len(file_list), desc="Processing Files", colour='yellow') as pbar:
+    with ProcessPoolExecutor(max_workers=cpu_avail) as executor, tqdm(total=len(file_list), desc="Processing Files", colour='yellow') as pbar:
         futures = []
         for file_path in file_list:
-            if file_path not in existing_checksums or existing_checksums[file_path] != compute_checksum(file_path):
+            if file_path not in existing_checksums or existing_checksums[file_path] != Checksum.compute_checksum_CRC32(file_path):
                 # Process the file only if it hasn't been processed or has changed
                 future = executor.submit(process_file, file_path)
                 future.add_done_callback(lambda p: pbar.update(1))
@@ -37,6 +41,7 @@ def traverse_directory_tree_parallel(root_path):
         for future in futures:
             future.result()
 
+# Example usage
 if __name__ == "__main__":
-    traverse_directory_tree_parallel(root_directory)
+    traverse_directory_tree_parallel("./")
     print("Processing complete.")
