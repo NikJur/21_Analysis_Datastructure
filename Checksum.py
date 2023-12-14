@@ -6,7 +6,7 @@ import zlib # CRC-32 checksum (faster, less secure)
 # Define the file to store checksums
 CHECKSUMS_FILE = "checksums_CRC32.txt"
 
-def compute_checksum_MD5_full(file_path):
+def compute_checksum_MD5(file_path):
     # Compute checksum for a file
     hasher = hashlib.md5()
     with open(file_path, 'rb') as f:
@@ -19,7 +19,7 @@ def compute_checksum_CRC32(file_path, last_bytes_to_include = 21734636):
     checksum = 0
     with open(file_path, 'rb') as f:
         file_size = os.path.getsize(file_path)
-        # Move the file pointer to the beginning of the last specified bytes
+        # Move the file pointer to the beginning of the last specified bytes or beginning if file size is smaller than specified bytes
         f.seek(max(-last_bytes_to_include, -file_size), os.SEEK_END)
         # Read and update checksum for the specified range
         while True:
