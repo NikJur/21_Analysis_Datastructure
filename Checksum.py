@@ -18,8 +18,9 @@ def compute_checksum_CRC32(file_path, last_bytes_to_include = 21734636):
     # Compute CRC-32 checksum for the last specified bytes in a file
     checksum = 0
     with open(file_path, 'rb') as f:
+        file_size = os.path.getsize(file_path)
         # Move the file pointer to the beginning of the last specified bytes
-        f.seek(-last_bytes_to_include, os.SEEK_END)
+        f.seek(max(-last_bytes_to_include, -file_size), os.SEEK_END)
         # Read and update checksum for the specified range
         while True:
             chunk = f.read(min(4096, last_bytes_to_include))
@@ -27,15 +28,6 @@ def compute_checksum_CRC32(file_path, last_bytes_to_include = 21734636):
                 break
             checksum = zlib.crc32(chunk, checksum) & 0xFFFFFFFF
     return format(checksum, '08x')  # Convert the checksum to a hexadecimal string
-
-    # # Compute CRC-32 checksum for a file
-    # checksum = 0
-    # with open(file_path, 'rb') as f:
-    #     for chunk in iter(lambda: f.read(4096), b''):
-    #         checksum = zlib.crc32(chunk, checksum) & 0xFFFFFFFF
-    # return format(checksum, '08x')  # Convert the checksum to a hexadecimal string
-
-
 
 def store_checksum(file_path, checksum):
     # Store checksum in a file
