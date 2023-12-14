@@ -1,5 +1,6 @@
 import MDAnalysis as mda
 import os
+import glob
 
 def new_name_output_xtc_noWater(input_xtc):
     # Split the input path into directory and filename
@@ -12,8 +13,24 @@ def new_name_output_xtc_noWater(input_xtc):
     output_xtc = os.path.join(dir_name, new_name)
     return output_xtc
 
-def remove_solvent_from_xtc(input_xtc, tpr_file):
+
+def tpr_file_from_xtc_name(file_path):
+    # Split the input path into directory and filename
+    dir_name, _ = os.path.split(file_path)
+    # Create the search pattern for TPR files in the same directory
+    tpr_pattern = os.path.join(dir_name, '*.tpr')
+    # Use glob to find TPR files matching the pattern
+    tpr_files = glob.glob(tpr_pattern)
+    # Check if any TPR files are found
+    if not tpr_files:
+        # Raise an exception if no TPR file is found
+        raise FileNotFoundError(f"No matching TPR file found in {dir_name}")
+    # Return the path of the first TPR file found
+    return tpr_files[0]
+
+def remove_solvent_from_xtc(input_xtc):
     output_xtc = new_name_output_xtc_noWater(input_xtc)
+    tpr_file = tpr_file_from_xtc_name(input_xtc)
     # Load the trajectory
     u = mda.Universe(tpr_file, input_xtc)
     # Select protein only -> new universe
@@ -26,6 +43,4 @@ def remove_solvent_from_xtc(input_xtc, tpr_file):
 # Example usage:
 if __name__ == "__main__":
     input_xtc_file = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu.xtc"
-    tpr_file = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu.tpr"
-    output_xtc_file = new_name_output_xtc_noWater(input_xtc_file)
-    remove_solvent_from_xtc(input_xtc_file, tpr_file)
+    remove_solvent_from_xtc(input_xtc_file)
