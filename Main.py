@@ -5,10 +5,6 @@ import Checksum
 import multiprocessing
 import Rid_the_water
 
-def tpr_file_from_xtc_name(file_path):
-
-    return tpr_name
-
 # Lock for file writing
 file_write_lock = multiprocessing.Lock()
 
