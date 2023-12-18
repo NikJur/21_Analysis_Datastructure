@@ -4,11 +4,12 @@ from tqdm import tqdm
 import Checksum
 import multiprocessing
 import Rid_the_water
+import RMSD_calculator
 
 # Lock for file writing
 file_write_lock = multiprocessing.Lock()
 
-def process_file(file_path):
+def process_water(file_path):
     try:
         print("Processing:", file_path)
         Rid_the_water.remove_solvent_from_xtc(file_path)
@@ -19,31 +20,62 @@ def process_file(file_path):
     except Exception as e:
         print(f"Error processing file {file_path}: {e}")
 
-def traverse_directory_tree_parallel(root_path, remove_solvent=False):
-    file_list = []
-    for root, dirs, files in os.walk(root_path):
-        for file in files:
-            file_path = os.path.join(root, file)
-            if file_path.endswith(".xtc") and "_noWater.xtc" not in file_path:
-                file_list.append(file_path)
+def calculate_RMSD(xtc_noWater):
+    try:
+        print("Processing:", xtc_noWater)
+        RMSD_calculator.calculate_RMSD(xtc_noWater)
+        checksum = Checksum.compute_checksum_CRC32(xtc_noWater)
+        with file_write_lock:
+            Checksum.store_checksum(xtc_noWater, checksum)
+        print("Processed:", xtc_noWater)
+    except Exception as e:
+        print(f"Error processing file {xtc_noWater}: {e}")
 
+def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_RMSD=False):
     cpu_avail = (os.cpu_count() or 1)
     print(f"Maximum available cpu used: {cpu_avail}")
-
+    ## Removing Solvent to _noWater.xtc
     existing_checksums = Checksum.load_checksums()
     if remove_solvent:
-        with ProcessPoolExecutor(max_workers=cpu_avail) as executor, tqdm(total=len(file_list), desc="Processing Files", colour='yellow') as pbar:
+        file_list = []
+        for root, dirs, files in os.walk(root_path):
+            for file in files:
+                file_path = os.path.join(root, file)
+                if file_path.endswith(".xtc") and "_noWater.xtc" not in file_path:
+                    file_list.append(file_path)
+        with ProcessPoolExecutor(max_workers=cpu_avail) as executor, tqdm(total=len(file_list), desc="Remove Solvent", colour='yellow') as pbar:
             futures = []
             for file_path in file_list:
                 if file_path not in existing_checksums or existing_checksums[file_path] != Checksum.compute_checksum_CRC32(file_path):
                     # Process the file only if it hasn't been processed or has changed
-                    future = executor.submit(process_file, file_path)
+                    future = executor.submit(process_water, file_path)
                     future.add_done_callback(lambda p: pbar.update(1))
                     futures.append(future)
             for future in futures:
                 future.result()
-    print("Processing complete.")
+        print("Solvent removing complete.")
+    ## Calculate RMSD
+    if calculate_RMSD:
+        existing_checksums = Checksum.load_checksums()
+        noWater_list = []
+        for root, dirs, files in os.walk(root_path):
+            for file in files:
+                file_path = os.path.join(root, file)
+                if file_path.endswith("_noWater.xtc"):
+                    noWater_list.append(file_path)
+        with ProcessPoolExecutor(max_workers=cpu_avail) as executor, tqdm(total=len(noWater_list), desc="Calculating RMSD", colour='yellow') as pbar:
+            futures = []
+            for file_path in noWater_list:
+                if file_path not in existing_checksums or existing_checksums[file_path] != Checksum.compute_checksum_CRC32(file_path):
+                    # Process the file only if it hasn't been processed or has changed
+                    future = executor.submit(calculate_RMSD, file_path)
+                    future.add_done_callback(lambda p: pbar.update(1))
+                    futures.append(future)
+            for future in futures:
+                future.result()
+
+
 
 # Example usage
 if __name__ == "__main__":
-    traverse_directory_tree_parallel("./", remove_solvent=True)
+    traverse_directory_tree_parallel("./", remove_solvent=False, calculate_RMSD=False)
