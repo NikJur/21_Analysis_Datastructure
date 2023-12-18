@@ -20,7 +20,7 @@ def process_water(file_path):
     except Exception as e:
         print(f"Error processing file {file_path}: {e}")
 
-def calculate_RMSD(xtc_noWater):
+def process_RMSD(xtc_noWater):
     try:
         print("Processing:", xtc_noWater)
         RMSD_calculator.calculate_RMSD(xtc_noWater)
@@ -68,7 +68,7 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
             for file_path in noWater_list:
                 if file_path not in existing_checksums or existing_checksums[file_path] != Checksum.compute_checksum_CRC32(file_path):
                     # Process the file only if it hasn't been processed or has changed
-                    future = executor.submit(calculate_RMSD, file_path)
+                    future = executor.submit(process_RMSD, file_path)
                     future.add_done_callback(lambda p: pbar.update(1))
                     futures.append(future)
             for future in futures:
@@ -78,4 +78,4 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
 
 # Example usage
 if __name__ == "__main__":
-    traverse_directory_tree_parallel("./", remove_solvent=False, calculate_RMSD=False)
+    traverse_directory_tree_parallel("./", remove_solvent=True, calculate_RMSD=True)
