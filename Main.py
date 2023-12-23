@@ -95,7 +95,7 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
         for root, dirs, files in os.walk(root_path):
             for file in files:
                 file_path = os.path.join(root, file)
-                if file_path.endswith("_PBCunwrapped.xtc"):
+                if file_path.endswith("_noWater__PBCunwrapped.xtc"):
                     PBCunwrapped_list.append(file_path)
         with ProcessPoolExecutor(max_workers=cpu_avail) as executor, tqdm(total=len(PBCunwrapped_list), desc="Calculating RMSD", colour='yellow') as pbar:
             futures = []
@@ -112,4 +112,4 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
 
 # Example usage
 if __name__ == "__main__":
-    traverse_directory_tree_parallel("./", remove_solvent=True, calculate_RMSD=True)
+    traverse_directory_tree_parallel("./", remove_solvent=False, calculate_RMSD=True)
