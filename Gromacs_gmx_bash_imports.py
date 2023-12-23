@@ -27,7 +27,7 @@ def PBC_unwrap(xtc_noWater):
     # Change directory to the path of the file
     os.chdir(dir_name)
     # gmx makes proteins in trajectory whole and recentered, same for tpr and saves as pdb (frame 1)
-    command = f"bash -c 'source /ceph/groups/structbio/GROMACS/GROMACS-2023.0/bin/GMXRC && echo -e \"1\" | gmx trjconv -s {name_tpr} -f {filename_xtc_noWater} -pbc whole -o {output_name} && echo -e \"1\" | gmx trjconv -s {name_tpr} -f {filename_xtc_noWater} -pbc whole -o {pdb_output_name}'"
+    command = f"bash -c 'source /ceph/groups/structbio/GROMACS/GROMACS-2023.0/bin/GMXRC && echo -e \"1\" | gmx trjconv -s {name_tpr} -f {filename_xtc_noWater} -pbc whole -o {output_name} && echo -e \"1\" | gmx trjconv -s {name_tpr} -f {filename_xtc_noWater} -pbc whole -o {pdb_output_name} -dump 0'"
     exit_code = subprocess.run(command, shell=True)
     print(f"Exit code: {exit_code.returncode}")
     if exit_code.returncode == 0:
