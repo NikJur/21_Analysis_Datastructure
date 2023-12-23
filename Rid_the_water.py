@@ -2,13 +2,13 @@ import MDAnalysis as mda
 import os
 import glob
 
-def new_name_output_xtc_noWater(input_xtc):
+def new_name_output_xtc_add_postfix(input_xtc, postfix_string):
     # Split the input path into directory and filename
     dir_name, file_name = os.path.split(input_xtc)
     # Split the filename into name and extension
     name, ext = os.path.splitext(file_name)
     # Append "_noWater" to the name
-    new_name = f"{name}_noWater{ext}"
+    new_name = f"{name}{postfix_string}{ext}"
     # Join the directory and the new filename
     output_xtc = os.path.join(dir_name, new_name)
     return output_xtc
@@ -29,7 +29,7 @@ def tpr_file_from_xtc_name(file_path):
     return tpr_files[0]
 
 def remove_solvent_from_xtc(input_xtc):
-    output_xtc = new_name_output_xtc_noWater(input_xtc)
+    output_xtc = new_name_output_xtc_add_postfix(input_xtc, "_noWater")
     tpr_file = tpr_file_from_xtc_name(input_xtc)
     # Load the trajectory
     u = mda.Universe(tpr_file, input_xtc)
