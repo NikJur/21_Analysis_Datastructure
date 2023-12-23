@@ -4,6 +4,7 @@ from tqdm import tqdm
 import Checksum
 import multiprocessing
 import Rid_the_water
+import Gromacs_gmx_bash_imports
 import RMSD_calculator
 
 # Lock for file writing
@@ -20,10 +21,10 @@ def process_water(file_path):
     except Exception as e:
         print(f"Error processing file {file_path}: {e}")
 
-def process_RMSD(xtc_noWater):
+def whole_traj(xtc_noWater):
     try:
         print("Processing:", xtc_noWater)
-        RMSD_calculator.calculate_RMSD(xtc_noWater)
+        Gromacs_gmx_bash_imports.PBC_unwrap(xtc_noWater)
         checksum = Checksum.compute_checksum_CRC32(xtc_noWater)
         with file_write_lock:
             Checksum.store_checksum(xtc_noWater, checksum)
@@ -31,9 +32,21 @@ def process_RMSD(xtc_noWater):
     except Exception as e:
         print(f"Error processing file {xtc_noWater}: {e}")
 
+def process_RMSD(xtc_PBCunwrapped):
+    try:
+        print("Processing:", xtc_PBCunwrapped)
+        RMSD_calculator.calculate_RMSD(xtc_PBCunwrapped)
+        checksum = Checksum.compute_checksum_CRC32(xtc_PBCunwrapped)
+        with file_write_lock:
+            Checksum.store_checksum(xtc_PBCunwrapped, checksum)
+        print("Processed:", xtc_PBCunwrapped)
+    except Exception as e:
+        print(f"Error processing file {xtc_PBCunwrapped}: {e}")
+
 def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_RMSD=False):
     cpu_avail = (os.cpu_count() or 1)
     print(f"Maximum available cpu used: {cpu_avail}")
+
     ## Removing Solvent to _noWater.xtc
     existing_checksums = Checksum.load_checksums()
     if remove_solvent:
@@ -41,7 +54,7 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
         for root, dirs, files in os.walk(root_path):
             for file in files:
                 file_path = os.path.join(root, file)
-                if file_path.endswith(".xtc") and "_noWater.xtc" not in file_path:
+                if file_path.endswith(".xtc") and ("_noWater.xtc" not in file_path) and ("_PBCunwrapped" not in file_path):
                     file_list.append(file_path)
         with ProcessPoolExecutor(max_workers=cpu_avail) as executor, tqdm(total=len(file_list), desc="Remove Solvent", colour='yellow') as pbar:
             futures = []
@@ -54,8 +67,9 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
             for future in futures:
                 future.result()
         print("Solvent removing complete.")
-    ## Calculate RMSD
-    if calculate_RMSD:
+
+    # make trajectory whole and generate pdb from tpr with Gromacs
+    if calculate_RMSD: #or RMSF or...
         existing_checksums = Checksum.load_checksums()
         noWater_list = []
         for root, dirs, files in os.walk(root_path):
@@ -63,9 +77,29 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
                 file_path = os.path.join(root, file)
                 if file_path.endswith("_noWater.xtc"):
                     noWater_list.append(file_path)
-        with ProcessPoolExecutor(max_workers=cpu_avail) as executor, tqdm(total=len(noWater_list), desc="Calculating RMSD", colour='yellow') as pbar:
+        with ProcessPoolExecutor(max_workers=cpu_avail) as executor, tqdm(total=len(noWater_list), desc="Making trajectory whole", colour='yellow') as pbar:
             futures = []
             for file_path in noWater_list:
+                if file_path not in existing_checksums or existing_checksums[file_path] != Checksum.compute_checksum_CRC32(file_path):
+                    # Process the file only if it hasn't been processed or has changed
+                    future = executor.submit(whole_traj, file_path)
+                    future.add_done_callback(lambda p: pbar.update(1))
+                    futures.append(future)
+            for future in futures:
+                future.result()
+
+    ## Calculate RMSD
+    if calculate_RMSD:
+        existing_checksums = Checksum.load_checksums()
+        PBCunwrapped_list = []
+        for root, dirs, files in os.walk(root_path):
+            for file in files:
+                file_path = os.path.join(root, file)
+                if file_path.endswith("_PBCunwrapped.xtc"):
+                    PBCunwrapped_list.append(file_path)
+        with ProcessPoolExecutor(max_workers=cpu_avail) as executor, tqdm(total=len(PBCunwrapped_list), desc="Calculating RMSD", colour='yellow') as pbar:
+            futures = []
+            for file_path in PBCunwrapped_list:
                 if file_path not in existing_checksums or existing_checksums[file_path] != Checksum.compute_checksum_CRC32(file_path):
                     # Process the file only if it hasn't been processed or has changed
                     future = executor.submit(process_RMSD, file_path)

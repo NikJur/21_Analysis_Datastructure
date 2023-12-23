@@ -1,6 +1,5 @@
 import subprocess
 import os
-import RMSD_calculator
 import Rid_the_water
 
 def rename_files(name_tpr, new_fileformat=".pdb", postfix=""):
