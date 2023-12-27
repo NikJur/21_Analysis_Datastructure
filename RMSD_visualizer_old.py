@@ -2,7 +2,7 @@ import os
 import matplotlib.pyplot as plt
 
 # Directory containing RMSD results
-results_dir = '/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/rmsd_results'
+results_dir = '/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/Take_2/rmsd_results'
 
 # Create a dictionary to map chain names to legend labels
 chain_labels = {
