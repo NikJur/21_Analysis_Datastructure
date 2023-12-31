@@ -81,10 +81,18 @@ def save_yaml(data, file_path):
     with open(file_path, 'w') as file:
         yaml.dump(data, file, default_flow_style=False)
 
-def checksum_exists(key, file_path, checksum):
+def checksum_exists(key, checksum):
     # Check if the given checksum exists under the specified key
     checksums = load_checksums()
-    return key in checksums and any(checksum == stored_checksum for stored_checksum in checksums[key][file_path].values())
+
+
+        # Get all values for all file paths under the key
+    all_values = [value for file_path_values in checksums[key].values() for value in file_path_values.values()]
+        # Get the last value in the list (if any)
+    last_value = next(reversed(all_values), None)
+    print(all_values)
+
+    return key in checksums and any(checksum == stored_checksum for stored_checksum in checksums[key].values())
 
 
 # Example usage:
@@ -92,9 +100,9 @@ if __name__ == "__main__":
     checksums = load_checksums()
     path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu.pdb"
     checksum = compute_checksum_CRC32(path)
-    store_checksum(path, checksum, "key_1")
+    #store_checksum(path, checksum, "key_1")
 
-    if checksum_exists("key_1", path, checksum):
+    if checksum_exists("key_1", checksum):
         print(f"Checksum {checksum} exists under key_1")
     else:
         print(f"Checksum {checksum} does not exist under key_1")
