@@ -6,7 +6,7 @@ import shutil
 
 # Globals
 # Define the file to store checksums and backup
-CHECKSUMS_FILE = "RANDOM.yaml"
+CHECKSUMS_FILE = "CHECKSUMS.yaml"
 BACKUP_FILE = CHECKSUMS_FILE + ".old_backup"
 
 def compute_checksum_MD5(file_path):
@@ -31,24 +31,6 @@ def compute_checksum_CRC32(file_path, last_bytes_to_include = 21734636):
                 break
             checksum = zlib.crc32(chunk, checksum) & 0xFFFFFFFF
     return format(checksum, '08x')  # Convert the checksum to a hexadecimal string
-
-def store_checksum2(file_path, checksum):
-    # Store checksum in a file
-    with open(CHECKSUMS_FILE, 'a') as f:
-        f.write(f"{file_path}:{checksum}\n")
-
-def load_checksums2():
-    # Load existing checksums from file
-    checksums = {}
-    if os.path.exists(CHECKSUMS_FILE):
-        with open(CHECKSUMS_FILE, 'r') as f:
-            lines = f.readlines()
-            for line in lines:
-                parts = line.strip().split(':')
-                if len(parts) == 2:
-                    file_path, checksum = parts
-                    checksums[file_path] = checksum
-    return checksums
 
 def store_checksum(file_path, checksum, key):
     # Create a backup before making changes if the file exists
@@ -82,25 +64,16 @@ def save_yaml(data, file_path):
         yaml.dump(data, file, default_flow_style=False)
 
 def checksum_exists(key, checksum):
-    # Check if the given checksum exists under the specified key
     checksums = load_checksums()
-
-
-        # Get all values for all file paths under the key
-    all_values = [value for file_path_values in checksums[key].values() for value in file_path_values.values()]
-        # Get the last value in the list (if any)
-    last_value = next(reversed(all_values), None)
-    print(all_values)
-
-    return key in checksums and any(checksum == stored_checksum for stored_checksum in checksums[key].values())
+    return key in checksums and any(checksum == stored_checksum for stored_checksum in checksums.get(key, {}).values())
 
 
 # Example usage:
 if __name__ == "__main__":
     checksums = load_checksums()
-    path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu.pdb"
+    path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu.xtc"
     checksum = compute_checksum_CRC32(path)
-    #store_checksum(path, checksum, "key_1")
+    store_checksum(path, checksum, "key_1")
 
     if checksum_exists("key_1", checksum):
         print(f"Checksum {checksum} exists under key_1")
