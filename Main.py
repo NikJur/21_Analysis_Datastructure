@@ -6,6 +6,7 @@ import multiprocessing
 import Rid_the_water
 import Gromacs_gmx_bash_imports
 import RMSD_calculator
+import RMSF_calculator
 
 # Lock for file writing
 file_write_lock = multiprocessing.Lock()
@@ -43,10 +44,10 @@ def process_RMSD(xtc_PBCunwrapped):
     except Exception as e:
         print(f"Error processing file {xtc_PBCunwrapped}: {e}")
 
-def process_RMSD(xtc_PBCunwrapped):
+def process_RMSF(xtc_PBCunwrapped):
     try:
         print("Processing:", xtc_PBCunwrapped)
-#        RMSD_calculator.calculate_RMSD(xtc_PBCunwrapped)
+        RMSF_calculator.calculate_RMSF(xtc_PBCunwrapped)
         checksum = Checksum.compute_checksum_CRC32(xtc_PBCunwrapped)
         with file_write_lock:
             Checksum.store_checksum(xtc_PBCunwrapped, checksum, "process_RMSF")
@@ -141,4 +142,4 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
 
 # Example usage
 if __name__ == "__main__":
-    traverse_directory_tree_parallel("./", remove_solvent=False, calculate_RMSD=False)
+    traverse_directory_tree_parallel("./", remove_solvent=False, calculate_RMSD=False, calculate_RMSF=True)
