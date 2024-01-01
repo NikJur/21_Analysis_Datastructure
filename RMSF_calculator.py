@@ -2,6 +2,7 @@ import os
 import MDAnalysis as mda
 from MDAnalysis.analysis import rms, align
 import RMSD_calculator
+import numpy as np
 
 def calculate_RMSF(xtc_file):
     # Save the current directory
