@@ -31,6 +31,7 @@ def calculate_RMSF(xtc_file):
             ref = average.results.universe
             # Align trajectory
             aligner = align.AlignTraj(u, ref, select=f"chainID {chain_id} and (backbone or name BB)", in_memory=True).run()
+
             # Calculate RMSF
             protein_atoms = u.select_atoms(f"chainID {chain_id} and (backbone or name BB)")
             R = rms.RMSF(protein_atoms).run()
