@@ -128,7 +128,7 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
                 if file_path.endswith("_noWater_PBCunwrapped.xtc"):
                     PBCunwrapped_list2.append(os.path.abspath(file_path))
         # Use only one worker, otherwise the memory load of trajectory in RMSF align breaks (not in memory doesn't work either)
-        with ProcessPoolExecutor(max_workers=1) as executor, tqdm(total=len(PBCunwrapped_list2), desc="Calculating RMSF", colour='yellow') as pbar:
+        with ProcessPoolExecutor(max_workers=2) as executor, tqdm(total=len(PBCunwrapped_list2), desc="Calculating RMSF", colour='yellow') as pbar:
             futures = []
             for file_path in PBCunwrapped_list2:
                 if not Checksum.checksum_exists("process_RMSF", Checksum.compute_checksum_CRC32(file_path)):
