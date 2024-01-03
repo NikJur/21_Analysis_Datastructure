@@ -2,7 +2,36 @@ import os
 import shutil
 import matplotlib.pyplot as plt
 import numpy as np
+import yaml
 
+
+def extract_parent_path(file_path, last_folder_name = "rmsf_results"):
+    # Split the file path into components
+    path_components = file_path.split(os.path.sep)
+
+    # Check if the last folder is "rmsf_results" and remove it
+    if path_components[-1] == last_folder_name:
+        path_components = path_components[:-1]
+
+    # Join the path components back together
+    parent_path = os.path.join(*path_components)
+
+    return parent_path
+
+def read_protein_names(file_path):
+    new_path = extract_parent_path(file_path, last_folder_name = "rmsf_results")
+    yaml_name = "protein_names.yaml"
+    protein_file = os.path.join("/", new_path, yaml_name)
+    try:
+        with open(protein_file, 'r') as file:
+            chain_labels = yaml.safe_load(file)
+            return chain_labels
+    except FileNotFoundError:
+        print(f"Error: File '{protein_file}' not found.")
+        return None
+    except yaml.YAMLError as e:
+        print(f"Error parsing YAML file: {e}")
+        return None
 
 def find_subdirectories(path, target_name="rmsf_results"):
     """
@@ -46,6 +75,14 @@ def recreate_plots_structure(source_path, destination_root, target_name="rmsf_re
         # Recreate the directory structure up to "rmsf_results" in the "plots" folder
         os.makedirs(destination_path, exist_ok=True)
 
+def get_save_path_and_save_plot(rmsf_results_path, plot_destination_root, plot_name):
+    # Generate the corresponding destination path for saving the plot
+    relative_path = os.path.relpath(rmsf_results_path, plot_destination_root)
+    plot_save_path = os.path.join(plot_destination_root, "plots", relative_path, (f"{plot_name}.png"))
+    # Save the plot
+    os.makedirs(os.path.dirname(plot_save_path), exist_ok=True)
+    plt.savefig(plot_save_path)
+    plt.close()
 
 def plot_rmsf(directory, chain_labels):
     # Get all files in the directory ending with "_rmsf.dat"
@@ -72,7 +109,7 @@ def plot_rmsf(directory, chain_labels):
 
     # Plot the RMSF data for each chain with custom legend labels
     for chain_name, data in rmsf_data.items():
-        label = f'{chain_labels.get(chain_name, chain_name)} ({chain_name})'
+        label = f'{chain_labels["chain_labels"].get(chain_name, chain_name)} ({chain_name})'
         plt.plot(data['residue_numbers'], data['rmsf_values'], label=label)
 
     # Set labels and title
@@ -86,28 +123,24 @@ def plot_rmsf(directory, chain_labels):
     # Show the plot
     plt.show()
 
+
+def plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results"):
+    recreate_plots_structure(root_path, destination_root_path, target_name=results_folder)
+    subdirectories = find_subdirectories(path = root_path, target_name=results_folder)
+    for subdirectory in subdirectories:
+        chain_labels = read_protein_names(subdirectory)
+        plot_rmsf(directory=subdirectory, chain_labels=chain_labels)
+
+
+
 # Example usage
 if __name__ == "__main__":
     results_directory = '/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/rmsf_results'
-    chain_labels = {
-        'A': 'Ecotin',
-        'B': 'GlnH',
-        'C': 'YgiW',
-        'D': 'FkpA',
-        'E': 'OpgG',
-        'F': 'RbsB',
-        'G': 'GlpQ',
-        'H': 'MglB',
-        'I': 'NDPK',
-        'J': 'Tpx',
-        'K': 'TolB',
-        'L': 'MalE',
-        'M': 'SpeA'
-    }
+
     #plot_rmsf(results_directory, chain_labels)
     root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure"
 
     # Example usage:
     destination_root_path = "/home/akv16273/Desktop/"
 
-    recreate_plots_structure(root_path, destination_root_path, target_name="rmsf_results")
+    plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results")
