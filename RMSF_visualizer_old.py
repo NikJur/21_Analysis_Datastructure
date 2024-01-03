@@ -1,4 +1,5 @@
 import os
+import shutil
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -23,6 +24,28 @@ def find_subdirectories(path, target_name="rmsf_results"):
             results.append(os.path.join(root, target_name))
 
     return results
+
+def recreate_plots_structure(source_path, destination_root, target_name="rmsf_results"):
+    """
+    Recreate the directory structure up to "rmsf_results" subdirectories
+    under a new folder named "plots."
+
+    Parameters:
+    - source_path (str): The path to search for "rmsf_results" subdirectories.
+    - destination_root (str): The root directory where the new "plots" folder will be created.
+    - target_name (str): The name of the target subdirectory ("rmsf_results" by default).
+    """
+    # Get the list of "rmsf_results" subdirectories
+    result_directories = find_subdirectories(source_path, target_name=target_name)
+
+    for result_directory in result_directories:
+        # Generate the corresponding destination path
+        relative_path = os.path.relpath(result_directory, source_path)
+        destination_path = os.path.join(destination_root, "plots", relative_path)
+
+        # Recreate the directory structure up to "rmsf_results" in the "plots" folder
+        os.makedirs(destination_path, exist_ok=True)
+
 
 def plot_rmsf(directory, chain_labels):
     # Get all files in the directory ending with "_rmsf.dat"
@@ -82,8 +105,9 @@ if __name__ == "__main__":
         'M': 'SpeA'
     }
     #plot_rmsf(results_directory, chain_labels)
+    root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure"
 
-    result_directories = find_subdirectories("./", target_name="rmsf_results")
-    print("Found the following subdirectories:")
-    for directory in result_directories:
-        print(directory)
+    # Example usage:
+    destination_root_path = "/home/akv16273/Desktop/"
+
+    recreate_plots_structure(root_path, destination_root_path, target_name="rmsf_results")
