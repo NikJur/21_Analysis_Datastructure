@@ -1,10 +1,7 @@
 import os
+import numpy as np
 import matplotlib.pyplot as plt
 import RMSF_visualizer
-
-# Directory containing RMSD results
-results_dir = '/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/Take_2/rmsd_results'
-
 
 def plot_rmsd(rootpath, directory, destination_root_path, chain_labels):
     # Get all files in the directory ending with "_rmsd.dat"
@@ -24,7 +21,7 @@ def plot_rmsd(rootpath, directory, destination_root_path, chain_labels):
 
         # Load RMSD values from the file
         data = np.loadtxt(file_path)
-        rmsd_values = data[:, 0]
+        rmsd_values = data
 
         rmsd_data[chain_name] = {'rmsd_values': rmsd_values}
 
@@ -144,7 +141,7 @@ def plt_dat_files(root_path, destination_root_path, results_folder="rmsd_results
     RMSF_visualizer.recreate_plots_structure(root_path, destination_root_path, target_name=results_folder)
     subdirectories = RMSF_visualizer.find_subdirectories(path = root_path, target_name=results_folder)
     for subdirectory in subdirectories:
-        chain_labels = RMSF_visualizer.read_protein_names(subdirectory)
+        chain_labels = RMSF_visualizer.read_protein_names(subdirectory, results_folder)
         plot_rmsd(root_path,directory=subdirectory, destination_root_path = destination_root_path, chain_labels=chain_labels)
 
 

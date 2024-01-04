@@ -17,8 +17,8 @@ def extract_parent_path(file_path, last_folder_name = "rmsf_results"):
 
     return parent_path
 
-def read_protein_names(file_path):
-    new_path = extract_parent_path(file_path, last_folder_name = "rmsf_results")
+def read_protein_names(file_path, last_folder_name = "rmsf_results"):
+    new_path = extract_parent_path(file_path, last_folder_name = last_folder_name)
     yaml_name = "protein_names.yaml"
     protein_file = os.path.join("/", new_path, yaml_name)
     try:
@@ -141,7 +141,7 @@ def plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results
     recreate_plots_structure(root_path, destination_root_path, target_name=results_folder)
     subdirectories = find_subdirectories(path = root_path, target_name=results_folder)
     for subdirectory in subdirectories:
-        chain_labels = read_protein_names(subdirectory)
+        chain_labels = read_protein_names(subdirectory, results_folder)
         plot_rmsf(root_path,directory=subdirectory, destination_root_path = destination_root_path, chain_labels=chain_labels)
 
 
