@@ -101,10 +101,14 @@ def plot_rmsd_minus_250_ns(rootpath, directory, destination_root_path, chain_lab
     # Create a time axis (assuming equal time intervals)
     num_frames = len(list(rmsd_data.values())[0])  # Assuming all chains have the same number of data points
     frames_per_ns = num_frames / 1000.0  # Assuming 2000 frames correspond to 1000 ns
-    time_axis = [frame / frames_per_ns for frame in range(num_frames)]  # Rescale to nanoseconds
+
+    # Exclude the first 250 ns from the time axis
+    time_axis = [frame / frames_per_ns for frame in range(250, num_frames)]  # Rescale to nanoseconds
 
     # Plot the RMSD data for each chain with custom legend labels
     for chain_name, rmsd_values in rmsd_data.items():
+        # Exclude the first 250 ns from the RMSD values
+        rmsd_values = rmsd_values[250:]
         label = f'{chain_labels["chain_labels"].get(chain_name, chain_name)} ({chain_name})'
         plt.plot(time_axis, rmsd_values, label=label)
 
@@ -145,7 +149,7 @@ def plt_dat_files(root_path, destination_root_path, results_folder="rmsd_results
     subdirectories = RMSF_visualizer.find_subdirectories(path = root_path, target_name=results_folder, exclude_path=os.path.join(destination_root_path, "plots"))
     for subdirectory in subdirectories:
         chain_labels = RMSF_visualizer.read_protein_names(subdirectory, results_folder)
-        plot_rmsd(root_path,directory=subdirectory, destination_root_path = destination_root_path, chain_labels=chain_labels)
+#        plot_rmsd(root_path,directory=subdirectory, destination_root_path = destination_root_path, chain_labels=chain_labels)
         plot_rmsd_minus_250_ns(root_path,directory=subdirectory, destination_root_path = destination_root_path, chain_labels=chain_labels)
 
 
