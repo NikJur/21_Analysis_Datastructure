@@ -7,6 +7,8 @@ import Rid_the_water
 import Gromacs_gmx_bash_imports
 import RMSD_calculator
 import RMSF_calculator
+import RMSD_visualizer
+import RMSF_visualizer
 
 # Lock for file writing
 file_write_lock = multiprocessing.Lock()
@@ -144,3 +146,9 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
 # Example usage
 if __name__ == "__main__":
     traverse_directory_tree_parallel("./", remove_solvent=False, calculate_RMSD=False, calculate_RMSF=True)
+#    RMSD_visualizer.plt_dat_files(root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure",
+#                                  destination_root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure",
+#                                  results_folder="rmsd_results", all_takes_rmsd=True, rmsd_minus_250ns=True)
+#    RMSF_visualizer.plt_dat_files(root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure",
+#                                  destination_root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure",
+#                                  results_folder="rmsf_results")
