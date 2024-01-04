@@ -32,13 +32,14 @@ def read_protein_names(file_path, last_folder_name = "rmsf_results"):
         print(f"Error parsing YAML file: {e}")
         return None
 
-def find_subdirectories(path, target_name="rmsf_results"):
+def find_subdirectories(path, target_name="rmsf_results", exclude_path=None):
     """
-    Recursively search for subdirectories with a specific name.
+    Recursively search for subdirectories with a specific name, excluding a specific path.
 
     Parameters:
     - path (str): The starting path for the search.
     - target_name (str): The name of the subdirectory to search for.
+    - exclude_path (str): The path to exclude from the search.
 
     Returns:
     - List[str]: A list of paths to the found subdirectories.
@@ -47,6 +48,10 @@ def find_subdirectories(path, target_name="rmsf_results"):
 
     # Walk through the directory tree
     for root, dirs, files in os.walk(path):
+        # Check if the current root starts with the exclude_path
+        if exclude_path and root.startswith(exclude_path):
+            continue
+
         # Check if the target_name is in the list of directories
         if target_name in dirs:
             results.append(os.path.join(root, target_name))
@@ -64,7 +69,8 @@ def recreate_plots_structure(source_path, destination_root, target_name="rmsf_re
     - target_name (str): The name of the target subdirectory ("rmsf_results" by default).
     """
     # Get the list of "rmsf_results" subdirectories
-    result_directories = find_subdirectories(source_path, target_name=target_name)
+    destination_rootpath = os.path.join(destination_root, "plots")
+    result_directories = find_subdirectories(source_path, target_name=target_name, exclude_path=destination_rootpath)
 
     for result_directory in result_directories:
         # Generate the corresponding destination path
@@ -139,7 +145,7 @@ def plot_rmsf(rootpath, directory, destination_root_path, chain_labels):
 
 def plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results"):
     recreate_plots_structure(root_path, destination_root_path, target_name=results_folder)
-    subdirectories = find_subdirectories(path = root_path, target_name=results_folder)
+    subdirectories = find_subdirectories(path = root_path, target_name=results_folder, exclude_path=os.path.join(destination_root_path, "plots"))
     for subdirectory in subdirectories:
         chain_labels = read_protein_names(subdirectory, results_folder)
         plot_rmsf(root_path,directory=subdirectory, destination_root_path = destination_root_path, chain_labels=chain_labels)

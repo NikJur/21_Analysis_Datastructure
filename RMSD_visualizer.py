@@ -59,13 +59,13 @@ def plot_rmsd(rootpath, directory, destination_root_path, chain_labels):
 
     # Save plot
     RMSF_visualizer.get_save_path_and_save_plot(plt, rootpath, rmsf_results_path=directory, plot_destination_root=destination_root_path,
-                                plot_name="RMSD_all_from_take")
+                                plot_name="RMSD_all_from_that_take")
 
 
 
 def plt_dat_files(root_path, destination_root_path, results_folder="rmsd_results"):
     RMSF_visualizer.recreate_plots_structure(root_path, destination_root_path, target_name=results_folder)
-    subdirectories = RMSF_visualizer.find_subdirectories(path = root_path, target_name=results_folder)
+    subdirectories = RMSF_visualizer.find_subdirectories(path = root_path, target_name=results_folder, exclude_path=os.path.join(destination_root_path, "plots"))
     for subdirectory in subdirectories:
         chain_labels = RMSF_visualizer.read_protein_names(subdirectory, results_folder)
         plot_rmsd(root_path,directory=subdirectory, destination_root_path = destination_root_path, chain_labels=chain_labels)
@@ -75,5 +75,5 @@ def plt_dat_files(root_path, destination_root_path, results_folder="rmsd_results
 # Example usage
 if __name__ == "__main__":
     root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure"
-    destination_root_path = "/home/akv16273/Desktop/"
+    destination_root_path = root_path
     plt_dat_files(root_path, destination_root_path, results_folder="rmsd_results")
