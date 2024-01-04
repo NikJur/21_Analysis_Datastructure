@@ -75,16 +75,16 @@ def recreate_plots_structure(source_path, destination_root, target_name="rmsf_re
         # Recreate the directory structure up to "rmsf_results" in the "plots" folder
         os.makedirs(destination_path, exist_ok=True)
 
-def get_save_path_and_save_plot(rmsf_results_path, plot_destination_root, plot_name):
+def get_save_path_and_save_plot(plt, rootpath, rmsf_results_path, plot_destination_root, plot_name):
     # Generate the corresponding destination path for saving the plot
-    relative_path = os.path.relpath(rmsf_results_path, plot_destination_root)
+    relative_path = os.path.relpath(rmsf_results_path, rootpath)
     plot_save_path = os.path.join(plot_destination_root, "plots", relative_path, (f"{plot_name}.png"))
     # Save the plot
-    os.makedirs(os.path.dirname(plot_save_path), exist_ok=True)
+    print("Plot saved:", plot_save_path)
     plt.savefig(plot_save_path)
     plt.close()
 
-def plot_rmsf(directory, chain_labels):
+def plot_rmsf(rootpath, directory, destination_root_path, chain_labels):
     # Get all files in the directory ending with "_rmsf.dat"
     rmsf_files = [file for file in os.listdir(directory) if file.endswith('_rmsf.dat')]
 
@@ -108,20 +108,34 @@ def plot_rmsf(directory, chain_labels):
         rmsf_data[chain_name] = {'residue_numbers': residue_numbers, 'rmsf_values': rmsf_values}
 
     # Plot the RMSF data for each chain with custom legend labels
+    # for chain_name, data in rmsf_data.items():
+    #     label = f'{chain_labels["chain_labels"].get(chain_name, chain_name)} ({chain_name})'
+    #     #plt.plot(data['residue_numbers'], data['rmsf_values'], label=label)
+    #     plt.fill_between(data['residue_numbers'], data['rmsf_values'], label=label, alpha=0.7)
+
+    # Set a larger figure size
+    plt.figure(figsize=(13, 7))  # Adjust the values (width, height) as needed
+
+    # Plot the waterfall RMSF data for each chain with vertical shifting
+    protein_idx = 0
     for chain_name, data in rmsf_data.items():
         label = f'{chain_labels["chain_labels"].get(chain_name, chain_name)} ({chain_name})'
-        plt.plot(data['residue_numbers'], data['rmsf_values'], label=label)
+        plt.plot(data['residue_numbers'], data['rmsf_values'] + protein_idx * 2, label=label, alpha=0.7)
+        protein_idx += 1
 
     # Set labels and title
     plt.xlabel('Residue Number')
     plt.ylabel('RMSF')
     plt.title('RMSF vs. Residue Number')
 
+    # Add faint grid
+    plt.grid(alpha=0.4)
     # Add legend
     plt.legend()
 
-    # Show the plot
-    plt.show()
+    # Save plot
+    get_save_path_and_save_plot(plt, rootpath, rmsf_results_path=directory, plot_destination_root= destination_root_path, plot_name= "RMSF_waterfall")
+
 
 
 def plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results"):
@@ -129,18 +143,12 @@ def plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results
     subdirectories = find_subdirectories(path = root_path, target_name=results_folder)
     for subdirectory in subdirectories:
         chain_labels = read_protein_names(subdirectory)
-        plot_rmsf(directory=subdirectory, chain_labels=chain_labels)
+        plot_rmsf(root_path,directory=subdirectory, destination_root_path = destination_root_path, chain_labels=chain_labels)
 
 
 
 # Example usage
 if __name__ == "__main__":
-    results_directory = '/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/rmsf_results'
-
-    #plot_rmsf(results_directory, chain_labels)
     root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure"
-
-    # Example usage:
     destination_root_path = "/home/akv16273/Desktop/"
-
     plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results")
