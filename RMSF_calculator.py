@@ -49,6 +49,10 @@ def calculate_RMSF(xtc_file):
         # Change back to the original directory
         os.chdir(current_dir)
 
+def convert_rmsf_value_to_Bfactor_value(rmsf_number):
+    Bfactor_number = ((8*(np.pi**2))/3)*(rmsf_number**2)
+    return Bfactor_number
+
 
 def calculate_b_factor(root_path, results_folder="rmsf_results"):
     subdirectories = RMSF_visualizer.find_subdirectories(path = root_path, target_name=results_folder, exclude_path=os.path.join(root_path, "plots"))
@@ -78,7 +82,7 @@ def calculate_b_factor(root_path, results_folder="rmsf_results"):
                     protein = u.select_atoms('protein')  # select protein atoms
 
                     for residue, r_value in zip(protein.residues, rmsf_values):
-                        residue.atoms.tempfactors = r_value
+                        residue.atoms.tempfactors = convert_rmsf_value_to_Bfactor_value(r_value)
 
                     # Use the chain_name_part to get the protein name from chain_labels dictionary
                     protein_name = f'{chain_labels["chain_labels"].get(chain_name_part, chain_name_part)}'
