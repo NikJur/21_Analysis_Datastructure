@@ -190,6 +190,56 @@ process_RMSF:
   : c6875831
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/2_identical/3jyr/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : df52787e
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/0_dimer/Take_1/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 6da71952
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/0_dimer/Take_2/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 2b8c09be
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/0_dimer/Take_3/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 3ffff057
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/0_dimer/Take_4/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : a20cdea9
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/0_dimer/Take_5/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : e77d43c2
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/1_monomer/Take_1/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : f93e9098
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/1_monomer/Take_2/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 72c4f992
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/1_monomer/Take_3/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : a55543e9
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/1_monomer/Take_4/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 42f7db33
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/1_monomer/Take_5/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 0ec73f8b
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/Take_1/md_2_1Mu2ns_noWater_PBCunwrapped.xtc
+  : d818af99
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/Take_2/md_2_1Mu2ns_noWater_PBCunwrapped.xtc
+  : 8c94c2fe
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/Take_3/md_2_1Mu2ns_noWater_PBCunwrapped.xtc
+  : 16dc9818
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/Take_4/md_2_1Mu2ns_noWater_PBCunwrapped.xtc
+  : d9be294a
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/Take_5/md_2_1Mu2ns_noWater_PBCunwrapped.xtc
+  : c70f8ab8
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/Take_1/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 7ff5c16b
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/Take_2/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : f725a26e
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/Take_3/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 6f0c1957
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/Take_4/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : b760ecc2
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/Take_5/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 2a4ff7ab
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f162b233
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 00235dcf
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 32a70d19
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 9b128912
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 423b3f05
 process_water:
   ./10_Martini2_nonPW/0_dimer/Take_1/md_0_1Mu.xtc: b9a77101
   ./10_Martini2_nonPW/0_dimer/Take_2/md_0_1Mu.xtc: 9a9a4dee
