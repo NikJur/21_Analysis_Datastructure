@@ -49,28 +49,6 @@ def calculate_RMSF(xtc_file):
         # Change back to the original directory
         os.chdir(current_dir)
 
-def make_pdb_for_bfactor(xtc_file):
-    # Save the current directory
-    current_dir = os.getcwd()
-    try:
-        # Set the current working directory to the directory of the input XTC file
-        os.chdir(os.path.dirname(xtc_file))
-        pdb_file = RMSD_calculator.pdb_file_from_xtc_name(xtc_file)
-        # Create a Universe object from the PDB file
-        u = mda.Universe(pdb_file)
-
-        # Calculate the number of proteins in your pdb/xtc by chain number
-        number_proteins = RMSD_calculator.calulate_number_proteins_by_chains(u, xtc_file)
-
-        ## B-factor calculations:
-        u.add_TopologyAttr('tempfactors')  # add empty attribute for all atoms
-        protein = u.select_atoms('protein')  # select protein atoms
-        for residue, r_value in zip(protein.residues, R.results.rmsf):
-            residue.atoms.tempfactors = r_value
-    finally:
-        # Change back to the original directory
-        os.chdir(current_dir)
-
 
 def calculate_b_factor(root_path, results_folder="rmsf_results"):
     subdirectories = RMSF_visualizer.find_subdirectories(path = root_path, target_name=results_folder, exclude_path=os.path.join(root_path, "plots"))
@@ -88,16 +66,12 @@ def calculate_b_factor(root_path, results_folder="rmsf_results"):
                     # Load RMSF values from the file
                     pdb_file_name = os.path.basename(pdb_file)
                     chain_name_part = pdb_file_name[len("rmsd_reference_structure_"):-len(".pdb")]
-                    rmsf_dat_file_path = os.path.join(subdirectory, results_folder,
-                                                      f"{chain_name_part}{".dat"}")
+                    rmsf_dat_file_path = os.path.join(subdirectory, f"{chain_name_part}_rmsf.dat")
                     data = np.loadtxt(rmsf_dat_file_path)
                     residue_numbers = data[:, 0]
                     rmsf_values = data[:, 1]
 
                     u = mda.Universe(pdb_file)
-
-                    # Calculate the number of proteins in your pdb/xtc by chain number
-                    number_proteins = RMSD_calculator.calulate_number_proteins_by_chains(u, pdb_file)
 
                     ## B-factor calculations:
                     u.add_TopologyAttr('tempfactors')  # add empty attribute for all atoms
@@ -106,14 +80,17 @@ def calculate_b_factor(root_path, results_folder="rmsf_results"):
                     for residue, r_value in zip(protein.residues, rmsf_values):
                         residue.atoms.tempfactors = r_value
 
-                    # Create new filename for rmsf-b-factor pdb
+                    # Use the chain_name_part to get the protein name from chain_labels dictionary
+                    protein_name = f'{chain_labels["chain_labels"].get(chain_name_part, chain_name_part)}'
 
+                    # Create new filename for rmsf-b-factor pdb
+                    new_final_pdb_name = (f"{protein_name}_{chain_name_part}_rmsf_bfactor.pdb")
 
                     current_dir = os.getcwd()   # get current working dir
-                    os.chdir(rmsd_folder) # set current working dir to rmsf_folder
-                    u.atoms.write('rmsf_tempfactors.pdb')
+                    os.chdir(subdirectory) # set current working dir to rmsf_folder
+                    u.atoms.write(new_final_pdb_name)
                     os.chdir(current_dir)   # change working dir back
-                    print("Saved RMSF_B-factor to:", pdb_files)
+                    print("Saved RMSF_B-factor to:", pdb_file)
                 print("Completed all proteins for:", subdirectory)
 
             else:
@@ -130,5 +107,5 @@ if __name__ == "__main__":
     input_xtc_file = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc"
     #calculate_RMSF(input_xtc_file)
 
-    root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure"
+    root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5"
     calculate_b_factor(root_path)
