@@ -84,12 +84,13 @@ class RadiusOfGyration2(AnalysisBase):  # subclass AnalysisBase
 
 # Example usage
 if __name__ == "__main__":
-    protein = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc"
-    rog_base = RadiusOfGyration2(protein, verbose=True).run()
+    iput_xtc = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc"
+    #rog_base = RadiusOfGyration2(protein, verbose=True).run()
+    input_tpr = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu.tpr"
 
     # Load your trajectory and atom group
     # Replace 'your_trajectory.dcd' and 'your_topology.pdb' with your actual trajectory and topology files
-    u = mda.Universe('your_topology.pdb', 'your_trajectory.dcd')
+    u = mda.Universe(topolgy=input_tpr, trajectory=iput_xtc)
     atomgroup = u.select_atoms('protein')  # Modify the selection as needed
 
     # Instantiate the RadiusOfGyration2 class
