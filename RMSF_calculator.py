@@ -109,7 +109,7 @@ def calculate_b_factor(root_path, results_folder="rmsf_results"):
 # Example usage:
 if __name__ == "__main__":
     input_xtc_file = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc"
-    #calculate_RMSF(input_xtc_file)
+    calculate_RMSF(input_xtc_file)
 
     root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5"
     calculate_b_factor(root_path)
