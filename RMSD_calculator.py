@@ -7,7 +7,7 @@ def pdb_file_from_xtc_name(file_path):
     # Split the input path into directory and filename
     dir_name, _ = os.path.split(file_path)
     # Create the search pattern for PDB files in the same directory
-    pdb_pattern = '*.pdb'
+    pdb_pattern = os.path.join(dir_name, '*.pdb')
     # Use glob to find PDB files matching the pattern
     pdb_files = glob.glob(pdb_pattern)
     # Check if any PDB files are found

@@ -84,11 +84,13 @@ class RadiusOfGyration2(AnalysisBase):  # subclass AnalysisBase
                    'Radius of Gyration (z-axis)',]
         self.df = pd.DataFrame(self.results, columns=columns)
 
-def comp_and_plot_rad_of_gyration(input_xtc, destination_root_path, input_pdb):
+def comp_and_plot_rad_of_gyration(input_xtc, destination_root_path):
     '''
     Computes the radius of gyration (average, x, y, and z direction) and plots them in Angstrom, against nanoseconds.
     Radius of Gyration is computed on the backbone(!) of the protein structure.
     '''
+    input_pdb = RMSD_calculator.pdb_file_from_xtc_name(input_xtc)
+
     # Load your trajectory and atom group
     u = mda.Universe(input_pdb, input_xtc)
 
@@ -132,7 +134,5 @@ def comp_and_plot_rad_of_gyration(input_xtc, destination_root_path, input_pdb):
 if __name__ == "__main__":
     input_xtc = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc"
     destination_root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure"
-    #input_pdb = RMSD_calculator.pdb_file_from_xtc_name(input_xtc)
-    input_pdb = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu.pdb"
 
-    comp_and_plot_rad_of_gyration(input_xtc, destination_root_path, input_pdb)
+    comp_and_plot_rad_of_gyration(input_xtc, destination_root_path)
