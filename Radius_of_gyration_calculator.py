@@ -119,12 +119,13 @@ def comp_and_plot_rad_of_gyration(input_xtc, destination_root_path, input_pdb):
         ax = rog_analysis.df.plot(x='Time (ns)', y=rog_analysis.df.columns[3:], ax=ax)
         ax.set_title(f'Radius of Gyration Over Time for {protein_name}')
         ax.set_ylabel('Radius of gyration (Å)')
-
+        #increase dots per inch for higher resolution
+        dpi = 300
         RMSF_visualizer.get_save_path_and_save_plot_in_new_folder(plt, rootpath=destination_root_path,
                                                                   rmsf_results_path=directory_path,
                                                                   plot_destination_root=destination_root_path,
                                                                   plot_name=f"radius_of_gyration_{protein_name}",
-                                                                  folder_name="radius_of_gyration")
+                                                                  folder_name="radius_of_gyration", dpi=dpi)
 
 
 # Example usage
