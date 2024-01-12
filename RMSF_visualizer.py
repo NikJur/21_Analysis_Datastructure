@@ -88,6 +88,18 @@ def get_save_path_and_save_plot(plt, rootpath, rmsf_results_path, plot_destinati
     print("Plot saved:", plot_save_path)
     plt.savefig(plot_save_path)
     plt.close()
+# replaces get_save_path_and_save_plot() -> need to find all usages and replace with new.
+def get_save_path_and_save_plot_in_new_folder(plt, rootpath, rmsf_results_path, plot_destination_root, plot_name, folder_name=""):
+    # Generate the corresponding destination path for saving the plot
+    relative_path = os.path.relpath(rmsf_results_path, rootpath)
+    new_folder_path = os.path.join(plot_destination_root, "plots", relative_path, folder_name)
+    if not os.path.exists(new_folder_path):
+        os.mkdir(new_folder_path)
+    plot_save_path = os.path.join(new_folder_path, (f"{plot_name}.png"))
+    # Save the plot
+    print("Plot saved:", plot_save_path)
+    plt.savefig(plot_save_path)
+    plt.close()
 
 def plot_rmsf(rootpath, directory, destination_root_path, chain_labels):
     # Get all files in the directory ending with "_rmsf.dat"
