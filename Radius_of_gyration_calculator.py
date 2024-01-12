@@ -1,7 +1,11 @@
+import os
 import MDAnalysis as mda
 from MDAnalysis.analysis.base import AnalysisBase
 import numpy as np
 import pandas as pd
+import RMSF_visualizer
+import RMSD_calculator
+import matplotlib.pyplot as plt
 
 def radgyr(atomgroup, masses, total_mass=None):
     # coordinates change for each frame
@@ -23,8 +27,6 @@ def radgyr(atomgroup, masses, total_mass=None):
     rog_sq = np.sum(masses*sq_rs, axis=1)/total_mass
     # square root and return
     return np.sqrt(rog_sq)
-
-
 
 class RadiusOfGyration2(AnalysisBase):  # subclass AnalysisBase
 
@@ -82,28 +84,54 @@ class RadiusOfGyration2(AnalysisBase):  # subclass AnalysisBase
                    'Radius of Gyration (z-axis)',]
         self.df = pd.DataFrame(self.results, columns=columns)
 
+def comp_and_plot_rad_of_gyration(input_xtc, destination_root_path, input_pdb):
+    '''
+    Computes the radius of gyration (average, x, y, and z direction) and plots them in Angstrom, against nanoseconds.
+    Radius of Gyration is computed on the backbone(!) of the protein structure.
+    '''
+    # Load your trajectory and atom group
+    u = mda.Universe(input_pdb, input_xtc)
+
+    directory_path = os.path.dirname(input_pdb)     # Get the directory path from the file path
+    number_proteins = RMSD_calculator.calulate_number_proteins_by_chains(u, input_xtc)
+    chain_labels = RMSF_visualizer.read_protein_names(file_path=directory_path, last_folder_name="")
+
+    # Iterate through each protein chain
+    for protein_index in range(number_proteins):
+        # Select atoms belonging to the current protein chain
+        chain_id = chr(protein_index + 65)  # Convert index to character ('A' for 0, 'B' for 1, and so on)
+        atomgroup = u.select_atoms(f"chainID {chain_id} and (backbone or name BB)")
+
+        # Use the chain_name_part to get the protein name from chain_labels dictionary
+        protein_name = f'{chain_labels["chain_labels"].get(chain_id, chain_id)}'
+
+
+        # Instantiate the RadiusOfGyration2 class
+        rog_analysis = RadiusOfGyration2(atomgroup)
+        # Run the analysis on the trajectory
+        rog_analysis.run()
+
+        # Convert picoseconds to nanoseconds (1 ps = 0.001 ns) and adds it as a column at beginning
+        rog_analysis.df.insert(1, 'Time (ns)', rog_analysis.df['Time (ps)'] * 0.001)
+
+    ## Plotting
+        fig, ax = plt.subplots(figsize=(16, 6))   # Set the figure size (adjust the width as needed)
+        ax = rog_analysis.df.plot(x='Time (ns)', y=rog_analysis.df.columns[3:], ax=ax)
+        ax.set_title(f'Radius of Gyration Over Time for {protein_name}')
+        ax.set_ylabel('Radius of gyration (Å)')
+
+        RMSF_visualizer.get_save_path_and_save_plot_in_new_folder(plt, rootpath=destination_root_path,
+                                                                  rmsf_results_path=directory_path,
+                                                                  plot_destination_root=destination_root_path,
+                                                                  plot_name=f"radius_of_gyration_{protein_name}",
+                                                                  folder_name="radius_of_gyration")
+
+
 # Example usage
 if __name__ == "__main__":
-    iput_xtc = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc"
-    #rog_base = RadiusOfGyration2(protein, verbose=True).run()
-    input_tpr = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu.tpr"
+    input_xtc = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc"
+    destination_root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure"
+    #input_pdb = RMSD_calculator.pdb_file_from_xtc_name(input_xtc)
+    input_pdb = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu.pdb"
 
-    # Load your trajectory and atom group
-    # Replace 'your_trajectory.dcd' and 'your_topology.pdb' with your actual trajectory and topology files
-    u = mda.Universe(topolgy=input_tpr, trajectory=iput_xtc)
-    atomgroup = u.select_atoms('protein')  # Modify the selection as needed
-
-    # Instantiate the RadiusOfGyration2 class
-    rog_analysis = RadiusOfGyration2(atomgroup)
-
-    # Run the analysis on the trajectory
-    rog_analysis.run()
-
-    # Access the results
-    average_rog = rog_analysis.average
-    df_results = rog_analysis.df
-
-    # Print or use the results as needed
-    print("Average Radius of Gyration:", average_rog)
-    print("DataFrame of Results:")
-    print(df_results)
+    comp_and_plot_rad_of_gyration(input_xtc, destination_root_path, input_pdb)
