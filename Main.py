@@ -62,7 +62,8 @@ def process_RMSF(xtc_PBCunwrapped):
 def process_rad_gyration(xtc_PBCunwrapped):
     try:
         print("Processing:", xtc_PBCunwrapped)
-        Radius_of_gyration_calculator.comp_and_plot_rad_of_gyration(xtc_PBCunwrapped)
+        Radius_of_gyration_calculator.comp_and_plot_rad_of_gyration(xtc_PBCunwrapped,
+                                                                    destination_root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure")
         checksum = Checksum.compute_checksum_CRC32(xtc_PBCunwrapped)
         with file_write_lock:
             Checksum.store_checksum(xtc_PBCunwrapped, checksum, "process_rad_gyration")
@@ -156,7 +157,7 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
         print("Computing RMSF complete.")
 
     ## Calculate radius of gyrations and save the plots
-    if calculate_RMSF:
+    if radius_gyration:
         PBCunwrapped_list3 = []
         for root, dirs, files in os.walk(root_path):
             for file in files:
@@ -178,7 +179,7 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
 # Example usage
 if __name__ == "__main__":
     traverse_directory_tree_parallel(root_path="./", remove_solvent=False, calculate_RMSD=False, calculate_RMSF=False,
-                                     radius_gyration)
+                                     radius_gyration=True)
 
 #    RMSD_visualizer.plt_dat_files(root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure",
 #                                  destination_root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure",
