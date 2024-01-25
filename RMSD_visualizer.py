@@ -44,7 +44,11 @@ def plot_rmsd(rootpath, directory, destination_root_path, chain_labels):
     # Plot the RMSD data for each chain with custom legend labels
     for chain_name, rmsd_values in rmsd_data.items():
         label = f'{chain_labels["chain_labels"].get(chain_name, chain_name)} ({chain_name})'
-        plt.plot(time_axis, rmsd_values, label=label)
+
+################################################################# Get rid of below if and un-tab the plt.plt() to show all labels & curves###################
+        if chain_labels["chain_labels"].get(chain_name, chain_name) in ["FkpA", "RbsB", "SpeA"]:
+            plt.plot(time_axis, rmsd_values, label=label)
+#############################################################################################################################################################
 
     # Set custom x-axis ticks every 100 ns
     custom_ticks = range(0, int(max(time_axis)) + 100, 100)
@@ -74,7 +78,7 @@ def plot_rmsd(rootpath, directory, destination_root_path, chain_labels):
 
     # Save plot
     RMSF_visualizer.get_save_path_and_save_plot(plt, rootpath, rmsf_results_path=directory, plot_destination_root=destination_root_path,
-                                plot_name="RMSD_all_from_that_take")
+                                plot_name="RMSD_all_from_that_take__FkpA_RbsB_SpeA")
 
 def plot_rmsd_minus_250_ns(rootpath, directory, destination_root_path, chain_labels):
     """
@@ -109,7 +113,12 @@ def plot_rmsd_minus_250_ns(rootpath, directory, destination_root_path, chain_lab
         # Exclude the first 250 ns from the RMSD values
         rmsd_values = rmsd_values[int(round(250*frames_per_ns)):]
         label = f'{chain_labels["chain_labels"].get(chain_name, chain_name)} ({chain_name})'
-        plt.plot(time_axis, rmsd_values, label=label)
+
+################################################################# Get rid of below if and un-tab the plt.plt() to show all labels & curves###################
+        if chain_labels["chain_labels"].get(chain_name, chain_name) in ["FkpA", "RbsB", "SpeA"]:
+            plt.plot(time_axis, rmsd_values, label=label)
+#############################################################################################################################################################
+
 
     # Set custom x-axis ticks every 100 ns
     # custom_ticks = range(250, int(max(time_axis)) + 100, 100)
@@ -147,7 +156,7 @@ def plot_rmsd_minus_250_ns(rootpath, directory, destination_root_path, chain_lab
 
     # Save plot
     RMSF_visualizer.get_save_path_and_save_plot(plt, rootpath, rmsf_results_path=directory, plot_destination_root=destination_root_path,
-                                plot_name="RMSD_all_from_that_take_minus_250_ns_at_beginning")
+                                plot_name="RMSD_all_from_that_take_minus_250_ns_at_beginning__FkpA_RbsB_SpeA")
 
 
 
@@ -166,4 +175,9 @@ def plt_dat_files(root_path, destination_root_path, results_folder="rmsd_results
 if __name__ == "__main__":
     root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure"
     destination_root_path = root_path
-    plt_dat_files(root_path, destination_root_path, results_folder="rmsd_results")
+    #plt_dat_files(root_path, destination_root_path, results_folder="rmsd_results", all_takes_rmsd=True, rmsd_minus_250ns=True)
+
+    root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/1_monomer/Take_5/"
+    directory = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/1_monomer/Take_5/rmsd_results"
+    chain_labels = RMSF_visualizer.read_protein_names(root_path, last_folder_name="rmsd_results")
+    plot_rmsd_minus_250_ns(root_path,directory, destination_root_path, chain_labels)
