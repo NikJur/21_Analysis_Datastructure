@@ -2,7 +2,7 @@ import os
 import matplotlib.pyplot as plt
 import numpy as np
 import yaml
-
+import pandas as pd
 
 def extract_parent_path(file_path, last_folder_name = "rmsf_results"):
     # Split the file path into components
@@ -142,7 +142,13 @@ def plot_rmsf(rootpath, directory, destination_root_path, chain_labels):
     protein_idx = 0
     for chain_name, data in rmsf_data.items():
         label = f'{chain_labels["chain_labels"].get(chain_name, chain_name)} ({chain_name})'
-        plt.plot(data['residue_numbers'], data['rmsf_values'] + protein_idx * 2, label=label, alpha=0.7)
+
+        ################################################################# Get rid of below if and un-tab the plt.plt() to show all labels & curves###################
+        if chain_labels["chain_labels"].get(chain_name, chain_name) in ["FkpA", "RbsB", "SpeA", "SpeA (Take 1)", "SpeA (Take 2)", "SpeA (Take 3)", "SpeA (Take 4)", "SpeA (Take 5)"]:
+            plt.plot(data['residue_numbers'], data['rmsf_values'], label=label, alpha=0.7)# + protein_idx * 2, label=label, alpha=0.7) for waterfall effect
+      ######see for waterfall effect previous line
+        #############################################################################################################################################################
+
         protein_idx += 1
 
     # Set labels and title
@@ -156,9 +162,84 @@ def plot_rmsf(rootpath, directory, destination_root_path, chain_labels):
     plt.legend()
 
     # Save plot
-    get_save_path_and_save_plot(plt, rootpath, rmsf_results_path=directory, plot_destination_root= destination_root_path, plot_name= "RMSF_waterfall")
+    get_save_path_and_save_plot(plt, rootpath, rmsf_results_path=directory, plot_destination_root= destination_root_path, plot_name= "RMSF_waterfall__SpeA_across_takes_2")
 
+def csv_pandas_SD_saver(dir_csv_filename, csv_column_name, residue_numbers, average_rmsf, std_rmsf):
+    if os.path.exists(dir_csv_filename):
+        # Load existing DataFrame
+        df_rmsf = pd.read_csv(dir_csv_filename)
+    else:
+        # Create a new DataFrame if the CSV file doesn't exist
+        df_rmsf = pd.DataFrame(columns=['Residue_Number', 'Average_RMSF', 'SD_RMSF'])
 
+    # Append new data to the DataFrame
+    df_new_data = pd.DataFrame({f'{csv_column_name}_Residue_Number': residue_numbers,
+                                f'{csv_column_name}_Average_RMSF': average_rmsf,
+                                f'{csv_column_name}_SD_RMSF': std_rmsf})
+
+    # Save the DataFrame to the CSV file
+    df_rmsf = pd.concat([df_rmsf, df_new_data], ignore_index=True)
+    df_rmsf.to_csv(dir_csv_filename, index=False)
+
+def plot_averaged_rmsf(rootpath, directory, destination_root_path, chain_labels):
+    # Get all files in the directory ending with "_rmsf.dat"
+    rmsf_files = [file for file in os.listdir(directory) if file.endswith('_rmsf.dat')]
+
+    if not rmsf_files:
+        print("No RMSF files found in the specified directory.")
+        return
+
+    # Create a dictionary to store RMSF data for each chain
+    rmsf_data = {}
+
+    # Iterate through RMSF files
+    for file_name in rmsf_files:
+        chain_name = file_name.split('_')[0]
+        file_path = os.path.join(directory, file_name)
+
+        # Load RMSF values from the file
+        data = np.loadtxt(file_path)
+        residue_numbers = data[:, 0]
+        rmsf_values = data[:, 1]
+
+        rmsf_data[chain_name] = {'residue_numbers': residue_numbers, 'rmsf_values': rmsf_values}
+
+    # Set a larger figure size
+    plt.figure(figsize=(6, 4))  # Adjust the values (width, height) as needed
+
+    # Create arrays to store the average and standard deviation (or error) values
+    average_rmsf = np.zeros_like(rmsf_data[list(rmsf_data.keys())[0]]['rmsf_values'])
+    std_rmsf = np.zeros_like(rmsf_data[list(rmsf_data.keys())[0]]['rmsf_values'])
+    # Calculate the average and standard deviation (or error) for each residue position
+    for chain_name, data in rmsf_data.items():
+        average_rmsf += data['rmsf_values']
+    # Calculate the average
+    average_rmsf /= len(rmsf_data)
+    # Calculate the standard deviation (or error)
+    for chain_name, data in rmsf_data.items():
+        std_rmsf += (data['rmsf_values'] - average_rmsf) ** 2
+    std_rmsf = np.sqrt(std_rmsf / len(rmsf_data))
+
+    csv_pandas_SD_saver(dir_csv_filename=/home/akv16273/Desktop/SpeA_RMSF_averages.csv, csv_column_name="CHARMM36",
+                        residue_numbers=data['residue_numbers'], average_rmsf=average_rmsf, std_rmsf=std_rmsf)
+
+    # Plot the average RMSF with error bars
+    plt.fill_between(data['residue_numbers'], average_rmsf - std_rmsf, average_rmsf + std_rmsf, color='black', alpha=0.2,
+                     label='Error Region', edgecolor=None)
+    plt.plot(data['residue_numbers'], average_rmsf, label='Average RMSF', color='black', alpha=0.9)
+
+    # Set labels and title
+    plt.xlabel('Residue Number')
+    plt.ylabel('RMSF')
+    plt.title('Average RMSF with error')
+
+    # Add faint grid
+    plt.grid(alpha=0.4)
+    # Add legend
+    plt.legend()
+
+    # Save plot
+    get_save_path_and_save_plot(plt, rootpath, rmsf_results_path=directory, plot_destination_root= destination_root_path, plot_name= "RMSF_averaged__SpeA_across_takes")
 
 def plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results"):
     recreate_plots_structure(root_path, destination_root_path, target_name=results_folder)
@@ -172,5 +253,10 @@ def plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results
 # Example usage
 if __name__ == "__main__":
     root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure"
-    destination_root_path = "/home/akv16273/Desktop/"
-    plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results")
+    destination_root_path = root_path
+    # plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results")
+
+    root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/SpeA_across_takes"
+    directory = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/SpeA_across_takes/rmsf_results"
+    chain_labels = read_protein_names(root_path, last_folder_name="rmsf_results")
+    plot_averaged_rmsf(root_path, directory, destination_root_path, chain_labels)
