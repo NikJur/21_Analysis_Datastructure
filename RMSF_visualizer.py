@@ -220,7 +220,7 @@ def plot_averaged_rmsf(rootpath, directory, destination_root_path, chain_labels)
         std_rmsf += (data['rmsf_values'] - average_rmsf) ** 2
     std_rmsf = np.sqrt(std_rmsf / len(rmsf_data))
 
-    csv_pandas_SD_saver(dir_csv_filename=/home/akv16273/Desktop/SpeA_RMSF_averages.csv, csv_column_name="CHARMM36",
+    csv_pandas_SD_saver(dir_csv_filename="/home/akv16273/Desktop/SpeA_RMSF_averages.csv", csv_column_name="CHARMM36",
                         residue_numbers=data['residue_numbers'], average_rmsf=average_rmsf, std_rmsf=std_rmsf)
 
     # Plot the average RMSF with error bars
