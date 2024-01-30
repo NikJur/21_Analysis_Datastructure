@@ -162,7 +162,7 @@ def plot_rmsf(rootpath, directory, destination_root_path, chain_labels):
     plt.legend()
 
     # Save plot
-    get_save_path_and_save_plot(plt, rootpath, rmsf_results_path=directory, plot_destination_root= destination_root_path, plot_name= "RMSF_waterfall__SpeA_across_takes_2")
+    get_save_path_and_save_plot(plt, rootpath, rmsf_results_path=directory, plot_destination_root= destination_root_path, plot_name= "RMSF__SpeA_across_takes_2")
 
 def csv_pandas_SD_saver(dir_csv_filename, csv_column_name, residue_numbers, average_rmsf, std_rmsf):
     if os.path.exists(dir_csv_filename):
@@ -178,7 +178,7 @@ def csv_pandas_SD_saver(dir_csv_filename, csv_column_name, residue_numbers, aver
                                 f'{csv_column_name}_SD_RMSF': std_rmsf})
 
     # Save the DataFrame to the CSV file
-    df_rmsf = pd.concat([df_rmsf, df_new_data], ignore_index=True)
+    df_rmsf = pd.concat([df_rmsf, df_new_data], axis=1)
     df_rmsf.to_csv(dir_csv_filename, index=False)
 
 def plot_averaged_rmsf(rootpath, directory, destination_root_path, chain_labels):
@@ -219,10 +219,10 @@ def plot_averaged_rmsf(rootpath, directory, destination_root_path, chain_labels)
     for chain_name, data in rmsf_data.items():
         std_rmsf += (data['rmsf_values'] - average_rmsf) ** 2
     std_rmsf = np.sqrt(std_rmsf / len(rmsf_data))
-
-    csv_pandas_SD_saver(dir_csv_filename=/home/akv16273/Desktop/SpeA_RMSF_averages.csv, csv_column_name="CHARMM36",
-                        residue_numbers=data['residue_numbers'], average_rmsf=average_rmsf, std_rmsf=std_rmsf)
-
+#######Change column name prefix!! ########################################################
+    # csv_pandas_SD_saver(dir_csv_filename="/home/akv16273/Desktop/SpeA_RMSF_averages.csv", csv_column_name="Martini_2_PW",
+    #                     residue_numbers=data['residue_numbers'], average_rmsf=average_rmsf, std_rmsf=std_rmsf)
+#####################################################
     # Plot the average RMSF with error bars
     plt.fill_between(data['residue_numbers'], average_rmsf - std_rmsf, average_rmsf + std_rmsf, color='black', alpha=0.2,
                      label='Error Region', edgecolor=None)
@@ -239,7 +239,7 @@ def plot_averaged_rmsf(rootpath, directory, destination_root_path, chain_labels)
     plt.legend()
 
     # Save plot
-    get_save_path_and_save_plot(plt, rootpath, rmsf_results_path=directory, plot_destination_root= destination_root_path, plot_name= "RMSF_averaged__SpeA_across_takes")
+    get_save_path_and_save_plot(plt, rootpath, rmsf_results_path=directory, plot_destination_root= destination_root_path, plot_name= "RMSF_averaged__SpeA_across_takes", dpi=600)
 
 def plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results"):
     recreate_plots_structure(root_path, destination_root_path, target_name=results_folder)
@@ -256,7 +256,8 @@ if __name__ == "__main__":
     destination_root_path = root_path
     # plt_dat_files(root_path, destination_root_path, results_folder="rmsf_results")
 
-    root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/SpeA_across_takes"
-    directory = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/SpeA_across_takes/rmsf_results"
+    root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/1_monomer/SpeA_across_takes/"
+    directory = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/1_monomer/SpeA_across_takes/rmsf_results"
     chain_labels = read_protein_names(root_path, last_folder_name="rmsf_results")
+    plot_rmsf(root_path, directory, destination_root_path, chain_labels)
     plot_averaged_rmsf(root_path, directory, destination_root_path, chain_labels)
