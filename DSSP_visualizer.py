@@ -2,6 +2,7 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 import numpy as np
 import matplotlib.colors as mcolors
+import os
 
 
 def load_dssp_matrix(file_path):
@@ -9,11 +10,17 @@ def load_dssp_matrix(file_path):
         file_content = []
         with open(file_path, 'r') as file:
             # Skip header lines if any
+            line_number = 0
             for line in file:
+                line_number += 1
+                if line_number % 10 != 0:  # Skip every line that is not a multiple of ten
+                    continue
                 if line.startswith('#'):
                     continue
                 row = [ord(character) for character in line.rstrip()]
                 file_content.append(row)
+                if line_number >= 10030:  # Stop reading lines after reaching line 1000
+                    break
 
             dssp_matrix = np.array(file_content)
 
@@ -60,8 +67,150 @@ def plot_dssp_heatmap(dssp_matrix):
     plt.show()
 
 
-if __name__ == "__main__":
-    file_path = "/home/akv16273/Desktop/dssp.dat"
+def plot_secondary_structure_percentages(dssp_matrix):
+    total_counts = np.sum(dssp_matrix != ord('-'), axis=1) # Count residues that are not '-'
 
-    dssp_matrix = load_dssp_matrix(file_path)
-    plot_dssp_heatmap(dssp_matrix)
+    # Grouping similar secondary structures and counting them
+    counts_alpha_helix = np.sum((dssp_matrix == ord('H')) | (dssp_matrix == ord('G')) | (dssp_matrix == ord('I')) | (dssp_matrix == ord('P')), axis=1)
+    counts_beta_structures = np.sum((dssp_matrix == ord('B')) | (dssp_matrix == ord('E')), axis=1)
+    counts_other_structures = np.sum((dssp_matrix == ord('S')) | (dssp_matrix == ord('T')) | (dssp_matrix == ord('=')) | (dssp_matrix == ord('~')), axis=1)
+
+    # Calculating percentages
+    percentages_alpha_helix = (counts_alpha_helix / total_counts) * 100
+    percentages_beta_structures = (counts_beta_structures / total_counts) * 100
+    percentages_other_structures = (counts_other_structures / total_counts) * 100
+
+    plt.figure(figsize=(10, 6))
+    plt.stackplot(range(len(dssp_matrix)), percentages_alpha_helix, percentages_beta_structures, percentages_other_structures,
+                  labels=['Alpha Helix', 'Beta Structures', 'Other Structures'], colors=['red', 'orange', 'green'])
+    plt.xlabel('Time')
+    plt.ylabel('Percentage')
+    plt.title('Secondary Structure Percentages')
+    plt.legend(loc='upper left')
+    plt.show()
+
+
+def plot_multiple_dssp_files_across_takes(folder_path):
+    file_names = [f for f in os.listdir(folder_path) if f.endswith('.dat')]
+    num_files = len(file_names)
+
+    num_cols = 1  # Number of columns for subplots
+    num_rows = (num_files + num_cols - 1) // num_cols  # Calculate number of rows
+
+    fig, axes = plt.subplots(num_rows, num_cols, figsize=(7, 4))
+    axes = axes.flatten()  # Flatten the axes array for easier iteration
+
+    for i, file_name in enumerate(file_names):
+        file_path = os.path.join(folder_path, file_name)
+        dssp_matrix = load_dssp_matrix(file_path)
+        total_counts = np.sum(dssp_matrix != ord('-'), axis=1)  # Count residues that are not '-'
+        counts_alpha_helix = np.sum(
+            (dssp_matrix == ord('H')) | (dssp_matrix == ord('G')) | (dssp_matrix == ord('I')) | (
+                        dssp_matrix == ord('P')), axis=1)
+        counts_beta_structures = np.sum((dssp_matrix == ord('B')) | (dssp_matrix == ord('E')), axis=1)
+        counts_other_structures = np.sum(
+            (dssp_matrix == ord('S')) | (dssp_matrix == ord('T')) | (dssp_matrix == ord('=')) | (
+                        dssp_matrix == ord('~')), axis=1)
+        percentages_alpha_helix = (counts_alpha_helix / total_counts) * 100
+        percentages_beta_structures = (counts_beta_structures / total_counts) * 100
+        percentages_other_structures = (counts_other_structures / total_counts) * 100
+
+        ax = axes[i]
+        ax.stackplot(range(len(dssp_matrix)), percentages_alpha_helix, percentages_beta_structures,
+                     percentages_other_structures,
+                     labels=['Alpha Helix', 'Beta Structures', 'Other Structures'],
+                     colors=['red', 'orange', 'green'])
+        ax.set_ylabel(file_name[0:6])
+
+        ax.set_yticks([0, 50, 100])  # Set y-axis ticks
+        # Set y-axis tick labels with the % symbol
+        y_tick_labels = [f'{tick} %' for tick in ax.get_yticks()]
+        ax.set_yticklabels(y_tick_labels)
+
+        # Remove x-axis labels except for the bottom subplot
+        if i < len(axes) - 1:
+            ax.set_xticklabels([])
+
+    # Remove any unused subplots
+    for j in range(i + 1, len(axes)):
+        fig.delaxes(axes[j])
+
+    # Set x-axis label for the bottom subplot
+    axes[-1].set_xlabel('Time (ns)')
+
+    # Create a single legend outside the loop
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc='upper right')
+    ax.set_xlabel('Time (ns)')
+
+    plt.tight_layout()
+    plt.show()
+
+
+def plot_multiple_dssp_files_across_ForceFields(folder_path):
+    file_names = [f for f in os.listdir(folder_path) if f.endswith('.dat')]
+    num_files = len(file_names)
+
+    num_cols = 1  # Number of columns for subplots
+    num_rows = (num_files + num_cols - 1) // num_cols  # Calculate number of rows
+
+    fig, axes = plt.subplots(num_rows, num_cols, figsize=(7, 4))
+    axes = axes.flatten()  # Flatten the axes array for easier iteration
+
+    for i, file_name in enumerate(file_names):
+        file_path = os.path.join(folder_path, file_name)
+        dssp_matrix = load_dssp_matrix(file_path)
+        total_counts = np.sum(dssp_matrix != ord('-'), axis=1)  # Count residues that are not '-'
+        counts_alpha_helix = np.sum(
+            (dssp_matrix == ord('H')) | (dssp_matrix == ord('G')) | (dssp_matrix == ord('I')) | (
+                        dssp_matrix == ord('P')), axis=1)
+        counts_beta_structures = np.sum((dssp_matrix == ord('B')) | (dssp_matrix == ord('E')), axis=1)
+        counts_other_structures = np.sum(
+            (dssp_matrix == ord('S')) | (dssp_matrix == ord('T')) | (dssp_matrix == ord('=')) | (
+                        dssp_matrix == ord('~')), axis=1)
+        percentages_alpha_helix = (counts_alpha_helix / total_counts) * 100
+        percentages_beta_structures = (counts_beta_structures / total_counts) * 100
+        percentages_other_structures = (counts_other_structures / total_counts) * 100
+
+        ax = axes[i]
+        ax.stackplot(range(len(dssp_matrix)), percentages_alpha_helix, percentages_beta_structures,
+                     percentages_other_structures,
+                     labels=['Alpha Helix', 'Beta Structures', 'Other Structures'],
+                     colors=['red', 'orange', 'green'])
+        ax.set_ylabel(file_name[0:6])
+
+        ax.set_yticks([0, 50, 100])  # Set y-axis ticks
+        # Set y-axis tick labels with the % symbol
+        y_tick_labels = [f'{tick} %' for tick in ax.get_yticks()]
+        ax.set_yticklabels(y_tick_labels)
+
+        # Remove x-axis labels except for the bottom subplot
+        if i < len(axes) - 1:
+            ax.set_xticklabels([])
+
+    # Remove any unused subplots
+    for j in range(i + 1, len(axes)):
+        fig.delaxes(axes[j])
+
+    # Set x-axis label for the bottom subplot
+    axes[-1].set_xlabel('Time (ns)')
+
+    # Create a single legend outside the loop
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc='upper right')
+    ax.set_xlabel('Time (ns)')
+
+    plt.tight_layout()
+    plt.show()
+
+
+if __name__ == "__main__":
+    file_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/Take_1/SpeA_dssp.dat"
+
+    #dssp_matrix = load_dssp_matrix(file_path)
+    #plot_dssp_heatmap(dssp_matrix)
+    #plot_secondary_structure_percentages(dssp_matrix)
+
+    folder_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/SpeA_across_takes/dssp_results/"
+    plot_multiple_dssp_files_across_takes(folder_path)
+    plot_multiple_dssp_files_across_ForceFields(folder_path)
