@@ -1,0 +1,225 @@
+import os
+import sparse
+import numpy as np
+import matplotlib.pyplot as plt
+import yaml
+
+y_label = ["AMBER", "CHARMM", "SIRAH", "M3", "M2", "M2 (PW)"]
+colours = ['blue','orange','green','red','purple','brown']
+
+# List of folders
+folder_paths = [
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/",
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/1_monomer/",
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/",
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/",
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/",
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/"
+]
+
+def plot_interaction_duration(folder_paths, y_label):
+    interaction_durations = {}
+
+    for folder in range(len(folder_paths)):
+        dir = folder_paths[folder]
+
+        # Initialize list to store interaction durations for the current folder
+        interaction_durations[folder] = []
+
+        # Loop over files in the directory
+        for file in os.listdir(dir):
+            if file.endswith(".npz"):
+                # Load matrix from sparse format
+                sparse_arr_num_neighbours = sparse.load_npz(os.path.join(dir, file))
+                np_num_neighbours = sparse_arr_num_neighbours.todense()
+
+                # Binarise matrix (it has number contacts per atom originally)
+                binary_matrix = np.sign(np_num_neighbours)
+
+
+                # Iterate through the 13x13 interaction matrix with z dimension of 1000 frames
+                for i in range(binary_matrix.shape[0]):
+                    for j in range(i+1, binary_matrix.shape[1]):  # Only need to check upper triangular matrix
+                        interaction = 0
+                        for k in range(binary_matrix.shape[2]-1):
+                            if binary_matrix[i,j, k] == 1:
+                                interaction += 1
+                            else:
+                                if interaction != 0:
+                                    interaction_durations[folder].append(interaction)
+                                    interaction = 0
+                        if binary_matrix[i,j, binary_matrix.shape[2]-1] == 1:
+                            interaction +=1
+                        if interaction != 0:
+                            interaction_durations[folder].append(interaction)
+
+    # Plot histogram of interaction durations for all folders
+    plt.figure(figsize=(6, 4))
+    for folder in range(len(folder_paths)):
+        plt.hist(interaction_durations[folder], bins=50, alpha=0.5, label=y_label[folder])
+
+    plt.xlabel('Interaction Duration (frames)')
+    plt.ylabel('Frequency')
+    plt.title('Histogram of Protein Interaction Durations')
+    plt.grid(True)
+    plt.legend()
+    plt.show()
+    return None
+
+def plot_all_interactions_numbers(folder_paths, y_label, colours):
+    plt.figure(figsize=(6, 4))
+
+    for folder in range(len(folder_paths)):
+        dir = folder_paths[folder]
+
+        i = 0
+        # Loop over files in the directory
+        for file in os.listdir(dir):
+            if file.endswith(".npz"):
+                # Load matrix from sparse format
+                sparse_arr_num_neighbours = sparse.load_npz(os.path.join(dir, file))
+                np_num_neighbours = sparse_arr_num_neighbours.todense()
+
+                # Binarise matrix (it has number contacts per atom originally)
+                binary_matrix = np.sign(np_num_neighbours)
+
+                # Sum along the second dimension (axis=1) to get the number of contacts per protein per frame
+                # then sum long the first dimension (axis=0) and then divide by two to get all protein interactions (pairwise) but don't count them twice
+                contacts_per_frame_prelim = np.sum(binary_matrix, axis=1)
+                contacts_per_frame = np.sum(contacts_per_frame_prelim, axis=0)/2
+
+                if i == 0:
+                    contacts_per_frame_across_takes = contacts_per_frame
+                else:
+                    contacts_per_frame_across_takes += contacts_per_frame
+                i += 1
+
+        # Count the number of .npz files
+        num_npz_files = sum(1 for file in os.listdir(dir) if file.endswith(".npz"))
+
+        # Average the contacts_per_frame_all_takes by the number of npz files
+        average_contacts_per_frame = contacts_per_frame_across_takes / num_npz_files
+
+        # Determine line style for the curves
+        linestyle = '-' if folder < 3 else '--'
+
+        plt.plot(average_contacts_per_frame, label=y_label[folder], color=colours[folder], linestyle=linestyle)
+
+    plt.xlabel('Time (ns)')
+    plt.ylabel('Number of Interactions')
+    plt.title('Count of all Protein Interactions')
+    plt.grid(True)
+    plt.legend(ncol=2)
+    plt.show()
+    return None
+
+
+def Total_number_of_nanoseconds_spent_interacting(folder_paths, y_label, colors):
+    # Initialize a figure and axis
+    plt.figure(figsize=(10, 6))
+    ax = plt.subplot(111)
+
+    # create matrix for proteins
+    results_for_protein = np.zeros((6,13))
+
+    results = {}  # Store results for each protein
+    # plt.figure(figsize=(6,4))
+    for folder in range(len(folder_paths)):
+        dir = folder_paths[folder]
+
+        i = 0
+        # Loop over files in the directory
+        for file in os.listdir(dir):
+            if file.endswith(".npz"):
+                # Load matrix from sparse format
+                sparse_arr_num_neighbours = sparse.load_npz(os.path.join(dir, file))
+                np_num_neighbours = sparse_arr_num_neighbours.todense()
+
+                # Binarise matrix (it has number contacts per atom originally)
+                binary_matrix = np.sign(np_num_neighbours)
+
+                # sum long the third dimension (axis=2) to get ns-interactions over simulation time
+                # Sum along the second dimension (axis=1) to get the number of contacts per protein
+                contacts_per_frame_prelim = np.sum(binary_matrix, axis=2)
+                contact_duration_per_protein = np.sum(contacts_per_frame_prelim, axis=1)
+
+                if i == 0:
+                    contacts_per_protein_across_takes = contact_duration_per_protein
+                else:
+                    contacts_per_protein_across_takes += contact_duration_per_protein
+                i += 1
+
+        # Count the number of .npz files
+        num_npz_files = sum(1 for file in os.listdir(dir) if file.endswith(".npz"))
+
+        # Average the contacts_per_protein_all_takes by the number of npz files
+        average_contacts_per_protein = contacts_per_protein_across_takes / num_npz_files
+
+        # Read protein names from the YAML file
+        print("Force Field:", y_label[folder])
+
+        with open(os.path.join(dir, "protein_names.yaml"), "r") as g:
+            protein_names_mapping = yaml.safe_load(g)["chain_labels"]
+        with open(os.path.join(dir, "protein_names.yaml"), "r") as f:
+            protein_names = [protein_names_mapping[label] for label in yaml.safe_load(f)["chain_labels"]]
+
+        # Store the results with protein labels
+        for i, name in enumerate(protein_names):
+            results[name] = average_contacts_per_protein[i]
+
+        # Sort results dictionary by values in descending order
+        sorted_results = dict(sorted(results.items(), key=lambda item: item[1], reverse=True))
+        print(sorted_results)
+
+        # sort by alphabetical name
+        alph_sorted_results = dict(sorted(results.items(), key=lambda item: item[0]))
+
+        # Fill results_for_protein with entries from alph_sorted_results
+        for i, (protein, value) in enumerate(alph_sorted_results.items()):
+            results_for_protein[folder, i] = value
+
+        protein_name_list = []
+        for i, (protein, value) in enumerate(alph_sorted_results.items()):
+            protein_name_list.append(protein)
+
+        # Define the desired order of proteins based on AMBER descending order
+        desired_order = ['OpgG', 'SpeA', 'FkpA', 'MalE', 'GlpQ', 'TolB', 'RbsB', 'MglB', 'Ecotin', 'GlnH', 'NDPK', 'YgiW', 'Tpx']
+
+        # Sort protein_name_list based on the desired order
+        sorted_protein_name_list = sorted(protein_name_list, key=lambda x: desired_order.index(x))
+
+    # Plot the results for each protein
+    width = 0.1  # Width of each bar
+    for folder in range(6):  # Iterate over the rows (folders) of the matrix
+        ax.bar(np.arange(13) + folder * width,
+               [results_for_protein[folder, protein_name_list.index(protein)] for protein in sorted_protein_name_list],
+               width, color=colors[folder],
+               label=y_label[folder])
+
+    # Set labels and title
+    ax.set_xlabel('Proteins')
+    ax.set_ylabel('Cumulative time (ns)')
+    ax.set_title('Sum (number of interactions x duration)')
+
+    # Set x-axis ticks and labels
+    ax.set_xticks(np.arange(13) + width * 2.5)  # Centering the ticks for each protein
+    ax.set_xticklabels([desired_order[i] for i in range(13)])
+
+    # Make 'SpeA' and 'FkpA' labels bold
+    for label in ax.get_xticklabels():
+        if label.get_text() in ['SpeA', 'FkpA']:
+            label.set_fontweight('bold')
+
+    # Add legend
+    ax.legend()
+
+    # Show plot
+    plt.tight_layout()
+    plt.show()
+    return None
+
+
+if __name__ == "__main__":
+    # plot_interaction_duration(folder_paths, y_label)
+    # plot_all_interactions_numbers(folder_paths, y_label, colours)
+    # Total_number_of_nanoseconds_spent_interacting(folder_paths, y_label, colors=colours)

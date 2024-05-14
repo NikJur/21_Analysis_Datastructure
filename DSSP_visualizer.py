@@ -151,7 +151,7 @@ def plot_multiple_dssp_files_across_ForceFields(folder_path):
     file_names = [f for f in os.listdir(folder_path) if f.endswith('.dat')]
     num_files = len(file_names)
 
-    num_cols = 1  # Number of columns for subplots
+    num_cols = 3  # Number of columns for subplots
     num_rows = (num_files + num_cols - 1) // num_cols  # Calculate number of rows
 
     fig, axes = plt.subplots(num_rows, num_cols, figsize=(7, 4))
@@ -175,7 +175,7 @@ def plot_multiple_dssp_files_across_ForceFields(folder_path):
         ax = axes[i]
         ax.stackplot(range(len(dssp_matrix)), percentages_alpha_helix, percentages_beta_structures,
                      percentages_other_structures,
-                     labels=['Alpha Helix', 'Beta Structures', 'Other Structures'],
+                     labels=['DSSP - Alpha Helix', 'DSSP - Beta Structures', 'DSSP - Other Structures'],
                      colors=['red', 'orange', 'green'])
         ax.set_ylabel(file_name[0:6])
 
@@ -205,12 +205,12 @@ def plot_multiple_dssp_files_across_ForceFields(folder_path):
 
 
 if __name__ == "__main__":
-    file_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/Take_1/SpeA_dssp.dat"
+    file_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/Take_1/1_SpeA_dssp.dat"
 
-    #dssp_matrix = load_dssp_matrix(file_path)
-    #plot_dssp_heatmap(dssp_matrix)
-    #plot_secondary_structure_percentages(dssp_matrix)
+    # dssp_matrix = load_dssp_matrix(file_path)
+    # plot_dssp_heatmap(dssp_matrix)
+    # plot_secondary_structure_percentages(dssp_matrix)
 
-    folder_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/SpeA_across_takes/dssp_results/"
-    plot_multiple_dssp_files_across_takes(folder_path)
+    folder_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/plots/dssp_results/"
+    # plot_multiple_dssp_files_across_takes(folder_path)
     plot_multiple_dssp_files_across_ForceFields(folder_path)

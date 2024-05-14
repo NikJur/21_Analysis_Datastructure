@@ -178,8 +178,8 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
 
 # Example usage
 if __name__ == "__main__":
-    # traverse_directory_tree_parallel(root_path="./", remove_solvent=False, calculate_RMSD=True, calculate_RMSF=False,
-    #                                  radius_gyration=False)
+    traverse_directory_tree_parallel(root_path="./", remove_solvent=False, calculate_RMSD=False, calculate_RMSF=False,
+                                     radius_gyration=True)
 
    # RMSD_visualizer.plt_dat_files(root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure",
    #                               destination_root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure",
