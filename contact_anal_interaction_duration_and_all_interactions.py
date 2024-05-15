@@ -218,8 +218,80 @@ def Total_number_of_nanoseconds_spent_interacting(folder_paths, y_label, colors)
     plt.show()
     return None
 
+def most_popular_protein_pair_interactions_by_interactionduration(folder_paths, n, y_label, colours):
+    for folder in range(len(folder_paths)):
+        # Initialize an empty list to store matrices for each file
+        matrices = []
+        dir = folder_paths[folder]
+
+        i = 0
+        # Loop over files in the directory
+        for file in os.listdir(dir):
+            if file.endswith(".npz"):
+                # Load matrix from sparse format
+                sparse_arr_num_neighbours = sparse.load_npz(os.path.join(dir, file))
+                np_num_neighbours = sparse_arr_num_neighbours.todense()
+
+                # Binarise matrix (it has number contacts per atom originally)
+                binary_matrix = np.sign(np_num_neighbours)
+
+                # Sum along the third dimension (axis=2) to get the duration of contacts per pairwise protein
+                contacts_pair_interaction_duration  = np.sum(binary_matrix, axis=2)
+
+                # Append the matrix to the list
+                matrices.append(contacts_pair_interaction_duration)
+
+        # Calculate mean and standard deviation
+        mean_matrix = np.mean(matrices, axis=0)
+        std_matrix = np.std(matrices, axis=0)
+
+        # Get the upper triangular part of the matrix
+        upper_triangle = np.triu(mean_matrix, k=1)
+        upper_std = np.triu(std_matrix, k=1)
+
+        # Get indices of the top n values
+        flat_indices = np.argsort(upper_triangle, axis=None)[-n:]
+        i_indices, j_indices = np.unravel_index(flat_indices, upper_triangle.shape)
+
+        # Load protein names mapping
+        with open(os.path.join(dir, "protein_names.yaml"), "r") as g:
+            protein_names_mapping = yaml.safe_load(g)["chain_labels"]
+
+
+        print(f"Top {n} values for folder {y_label[folder]}:")
+        for i in range(n):
+            # Get protein names corresponding to the indices
+            protein_i = protein_names_mapping[chr(ord('A') + i_indices[i])]
+            protein_j = protein_names_mapping[chr(ord('A') + j_indices[i])]
+            print(
+                f"Value: {upper_triangle[i_indices[i], j_indices[i]]}, Index: ({i_indices[i]}, {j_indices[i]}) = ({protein_i}, {protein_j})")
+
+        # Extract top values and corresponding standard deviations
+        top_values = upper_triangle[i_indices, j_indices]
+        corresponding_std = upper_std[i_indices, j_indices]
+
+        # Sort top values and corresponding standard deviations in descending order
+        sorted_indices = np.argsort(top_values)[::-1]
+        top_values = top_values[sorted_indices]
+        corresponding_std = corresponding_std[sorted_indices]
+
+        # Plot
+        plt.figure(figsize=(10, 4))
+        plt.bar(range(n), top_values, yerr=corresponding_std, align='center', alpha=0.7, capsize=5)
+        plt.xlabel('Index')
+        plt.ylabel('Value')
+        plt.title('Top {} Pairwise Interaction Times for {}'.format(n, dir))
+        # Get protein names corresponding to the indices
+        plt.xticks(range(n), ['({}, {})'.format(protein_names_mapping[chr(ord('A') + i_indices[i])],
+                                                protein_names_mapping[chr(ord('A') + j_indices[i])]) for i in range(n)],
+                   rotation=45, ha='right')
+        plt.tight_layout()
+        plt.show()
+
+    return None
 
 if __name__ == "__main__":
     # plot_interaction_duration(folder_paths, y_label)
     # plot_all_interactions_numbers(folder_paths, y_label, colours)
     # Total_number_of_nanoseconds_spent_interacting(folder_paths, y_label, colors=colours)
+    most_popular_protein_pair_interactions_by_interactionduration(folder_paths,3, y_label, colours)

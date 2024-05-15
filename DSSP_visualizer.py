@@ -148,26 +148,31 @@ def plot_multiple_dssp_files_across_takes(folder_path):
 
 
 def plot_multiple_dssp_files_across_ForceFields(folder_path):
-    file_names = [f for f in os.listdir(folder_path) if f.endswith('.dat')]
-    num_files = len(file_names)
+    # List of files to plot in the correct order
+    list_of_files = [
+        'AMBER_1_RbsB_dssp.dat', 'CHARMM_1_RbsB_dssp.dat', 'SIRAH_1_RbsB_dssp.dat',
+        'AMBER_1_FkpA_dssp.dat', 'CHARMM_1_FkpA_dssp.dat', 'SIRAH_1_FkpA_dssp.dat',
+        'AMBER_1_SpeA_dssp.dat', 'CHARMM_1_SpeA_dssp.dat', 'SIRAH_1_SpeA_dssp.dat'
+    ]
 
+    num_files = len(list_of_files)
     num_cols = 3  # Number of columns for subplots
     num_rows = (num_files + num_cols - 1) // num_cols  # Calculate number of rows
 
-    fig, axes = plt.subplots(num_rows, num_cols, figsize=(7, 4))
+    fig, axes = plt.subplots(num_rows, num_cols, figsize=(6, 5))
     axes = axes.flatten()  # Flatten the axes array for easier iteration
 
-    for i, file_name in enumerate(file_names):
+    for i, file_name in enumerate(list_of_files):
         file_path = os.path.join(folder_path, file_name)
         dssp_matrix = load_dssp_matrix(file_path)
         total_counts = np.sum(dssp_matrix != ord('-'), axis=1)  # Count residues that are not '-'
         counts_alpha_helix = np.sum(
             (dssp_matrix == ord('H')) | (dssp_matrix == ord('G')) | (dssp_matrix == ord('I')) | (
-                        dssp_matrix == ord('P')), axis=1)
+                    dssp_matrix == ord('P')), axis=1)
         counts_beta_structures = np.sum((dssp_matrix == ord('B')) | (dssp_matrix == ord('E')), axis=1)
         counts_other_structures = np.sum(
             (dssp_matrix == ord('S')) | (dssp_matrix == ord('T')) | (dssp_matrix == ord('=')) | (
-                        dssp_matrix == ord('~')), axis=1)
+                    dssp_matrix == ord('~')), axis=1)
         percentages_alpha_helix = (counts_alpha_helix / total_counts) * 100
         percentages_beta_structures = (counts_beta_structures / total_counts) * 100
         percentages_other_structures = (counts_other_structures / total_counts) * 100
@@ -177,28 +182,42 @@ def plot_multiple_dssp_files_across_ForceFields(folder_path):
                      percentages_other_structures,
                      labels=['DSSP - Alpha Helix', 'DSSP - Beta Structures', 'DSSP - Other Structures'],
                      colors=['red', 'orange', 'green'])
-        ax.set_ylabel(file_name[0:6])
 
+        # Set y-axis label to the protein name only for the subplots in the first column
+        if i % num_cols == 0:
+            ax.yaxis.set_label_position('left')  # Set y-axis label position to the left for the first column
+            ax.set_ylabel(file_name.split('_')[2].split('.')[0])
+
+        # Set y-axis ticks and labels on the right-hand side
+        ax.yaxis.tick_right()
+        ax.yaxis.set_label_position('right')
+
+        # Set y-axis ticks and labels
         ax.set_yticks([0, 50, 100])  # Set y-axis ticks
-        # Set y-axis tick labels with the % symbol
-        y_tick_labels = [f'{tick} %' for tick in ax.get_yticks()]
-        ax.set_yticklabels(y_tick_labels)
+        ax.set_yticklabels([f'{tick}%' for tick in [0, 50, 100]])  # Set y-axis tick labels with the % symbol
 
-        # Remove x-axis labels except for the bottom subplot
-        if i < len(axes) - 1:
-            ax.set_xticklabels([])
+        # # Set x-axis label for the bottom subplot
+        # if i >= (num_rows - 1) * num_cols:
+        #     ax.set_xlabel('Time (ns)')
+        ax.set_xticks([0, 500, 1000])  # Set x-axis ticks
+        # ax.set_xticklabels([0, 500, 1000])  # Set x-axis ticks
+        # ax.set_xlabel('Time (ns)')
+
+
+        # # Remove x-axis labels except for the bottom subplots
+        # if i < num_files - num_cols:
+        #     ax.set_xticklabels([])
+        ax.set_xticklabels([])
+
+
 
     # Remove any unused subplots
-    for j in range(i + 1, len(axes)):
+    for j in range(num_files, len(axes)):
         fig.delaxes(axes[j])
-
-    # Set x-axis label for the bottom subplot
-    axes[-1].set_xlabel('Time (ns)')
 
     # Create a single legend outside the loop
     handles, labels = ax.get_legend_handles_labels()
-    fig.legend(handles, labels, loc='upper right')
-    ax.set_xlabel('Time (ns)')
+    fig.legend(handles, labels, loc='upper right', bbox_to_anchor=(0.9, 0.9))
 
     plt.tight_layout()
     plt.show()
