@@ -276,15 +276,17 @@ def most_popular_protein_pair_interactions_by_interactionduration(folder_paths, 
         corresponding_std = corresponding_std[sorted_indices]
 
         # Plot
-        plt.figure(figsize=(10, 4))
+        plt.figure(figsize=(6, 3))
         plt.bar(range(n), top_values, yerr=corresponding_std, align='center', alpha=0.7, capsize=5)
-        plt.xlabel('Index')
-        plt.ylabel('Value')
-        plt.title('Top {} Pairwise Interaction Times for {}'.format(n, dir))
+        plt.xlabel('Interaction Pair')
+        plt.ylabel('Interaction Time (ns)')
+        plt.title('Top {} Pairwise Interaction Times for {}'.format(n, y_label[folder]))
         # Get protein names corresponding to the indices
         plt.xticks(range(n), ['({}, {})'.format(protein_names_mapping[chr(ord('A') + i_indices[i])],
                                                 protein_names_mapping[chr(ord('A') + j_indices[i])]) for i in range(n)],
                    rotation=45, ha='right')
+        plt.ylim([0,1300])
+        plt.yticks([0, 400, 800, 1200])
         plt.tight_layout()
         plt.show()
 
@@ -294,4 +296,4 @@ if __name__ == "__main__":
     # plot_interaction_duration(folder_paths, y_label)
     # plot_all_interactions_numbers(folder_paths, y_label, colours)
     # Total_number_of_nanoseconds_spent_interacting(folder_paths, y_label, colors=colours)
-    most_popular_protein_pair_interactions_by_interactionduration(folder_paths,3, y_label, colours)
+    most_popular_protein_pair_interactions_by_interactionduration(folder_paths,10, y_label, colours)
