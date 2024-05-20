@@ -293,7 +293,7 @@ def most_popular_protein_pair_interactions_by_interactionduration(folder_paths, 
     return None
 
 if __name__ == "__main__":
-    # plot_interaction_duration(folder_paths, y_label)
+    plot_interaction_duration(folder_paths, y_label)
     # plot_all_interactions_numbers(folder_paths, y_label, colours)
     # Total_number_of_nanoseconds_spent_interacting(folder_paths, y_label, colors=colours)
-    most_popular_protein_pair_interactions_by_interactionduration(folder_paths,10, y_label, colours)
+    # most_popular_protein_pair_interactions_by_interactionduration(folder_paths,10, y_label, colours)
