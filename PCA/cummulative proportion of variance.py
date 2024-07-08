@@ -2,7 +2,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import os
 
-def plot_cummulative_variance_of_eigenvectors(file_path):
+def plot_cummulative_variance_of_eigenvectors(file_path, save_fig=False, save_name=None, save_dir=None):
+    """Plots the cumulative variance covered by the eigenvectors."""
     # Load the eigenvalues from the provided file
     with open(file_path, 'r') as file:
         lines = file.readlines()
@@ -19,13 +20,6 @@ def plot_cummulative_variance_of_eigenvectors(file_path):
     proportion_variance = (eigenvalues / total_variance) * 100
     cumulative_variance = np.cumsum(proportion_variance)
 
-    # Print the variance covered by the first two and first ten eigenvectors
-    first_two_coverage = cumulative_variance[1]
-    first_ten_coverage = cumulative_variance[9]
-
-    print(f"Cumulative variance covered by the first two eigenvectors: {first_two_coverage:.2f}%")
-    print(f"Cumulative variance covered by the first ten eigenvectors: {first_ten_coverage:.2f}%")
-
     # Plot the cumulative proportion of variance
     plt.figure(figsize=(6, 4))
     plt.plot(range(1, 201), cumulative_variance[:200])
@@ -33,7 +27,24 @@ def plot_cummulative_variance_of_eigenvectors(file_path):
     plt.ylabel('cumulative proportion of variance / %')
     plt.title('Cumulative Proportion of Variance by Eigenvector')
     plt.grid(True)
-    plt.show()
+
+    if save_fig:
+        if save_name is None:
+            save_name = "cumulative_variance_plot.png"
+        if save_dir is not None:
+            save_path = os.path.join(save_dir, save_name)
+        else:
+            save_path = save_name
+        plt.savefig(save_path)
+        plt.close()
+
+    else:
+        # Print the variance covered by the first two and first ten eigenvectors
+        first_two_coverage = cumulative_variance[1]
+        first_ten_coverage = cumulative_variance[9]
+        print(f"Cumulative variance covered by the first two eigenvectors: {first_two_coverage:.2f}%")
+        print(f"Cumulative variance covered by the first ten eigenvectors: {first_ten_coverage:.2f}%")
+        plt.show()
     return None
 
 
@@ -70,13 +81,30 @@ def print_cummulative_var_of_first_2_eigenvectors(base_dir, filenames):
                     print(f'  {filename}: File not found')
     return None
 
-
+def save_plot_for_each_forcefield_and_folder(base_dir, filenames):
+    """Saves the cumulative variance covered by the first two eigenvectors for each file plot in PCA for each force field and protein."""
+    # Iterate through each folder and process the files
+    for folder_name in os.listdir(base_dir):
+        folder_path = os.path.join(base_dir, folder_name)
+        if os.path.isdir(folder_path):
+            print(f'Folder: {folder_name} in process')
+            for filename in filenames:
+                filepath = os.path.join(folder_path, filename)
+                if os.path.isfile(filepath):
+                    save_name = f"{folder_name}_{filename}.png"
+                    plot_cummulative_variance_of_eigenvectors(filepath, save_fig=True, save_name=save_name, save_dir=base_dir)
+                else:
+                    print(f'  {filename}: File not found')
+    return None
 
 # Example usage
 if __name__ == "__main__":
-    file_path = '/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/AMBER/FkpA_eigenval.xvg'
-    # plot_cummulative_variance_of_eigenvectors(file_path)
+    file_path = '/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M3/RbsB_eigenval.xvg'
+    plot_cummulative_variance_of_eigenvectors(file_path, save_fig=False, save_name="delete", save_dir="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/")
 
     base_dir = '/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/'
     filenames = ['RbsB_eigenval.xvg', 'SpeA_eigenval.xvg', 'FkpA_eigenval.xvg']
-    print_cummulative_var_of_first_2_eigenvectors(base_dir, filenames)
+    # print_cummulative_var_of_first_2_eigenvectors(base_dir, filenames)
+
+#Ignore this because I automated the wrong script: (technically works, never tested)
+    # save_plot_for_each_forcefield_and_folder(base_dir, filenames)

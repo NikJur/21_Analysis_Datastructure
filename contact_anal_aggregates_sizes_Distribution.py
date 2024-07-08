@@ -123,11 +123,12 @@ if __name__ == "__main__":
     ]
     y_label = ["AMBER", "CHARMM", "SIRAH", "M3", "M2", "M2 (PW)"]
 
-    folder = 3   #############################CHANGE WHICH FF folder you want to plot!!!!!!!!!!!!#############################
+    folder = 5   #############################CHANGE WHICH FF folder you want to plot!!!!!!!!!!!!#############################
 
     dir = folder_paths[folder]
     protein_names = get_protein_names(dir)
 
     #Functions:
-    # cluster_size_per_frame_or_all(load_sparse_matrix(os.path.join(dir,"contact_matrix_pep_skip_1_cutoff_5_Take_5.npz")), get_protein_names(dir))
-    plot_aggregation_distribution(dir, protein_names, y_label)
+    cluster_size_per_frame_or_all(load_sparse_matrix(os.path.join(dir,"contact_matrix_pep_skip_1_cutoff_5_Take_1"
+                                                                      ".npz")), get_protein_names(dir))
+    # plot_aggregation_distribution(dir, protein_names, y_label)
