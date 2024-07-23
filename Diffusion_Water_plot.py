@@ -17,6 +17,9 @@ for column in columns:
     std_value = stds[column]
     print(f"{column} - Average: {mean_value:.2f}e-5 cm^2/s, SD: {std_value:.2f}e-5 cm^2/s")
 
+factor_corrected = ((pd.read_csv("Diffusion_Water_table.csv").iloc[:, 2]).mean())/2.54
+print(f"TIP3P factor corrected average CHARMM: {factor_corrected:.2f}e-5 cm^2/s")
+
 # Set figure size
 plt.figure(figsize=(6, 4))
 
