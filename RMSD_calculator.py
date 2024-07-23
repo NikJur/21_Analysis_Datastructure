@@ -193,8 +193,15 @@ if __name__ == "__main__":
     for i in range(1,6):
         input_xtc_file = f"/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/Take_{i}/md_noWater_PBC_unwrapped_1000FRAMES.xtc"
 
-        for protein_letter, protein_name in zip(("A", "B", "H"), ("SpeA", "FkpA", "RbsB")):
-            dssp_file = f"/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/Take_{i}/DSSP_results/{protein_name}_dssp.dat"  #did AMBER_1 for CG systens {i}
-            alpha, beta, rest = dssp_to_index_file.dssp_to_index(dssp_file, CoarseGrain = False)   #CoarseGrain=True to NOT shift resid like for AA sims
-            for structural, structure_type in zip((alpha, beta, rest), ("alpha", "beta", "rest")):
-                calculate_RMSD_by_resid(input_xtc_file, chain_id=protein_letter, residue_selection=structural, alpha_beta_rest=structure_type)
+        ### Proper Script for 3 proteins complete
+        # for protein_letter, protein_name in zip(("A", "B", "H"), ("SpeA", "FkpA", "RbsB")):
+        #     dssp_file = f"/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/Take_{i}/DSSP_results/{protein_name}_dssp.dat"  #did AMBER_1 for CG systens {i}
+        #     alpha, beta, rest = dssp_to_index_file.dssp_to_index(dssp_file, CoarseGrain = False)   #CoarseGrain=True to NOT shift resid like for AA sims
+        #     for structural, structure_type in zip((alpha, beta, rest), ("alpha", "beta", "rest")):
+        #         calculate_RMSD_by_resid(input_xtc_file, chain_id=protein_letter, residue_selection=structural, alpha_beta_rest=structure_type)
+
+        ### Only hand-picked resid for hand-picked protein FkpA
+        # dssp_file = f"/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/Take_{i}/DSSP_results/FkpA_dssp.dat"  # did AMBER_1 for CG systens {i}
+        # # resid 44:70 or resid 76:86 or (resid 95:103 or resid 105:137) or resid 200:206"
+        # calculate_RMSD_by_resid(input_xtc_file, chain_id="B", residue_selection="resid 200:206",
+        #                             alpha_beta_rest="alpha_200_206")
