@@ -222,6 +222,42 @@ def plot_multiple_dssp_files_across_ForceFields(folder_path):
     plt.tight_layout()
     plt.show()
 
+def calculate_deviation_per_protein(folder_path):
+    list_of_files = [
+        'AMBER_1_RbsB_dssp.dat', 'CHARMM_1_RbsB_dssp.dat', 'SIRAH_1_RbsB_dssp.dat',
+        'AMBER_1_FkpA_dssp.dat', 'CHARMM_1_FkpA_dssp.dat', 'SIRAH_1_FkpA_dssp.dat',
+        'AMBER_1_SpeA_dssp.dat', 'CHARMM_1_SpeA_dssp.dat', 'SIRAH_1_SpeA_dssp.dat'
+    ]
+
+    for file_name in list_of_files:
+        file_path = os.path.join(folder_path, file_name)
+        dssp_matrix = load_dssp_matrix(file_path)
+
+        total_counts = np.sum(dssp_matrix != ord('-'), axis=1)
+        counts_alpha_helix = np.sum(
+            (dssp_matrix == ord('H')) | (dssp_matrix == ord('G')) | (dssp_matrix == ord('I')) | (
+                        dssp_matrix == ord('P')), axis=1)
+        counts_beta_structures = np.sum((dssp_matrix == ord('B')) | (dssp_matrix == ord('E')), axis=1)
+        counts_other_structures = np.sum(
+            (dssp_matrix == ord('S')) | (dssp_matrix == ord('T')) | (dssp_matrix == ord('=')) | (
+                        dssp_matrix == ord('~')), axis=1)
+
+        percentages_alpha_helix = (counts_alpha_helix / total_counts) * 100
+        percentages_beta_structures = (counts_beta_structures / total_counts) * 100
+        percentages_other_structures = (counts_other_structures / total_counts) * 100
+
+        std_alpha_helix = np.std(percentages_alpha_helix)
+        std_beta_structures = np.std(percentages_beta_structures)
+        std_other_structures = np.std(percentages_other_structures)
+
+        protein_name = file_name.split('_')[2].split('.')[0]
+        force_field = file_name.split('_')[0]
+
+        print(f"Deviation for {protein_name} with {force_field}:")
+        print(f"  Alpha Helix: {std_alpha_helix:.2f}%")
+        print(f"  Beta Structures: {std_beta_structures:.2f}%")
+        print(f"  Other Structures: {std_other_structures:.2f}%")
+        print("\n")
 
 if __name__ == "__main__":
     file_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/Take_1/1_SpeA_dssp.dat"
@@ -233,3 +269,6 @@ if __name__ == "__main__":
     folder_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/plots/dssp_results/"
     # plot_multiple_dssp_files_across_takes(folder_path)
     plot_multiple_dssp_files_across_ForceFields(folder_path)
+
+    # get numbers for text
+    calculate_deviation_per_protein(folder_path)
