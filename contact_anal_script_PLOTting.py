@@ -67,6 +67,12 @@ for label, name in protein_names.items():
     if name in proteins_to_plot:
         plt.plot(average_contacts_per_protein[ord(label) - 65], label=f'{name}', color=protein_colors.get(name))
 
+        # Calculate mean and standard deviation over all frames
+        mean_contacts = np.mean(average_contacts_per_protein[ord(label) - 65])
+        std_contacts = np.std(average_contacts_per_protein[ord(label) - 65])
+
+        print(f'Mean contacts for {name}: {mean_contacts:.2f}')
+        print(f'SD contacts for {name}: {std_contacts:.2f}')
 
 # Add labels and legend
 # plt.xlabel('Time (ns)')

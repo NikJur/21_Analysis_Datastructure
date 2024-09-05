@@ -21,14 +21,16 @@ def dfs(matrix, visited, protein_index):
 
 # List of folders
 folder_paths = [
-    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/",
-    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/1_monomer/",
-    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/",
-    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/",
-    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/",
-    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/"
-]
-dir = folder_paths[5]       #############################CHANGE WHICH FF folder you want to plot!!!!!!!!!!!!#############################
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/",                                #0
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/1_monomer/",                         #1
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/",                                #2
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/",                       #3
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/",                #4
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/",                    #5
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/",   #6
+    "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/"]   #7
+
+dir = folder_paths[7]       #############################CHANGE WHICH FF folder you want to plot!!!!!!!!!!!!#############################
 
 # Create a figure and axis object
 plt.figure(figsize=(6, 1))
@@ -67,7 +69,7 @@ for file in os.listdir(dir):
         number_frames = range(len(all_frames_aggregate_size))
 
         # Plotting
-        plt.plot(number_frames, all_frames_aggregate_size, linestyle='-', label="Replicas 1-5")
+        plt.plot(number_frames, all_frames_aggregate_size, linestyle='-', linewidth=1.0, label="Replicas 1-5")
 
 
 # plt.xlabel('Time (ns)')
@@ -82,5 +84,5 @@ plt.tick_params(axis='y', direction='inout', labelright=True, labelleft=False, r
 # Add grid along the y-axis
 plt.grid(axis='y')
 plt.grid(True)
-plt.legend(loc='upper center', bbox_to_anchor=(0.5, 1.15), ncol=3)
+# plt.legend(loc='upper center', bbox_to_anchor=(0.5, 1.15), ncol=3)
 plt.show()

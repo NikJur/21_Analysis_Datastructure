@@ -19,6 +19,7 @@ COLOURS = ['blue','orange','green','red','purple','brown']
 
 all_across_FFs = []
 averages_across_FFs = []
+std_devs_across_FFs = []
 
 for main_folder_path in folder_paths:
 
@@ -52,7 +53,7 @@ for main_folder_path in folder_paths:
                             continue
                         data = line.split()
                         tau.append(float(data[0]))
-                        msd.append(float(data[1]))  # 1 = RbsB, 2 = SpeA, 3 = FkpA             #######################################################
+                        msd.append(float(data[2]))  # 1 = RbsB, 2 = SpeA, 3 = FkpA             #######################################################
                 return tau, msd
 
 
@@ -92,10 +93,15 @@ for main_folder_path in folder_paths:
             all_diffusion_coefficients.extend(diffusion_coefficients)
 
     average_coeffs = np.mean(all_diffusion_coefficients)
+    std_dev_coeffs = np.std(all_diffusion_coefficients)
 
     all_across_FFs.append(all_diffusion_coefficients)
     averages_across_FFs.append(average_coeffs)
+    std_devs_across_FFs.append(std_dev_coeffs)
 
+# Calculate overall range of all diffusion coefficients
+all_diffusion_coefficients_combined = np.concatenate(all_across_FFs)
+overall_range = (np.min(all_diffusion_coefficients_combined), np.max(all_diffusion_coefficients_combined))
 
 # Create the plot
 fig, ax = plt.subplots(figsize = (6,4))
@@ -107,6 +113,9 @@ for i, folder in enumerate(all_across_FFs):
     ax.scatter(Y_LABEL[i], averages_across_FFs[i], color='black', marker='^')
 
     print(Y_LABEL[i] + " Mean D_coeff:", averages_across_FFs[i])
+    print(f"{Y_LABEL[i]} Std Dev D_coeff: {std_devs_across_FFs[i]:.5f}")
+
+print(f"Overall Range of D_coeff: {overall_range[0]:.5f} to {overall_range[1]:.5f}")
 
 
 ## Add Mean to Legend
@@ -121,7 +130,7 @@ plt.legend(handles=handles, loc='center left', bbox_to_anchor=(1, 0.5))
 
 
 plt.ylabel('D_RbsB (1e-5 cm^2/s)')                                      ##############################################
-plt.title('Diffusion coefficients (RbsB)')                              ##############################################
+plt.title('Diffusion coefficients (SpeA)')                              ##############################################
 plt.xticks(rotation=45)
 plt.ylim(0,0.10)
 plt.tight_layout()

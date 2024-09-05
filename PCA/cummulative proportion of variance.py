@@ -99,12 +99,12 @@ def save_plot_for_each_forcefield_and_folder(base_dir, filenames):
 
 # Example usage
 if __name__ == "__main__":
-    file_path = '/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M3/RbsB_eigenval.xvg'
+    file_path = '/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/AMBER/RbsB_eigenval.xvg'
     plot_cummulative_variance_of_eigenvectors(file_path, save_fig=False, save_name="delete", save_dir="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/")
 
     base_dir = '/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/'
     filenames = ['RbsB_eigenval.xvg', 'SpeA_eigenval.xvg', 'FkpA_eigenval.xvg']
-    # print_cummulative_var_of_first_2_eigenvectors(base_dir, filenames)
+    print_cummulative_var_of_first_2_eigenvectors(base_dir, filenames)
 
 #Ignore this because I automated the wrong script: (technically works, never tested)
     # save_plot_for_each_forcefield_and_folder(base_dir, filenames)

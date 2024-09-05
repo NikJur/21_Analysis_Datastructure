@@ -149,6 +149,26 @@ process_RMSD:
   : f81f1423
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : 737b7c34
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f2a1da12
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 7f2274c7
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 9c38d0b3
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : ee7ac946
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : cca2b3dd
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 986e4654
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : d4bab92c
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f71bf661
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f6aa5674
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : c5f94114
 process_RMSF:
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/0_dimer/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
   : e31d5fcb
@@ -298,6 +318,26 @@ process_RMSF:
   : f81f1423
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : 737b7c34
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f2a1da12
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 7f2274c7
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 9c38d0b3
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : ee7ac946
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : cca2b3dd
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 986e4654
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : d4bab92c
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f71bf661
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f6aa5674
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : c5f94114
 process_rad_gyration:
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/0_dimer/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
   : e31d5fcb
@@ -449,6 +489,26 @@ process_rad_gyration:
   : f81f1423
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : 737b7c34
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f2a1da12
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 7f2274c7
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 9c38d0b3
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : ee7ac946
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : cca2b3dd
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 986e4654
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : d4bab92c
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f71bf661
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f6aa5674
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : c5f94114
 process_water:
   ./10_Martini2_nonPW/0_dimer/Take_1/md_0_1Mu.xtc: b9a77101
   ./10_Martini2_nonPW/0_dimer/Take_2/md_0_1Mu.xtc: 9a9a4dee
@@ -525,6 +585,31 @@ process_water:
   ./9_Martini3/3_303K/Take_3/md_0_1Mu.xtc: 98dcd9e2
   ./9_Martini3/3_303K/Take_4/md_0_1Mu.xtc: 1c0f0f00
   ./9_Martini3/3_303K/Take_5/md_0_1Mu.xtc: a3e12ea7
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_1/md_0_1Mu.xtc
+  : 7377736a
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_2/md_0_1Mu.xtc
+  : fc3fad1f
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_3/md_0_1Mu.xtc
+  : fbbd7d06
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_4/md_0_1Mu.xtc
+  : 17daca10
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_5/md_0_1Mu.xtc
+  : fcad58fd
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_1/md_0_1Mu.xtc
+  : 8aee60b4
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_2/md_0_1Mu.xtc
+  : a7184880
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_3/md_0_1Mu.xtc
+  : 785fe757
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_4/md_0_1Mu.xtc
+  : 408831e6
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_5/md_0_1Mu.xtc
+  : c6a240e9
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_1/md_0_1Mu.xtc: 8539d16c
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_2/md_0_1Mu.xtc: 8e9019fa
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_3/md_0_1Mu.xtc: eb6324a4
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_4/md_0_1Mu.xtc: 6239720a
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_5/md_0_1Mu.xtc: d48746c0
 whole_traj:
   ./10_Martini2_nonPW/0_dimer/Take_1/md_0_1Mu_noWater.xtc: c910bda9
   ./10_Martini2_nonPW/0_dimer/Take_2/md_0_1Mu_noWater.xtc: 88df184b
@@ -601,3 +686,28 @@ whole_traj:
   ./9_Martini3/3_303K/Take_3/md_0_1Mu_noWater.xtc: 654a5ea7
   ./9_Martini3/3_303K/Take_4/md_0_1Mu_noWater.xtc: de54b961
   ./9_Martini3/3_303K/Take_5/md_0_1Mu_noWater.xtc: '75915567'
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_1/md_0_1Mu_noWater.xtc
+  : d746c5b1
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_2/md_0_1Mu_noWater.xtc
+  : 1a054253
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_3/md_0_1Mu_noWater.xtc
+  : a34d8cc4
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_4/md_0_1Mu_noWater.xtc
+  : 6ae13d7d
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_5/md_0_1Mu_noWater.xtc
+  : 1f39e5fc
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_1/md_0_1Mu_noWater.xtc
+  : c5e6085c
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_2/md_0_1Mu_noWater.xtc
+  : 55bba7b2
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_3/md_0_1Mu_noWater.xtc
+  : 099ddab4
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_4/md_0_1Mu_noWater.xtc
+  : 49cbbf40
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_5/md_0_1Mu_noWater.xtc
+  : 8cabc84c
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_1/md_0_1Mu_noWater.xtc: d2fad8b9
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_2/md_0_1Mu_noWater.xtc: 5d62880f
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_3/md_0_1Mu_noWater.xtc: 7cdf15e6
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_4/md_0_1Mu_noWater.xtc: f432acba
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_5/md_0_1Mu_noWater.xtc: 93ef8ebc

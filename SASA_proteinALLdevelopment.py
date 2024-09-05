@@ -46,6 +46,15 @@ def plot_1_normalised_curves():
         avg_curve = np.mean(normalized_curves, axis=0)
         std_curve = np.std(normalized_curves, axis=0)
 
+
+        # Calculate mean and standard deviation across the entire simulation time
+        mean_over_simulation = np.mean(normalized_curves)
+        std_over_simulation = np.std(normalized_curves)
+
+        # Print the mean and standard deviation
+        print(f'Mean normalized SASA for {Y_LABEL[idx]}: {mean_over_simulation:.4f}')
+        print(f'SD normalized SASA for {Y_LABEL[idx]}: {std_over_simulation:.4f}')
+
         # Choose line style
         linestyle = 'dotted' if idx >= 3 else 'solid'
 

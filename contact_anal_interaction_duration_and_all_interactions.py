@@ -100,6 +100,13 @@ def plot_all_interactions_numbers(folder_paths, y_label, colours):
         # Average the contacts_per_frame_all_takes by the number of npz files
         average_contacts_per_frame = contacts_per_frame_across_takes / num_npz_files
 
+        # Calculate mean and standard deviation over all frames
+        mean_contacts = np.mean(average_contacts_per_frame)
+        std_contacts = np.std(average_contacts_per_frame)
+
+        print(f'Mean contacts for {y_label[folder]}: {mean_contacts:.2f}')
+        print(f'SD contacts for {y_label[folder]}: {std_contacts:.2f}')
+
         # Determine line style for the curves
         linestyle = '-' if folder < 3 else '--'
 
@@ -293,7 +300,7 @@ def most_popular_protein_pair_interactions_by_interactionduration(folder_paths, 
     return None
 
 if __name__ == "__main__":
-    plot_interaction_duration(folder_paths, y_label)
-    # plot_all_interactions_numbers(folder_paths, y_label, colours)
+    # plot_interaction_duration(folder_paths, y_label)
+    plot_all_interactions_numbers(folder_paths, y_label, colours)
     # Total_number_of_nanoseconds_spent_interacting(folder_paths, y_label, colors=colours)
     # most_popular_protein_pair_interactions_by_interactionduration(folder_paths,10, y_label, colours)

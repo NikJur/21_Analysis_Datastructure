@@ -377,8 +377,8 @@ if __name__ == "__main__":
     root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/SpeA_across_takes"
     directory = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/SpeA_across_takes/rmsf_results"
     chain_labels = read_protein_names(root_path, last_folder_name="rmsf_results")
-    plot_rmsf(root_path, directory, destination_root_path, chain_labels)
-    plot_averaged_rmsf(root_path, directory, destination_root_path, chain_labels)
+    # plot_rmsf(root_path, directory, destination_root_path, chain_labels)
+    # plot_averaged_rmsf(root_path, directory, destination_root_path, chain_labels)
 
-    # csv_file_path = 'RbsB_RMSF_averages.csv'
-    # plot_average_rmsf_across_all_from_csv(csv_file_path)
+    csv_file_path = 'SpeA_RMSF_averages.csv'
+    plot_average_rmsf_across_all_from_csv(csv_file_path)
