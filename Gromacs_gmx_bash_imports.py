@@ -29,7 +29,7 @@ def PBC_unwrap(xtc_noWater):
         # Change directory to the path of the file
         os.chdir(dir_name)
         # gmx makes proteins in trajectory whole and recentered, same for tpr and saves as pdb (frame 1)
-        command = f"bash -c 'source /ceph/groups/structbio/GROMACS/GROMACS-2023.0/bin/GMXRC && echo -e \"1\" | gmx trjconv -s {name_tpr} -f {filename_xtc_noWater} -pbc whole -o {output_name} && echo -e \"1\" | gmx trjconv -s {name_tpr} -f {filename_xtc_noWater} -pbc whole -o {pdb_output_name} -dump 0'"
+        command = f"bash -c 'source /ceph/groups/structbio/GROMACS/GROMACS_setup.sh && echo -e \"1\" | gmx trjconv -s {name_tpr} -f {filename_xtc_noWater} -pbc whole -o {output_name} && echo -e \"1\" | gmx trjconv -s {name_tpr} -f {filename_xtc_noWater} -pbc whole -o {pdb_output_name} -dump 0'"
         exit_code = subprocess.run(command, shell=True)
         print(f"Exit code: {exit_code.returncode}")
         if exit_code.returncode == 0:
@@ -54,7 +54,7 @@ def gromacs_DSSP(xtc_noWater):
         # Change directory to the path of the file
         os.chdir(dir_name)
         # gmx perform dssp
-        command = f"bash -c 'source /ceph/groups/structbio/GROMACS/GROMACS-2023.0/bin/GMXRC && echo -e \"1\" | gmx dssp -f {filename_xtc_noWater} -s {name_tpr} -tu ns -o {output_name.dat}"
+        command = f"bash -c source /ceph/groups/structbio/GROMACS/GROMACS-2023.0/bin/GMXRC && echo -e \"1\" | gmx dssp -f {filename_xtc_noWater} -s {name_tpr} -tu ns -o {output_name.dat}"
         exit_code = subprocess.run(command, shell=True)
         print(f"Exit code: {exit_code.returncode}")
 
@@ -72,5 +72,5 @@ def gromacs_DSSP(xtc_noWater):
 
 # Example usage
 if __name__ == "__main__":
-    input_xtc_file = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater.xtc"
+    input_xtc_file = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_SIRAH/Take_4/md_2_1002ns_noWater.xtc"
     PBC_unwrap(input_xtc_file)
