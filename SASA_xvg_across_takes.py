@@ -31,8 +31,8 @@ folders_FkpA = [
 ]
 
 #### change these two gloabl variables!!###############################################################################################
-protein_name = "RbsB"
-folders = folders_RbsB
+protein_name = "FkpA"
+folders = folders_FkpA
 
 # Define the number of points to plot
 num_points = 400
@@ -137,6 +137,13 @@ def onePlot_1x6_mean_SD_PLOT2():
         mean_area_downsampled = np.interp(time_downsampled, time, mean_area)
         std_area_downsampled = np.interp(time_downsampled, time, std_area)
 
+        # Calculate overall mean and standard deviation for the force field
+        overall_mean = np.mean(mean_area_downsampled)
+        overall_std = np.mean(std_area_downsampled)
+
+        # Print the average and SD for each force field (folder)
+        print(f"Force field {folder}: Mean = {overall_mean:.2f}, SD = {overall_std:.2f}")
+
         # Convert time to nanoseconds
         time_ns = time_downsampled / 1000.0  # Conversion from picoseconds to nanoseconds
 
@@ -225,6 +232,6 @@ def onePlot_ALL_curves_1x6PLOT3():
 
 
 if __name__ == "__main__":
-    plot_6x1_mean_STD_PLOT1()
+    # plot_6x1_mean_STD_PLOT1()
     onePlot_1x6_mean_SD_PLOT2()
-    onePlot_ALL_curves_1x6PLOT3()
+    # onePlot_ALL_curves_1x6PLOT3()

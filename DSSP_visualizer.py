@@ -260,7 +260,7 @@ def calculate_deviation_per_protein(folder_path):
         print("\n")
 
 if __name__ == "__main__":
-    file_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/Take_1/1_SpeA_dssp.dat"
+    file_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_1/RbsB_dssp.dat"
 
     # dssp_matrix = load_dssp_matrix(file_path)
     # plot_dssp_heatmap(dssp_matrix)
@@ -268,7 +268,7 @@ if __name__ == "__main__":
 
     folder_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/plots/dssp_results/"
     # plot_multiple_dssp_files_across_takes(folder_path)
-    plot_multiple_dssp_files_across_ForceFields(folder_path)
+    #plot_multiple_dssp_files_across_ForceFields(folder_path)
 
     # get numbers for text
     calculate_deviation_per_protein(folder_path)
