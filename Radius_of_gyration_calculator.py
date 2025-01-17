@@ -90,6 +90,12 @@ def comp_and_plot_rad_of_gyration(input_xtc, destination_root_path):
     Radius of Gyration is computed on the backbone(!) of the protein structure.
     '''
     input_pdb = RMSD_calculator.pdb_file_from_xtc_name(input_xtc)
+    xtc_directory = os.path.dirname(input_xtc)  # Directory where the XTC file is located
+    output_directory = os.path.join(xtc_directory, "RoG_results")  # Directory to save RoG.dat files
+
+    # Create the output directory if it doesn't exist
+    if not os.path.exists(output_directory):
+        os.makedirs(output_directory)
 
     # Load your trajectory and atom group
     u = mda.Universe(input_pdb, input_xtc)
@@ -116,6 +122,12 @@ def comp_and_plot_rad_of_gyration(input_xtc, destination_root_path):
         # Convert picoseconds to nanoseconds (1 ps = 0.001 ns) and adds it as a column at beginning
         rog_analysis.df.insert(1, 'Time (ns)', rog_analysis.df['Time (ps)'] * 0.001)
 
+        ## Saving the data
+        output_file = os.path.join(output_directory, f'{chain_id}_RoG.dat')
+        with open(output_file, 'w') as f:
+            for rog in rog_analysis.df['Radius of Gyration']:
+                f.write(f'{rog}\n')
+
     ## Plotting
         fig, ax = plt.subplots(figsize=(16, 6))   # Set the figure size (adjust the width as needed)
         ax = rog_analysis.df.plot(x='Time (ns)', y=rog_analysis.df.columns[3:], ax=ax)
@@ -132,7 +144,7 @@ def comp_and_plot_rad_of_gyration(input_xtc, destination_root_path):
 
 # Example usage
 if __name__ == "__main__":
-    input_xtc = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc"
+    input_xtc = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/Take_1/md_2_1002ns_noWater_PBCunwrapped.xtc"
     destination_root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure"
 
     comp_and_plot_rad_of_gyration(input_xtc, destination_root_path)

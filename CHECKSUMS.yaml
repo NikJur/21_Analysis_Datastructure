@@ -29,6 +29,16 @@ process_RMSD:
   : a08430ae
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : da7af2d4
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 8cf09a3b
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : ef9a447b
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 0dcd9e69
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 0ce3dc6a
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : c35b8e4f
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/0_dimer/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
   : 6f84211e
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/0_dimer/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
@@ -69,6 +79,16 @@ process_RMSD:
   : c6875831
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/2_identical/3jyr/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : df52787e
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 2cc1705f
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 7944bd52
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 7b6f3385
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : e4212f5f
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 011d66df
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/0_dimer/Take_1/md_2_1002ns_noWater_PBCunwrapped.xtc
   : 6da71952
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/0_dimer/Take_2/md_2_1002ns_noWater_PBCunwrapped.xtc
@@ -119,6 +139,36 @@ process_RMSD:
   : 9b128912
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : 423b3f05
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 0b089fed
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : ac873a73
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 516508d3
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f81f1423
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 737b7c34
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f2a1da12
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 7f2274c7
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 9c38d0b3
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : ee7ac946
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : cca2b3dd
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 986e4654
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : d4bab92c
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f71bf661
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f6aa5674
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : c5f94114
 process_RMSF:
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/0_dimer/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
   : e31d5fcb
@@ -150,6 +200,16 @@ process_RMSF:
   : a08430ae
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : da7af2d4
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 8cf09a3b
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : ef9a447b
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 0dcd9e69
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 0ce3dc6a
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : c35b8e4f
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/0_dimer/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
   : 6f84211e
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/0_dimer/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
@@ -190,6 +250,16 @@ process_RMSF:
   : c6875831
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/2_identical/3jyr/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : df52787e
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 2cc1705f
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 7944bd52
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 7b6f3385
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : e4212f5f
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 011d66df
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/0_dimer/Take_1/md_2_1002ns_noWater_PBCunwrapped.xtc
   : 6da71952
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/0_dimer/Take_2/md_2_1002ns_noWater_PBCunwrapped.xtc
@@ -228,8 +298,6 @@ process_RMSF:
   : 6f0c1957
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/Take_4/md_2_1002ns_noWater_PBCunwrapped.xtc
   : b760ecc2
-  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/Take_5/md_2_1002ns_noWater_PBCunwrapped.xtc
-  : 2a4ff7ab
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
   : f162b233
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
@@ -240,6 +308,36 @@ process_RMSF:
   : 9b128912
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : 423b3f05
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 0b089fed
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : ac873a73
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 516508d3
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f81f1423
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 737b7c34
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f2a1da12
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 7f2274c7
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 9c38d0b3
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : ee7ac946
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : cca2b3dd
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 986e4654
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : d4bab92c
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f71bf661
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f6aa5674
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : c5f94114
 process_rad_gyration:
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/0_dimer/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
   : e31d5fcb
@@ -271,6 +369,16 @@ process_rad_gyration:
   : a08430ae
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : da7af2d4
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 8cf09a3b
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : ef9a447b
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 0dcd9e69
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 0ce3dc6a
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/10_Martini2_nonPW/3_303K/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : c35b8e4f
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/0_dimer/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
   : 6f84211e
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/0_dimer/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
@@ -311,6 +419,16 @@ process_rad_gyration:
   : c6875831
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/2_identical/3jyr/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : df52787e
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 2cc1705f
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 7944bd52
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 7b6f3385
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : e4212f5f
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 011d66df
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/0_dimer/Take_1/md_2_1002ns_noWater_PBCunwrapped.xtc
   : 6da71952
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/0_dimer/Take_2/md_2_1002ns_noWater_PBCunwrapped.xtc
@@ -361,6 +479,36 @@ process_rad_gyration:
   : 9b128912
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
   : 423b3f05
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 0b089fed
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : ac873a73
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 516508d3
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f81f1423
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/3_303K/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 737b7c34
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f2a1da12
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 7f2274c7
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 9c38d0b3
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : ee7ac946
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : cca2b3dd
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : 986e4654
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : d4bab92c
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_3/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f71bf661
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_4/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : f6aa5674
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_5/md_0_1Mu_noWater_PBCunwrapped.xtc
+  : c5f94114
 process_water:
   ./10_Martini2_nonPW/0_dimer/Take_1/md_0_1Mu.xtc: b9a77101
   ./10_Martini2_nonPW/0_dimer/Take_2/md_0_1Mu.xtc: 9a9a4dee
@@ -377,6 +525,11 @@ process_water:
   ./10_Martini2_nonPW/2_identical/1nnx/Take_3/md_0_1Mu.xtc: 719608f0
   ./10_Martini2_nonPW/2_identical/1nnx/Take_4/md_0_1Mu.xtc: aba0fa1e
   ./10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu.xtc: 4b53bd0f
+  ./10_Martini2_nonPW/3_303K/Take_1/md_0_1Mu.xtc: b1b21caa
+  ./10_Martini2_nonPW/3_303K/Take_2/md_0_1Mu.xtc: 99192a82
+  ./10_Martini2_nonPW/3_303K/Take_3/md_0_1Mu.xtc: a282722e
+  ./10_Martini2_nonPW/3_303K/Take_4/md_0_1Mu.xtc: 554cb7fa
+  ./10_Martini2_nonPW/3_303K/Take_5/md_0_1Mu.xtc: 03b6f9a8
   ./11_Martini2_PW/0_dimer/Take_1/md_0_1Mu.xtc: 9cfa9256
   ./11_Martini2_PW/0_dimer/Take_2/md_0_1Mu.xtc: ed0bea2b
   ./11_Martini2_PW/0_dimer/Take_3/md_0_1Mu.xtc: b1ec2b32
@@ -397,6 +550,11 @@ process_water:
   ./11_Martini2_PW/2_identical/3jyr/Take_3/md_0_1Mu.xtc: b131ed92
   ./11_Martini2_PW/2_identical/3jyr/Take_4/md_0_1Mu.xtc: b5d00cd7
   ./11_Martini2_PW/2_identical/3jyr/Take_5/md_0_1Mu.xtc: abdafc84
+  ./11_Martini2_PW/3_303K/Take_1/md_0_1Mu.xtc: 7cf314de
+  ./11_Martini2_PW/3_303K/Take_2/md_0_1Mu.xtc: 016a571a
+  ./11_Martini2_PW/3_303K/Take_3/md_0_1Mu.xtc: b5416013
+  ./11_Martini2_PW/3_303K/Take_4/md_0_1Mu.xtc: 2678e398
+  ./11_Martini2_PW/3_303K/Take_5/md_0_1Mu.xtc: d95ef5b7
   ./12_AA/0_dimer/Take_1/md_2_1002ns.xtc: 03af8677
   ./12_AA/0_dimer/Take_2/md_2_1002ns.xtc: 57a522e2
   ./12_AA/0_dimer/Take_3/md_2_1002ns.xtc: 244a8ec9
@@ -422,6 +580,111 @@ process_water:
   ./9_Martini3/1_monomer/Take_3/md_0_1Mu.xtc: a9c4cb4d
   ./9_Martini3/1_monomer/Take_4/md_0_1Mu.xtc: 6c0020ab
   ./9_Martini3/1_monomer/Take_5/md_0_1Mu.xtc: e6c89f5c
+  ./9_Martini3/3_303K/Take_1/md_0_1Mu.xtc: 9c5c91db
+  ./9_Martini3/3_303K/Take_2/md_0_1Mu.xtc: 6e365be6
+  ./9_Martini3/3_303K/Take_3/md_0_1Mu.xtc: 98dcd9e2
+  ./9_Martini3/3_303K/Take_4/md_0_1Mu.xtc: 1c0f0f00
+  ./9_Martini3/3_303K/Take_5/md_0_1Mu.xtc: a3e12ea7
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_1/md_2_1002ns.xtc
+  : 0a55ed6c
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_2/md_2_1002ns.xtc
+  : 86a230cc
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_3/md_2_1002ns.xtc
+  : 7b351d13
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_4/md_2_1002ns.xtc
+  : b778b515
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_5/md_2_1002ns.xtc
+  : 0bfc7595
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_CHARMM/Take_1/md_2_1002ns.xtc
+  : 4a35665e
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_CHARMM/Take_2/md_2_1002ns.xtc
+  : d854a4dc
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_CHARMM/Take_3/md_2_1002ns.xtc
+  : 6cc00a07
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_CHARMM/Take_4/md_2_1002ns.xtc
+  : cfcd5ea0
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_CHARMM/Take_5/md_2_1002ns.xtc
+  : 7b3b575a
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_SIRAH/Take_1/md_2_1002ns.xtc
+  : b24b7026
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_SIRAH/Take_2/md_2_1002ns.xtc
+  : 33db038b
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_SIRAH/Take_3/md_2_1002ns.xtc
+  : 148147b5
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_SIRAH/Take_4/md_2_1002ns.xtc
+  : 894fea95
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_SIRAH/Take_5/md_2_1002ns.xtc
+  : 1963e95b
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_1/md_2_1002ns.xtc: 438c492b
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_2/md_2_1002ns.xtc: 1849c096
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_3/md_2_1002ns.xtc: b5386af5
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_4/md_2_1002ns.xtc: 643e5051
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_5/md_2_1002ns.xtc: 2980bbcb
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_CHARMM/Take_1/md_2_1002ns.xtc
+  : bc64feae
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_CHARMM/Take_2/md_2_1002ns.xtc
+  : aed5f222
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_CHARMM/Take_3/md_2_1002ns.xtc
+  : 24a39449
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_CHARMM/Take_4/md_2_1002ns.xtc
+  : 7ba9734b
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_CHARMM/Take_5/md_2_1002ns.xtc
+  : 8c012091
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_SIRAH/Take_1/md_2_1002ns.xtc: f7cd88a5
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_SIRAH/Take_2/md_2_1002ns.xtc: d9e36910
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_SIRAH/Take_3/md_2_1002ns.xtc: ac9b2932
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_SIRAH/Take_4/md_2_1002ns.xtc: 0012db81
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_SIRAH/Take_5/md_2_1002ns.xtc: f4ecd383
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_1/md_0_1Mu.xtc
+  : 7377736a
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_2/md_0_1Mu.xtc
+  : fc3fad1f
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_3/md_0_1Mu.xtc
+  : fbbd7d06
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_4/md_0_1Mu.xtc
+  : 17daca10
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_5/md_0_1Mu.xtc
+  : fcad58fd
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_1/md_0_1Mu.xtc
+  : 8aee60b4
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_2/md_0_1Mu.xtc
+  : a7184880
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_3/md_0_1Mu.xtc
+  : 785fe757
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_4/md_0_1Mu.xtc
+  : 408831e6
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_5/md_0_1Mu.xtc
+  : c6a240e9
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2/ALL_md_1000_backbone.xtc: b52ba57b
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2/A_md_1000_backbone.xtc: c2bb1685
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2/B_md_1000_backbone.xtc: f1e77445
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2/C_md_1000_backbone.xtc: cbba789f
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2/D_md_1000_backbone.xtc: 7828a104
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2/E_md_1000_backbone.xtc: a951f7e1
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2PW/ALL_md_1000_backbone.xtc: eff648ea
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2PW/A_md_1000_backbone.xtc: 5fe9f7ec
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2PW/B_md_1000_backbone.xtc: c244bae0
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2PW/C_md_1000_backbone.xtc: 38917a79
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2PW/D_md_1000_backbone.xtc: f7a658dc
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2PW/E_md_1000_backbone.xtc: f52f015f
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/0_13_uniques/Take_2_M3/npt_salted.xtc: 3a5043dd
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/0_13_uniques/Take_4_M3/npt_salted.xtc: 93337de7
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/0_13_uniques/Take_5_M3/npt_salted.xtc: eaf90386
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/3_303K_Martini3_retemp/0_13_uniques/Take_1_M3/npt_salted.xtc
+  : ee4bae89
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/3_303K_Martini3_retemp/0_13_uniques/Take_2_M3/npt_salted.xtc
+  : de126463
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/3_303K_Martini3_retemp/0_13_uniques/Take_3_M3/npt_salted.xtc
+  : 0cc12c94
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/3_303K_Martini3_retemp/0_13_uniques/Take_4_M3/npt_salted.xtc
+  : ad66e845
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/3_303K_Martini3_retemp/0_13_uniques/Take_5_M3/npt_salted.xtc
+  : 1425508a
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_1/md_0_1Mu.xtc: 8539d16c
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_2/md_0_1Mu.xtc: 8e9019fa
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_3/md_0_1Mu.xtc: eb6324a4
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_4/md_0_1Mu.xtc: 6239720a
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_5/md_0_1Mu.xtc: d48746c0
 whole_traj:
   ./10_Martini2_nonPW/0_dimer/Take_1/md_0_1Mu_noWater.xtc: c910bda9
   ./10_Martini2_nonPW/0_dimer/Take_2/md_0_1Mu_noWater.xtc: 88df184b
@@ -438,6 +701,11 @@ whole_traj:
   ./10_Martini2_nonPW/2_identical/1nnx/Take_3/md_0_1Mu_noWater.xtc: 07c194c5
   ./10_Martini2_nonPW/2_identical/1nnx/Take_4/md_0_1Mu_noWater.xtc: e9d4f930
   ./10_Martini2_nonPW/2_identical/1nnx/Take_5/md_0_1Mu_noWater.xtc: 907f0084
+  ./10_Martini2_nonPW/3_303K/Take_1/md_0_1Mu_noWater.xtc: 70a694c6
+  ./10_Martini2_nonPW/3_303K/Take_2/md_0_1Mu_noWater.xtc: 0ec4c886
+  ./10_Martini2_nonPW/3_303K/Take_3/md_0_1Mu_noWater.xtc: 966c6486
+  ./10_Martini2_nonPW/3_303K/Take_4/md_0_1Mu_noWater.xtc: d95e4c19
+  ./10_Martini2_nonPW/3_303K/Take_5/md_0_1Mu_noWater.xtc: a06117cb
   ./11_Martini2_PW/0_dimer/Take_1/md_0_1Mu_noWater.xtc: 695b8402
   ./11_Martini2_PW/0_dimer/Take_2/md_0_1Mu_noWater.xtc: 926bdc7e
   ./11_Martini2_PW/0_dimer/Take_3/md_0_1Mu_noWater.xtc: 3311af08
@@ -458,6 +726,11 @@ whole_traj:
   ./11_Martini2_PW/2_identical/3jyr/Take_3/md_0_1Mu_noWater.xtc: 96067cd4
   ./11_Martini2_PW/2_identical/3jyr/Take_4/md_0_1Mu_noWater.xtc: c2b20c70
   ./11_Martini2_PW/2_identical/3jyr/Take_5/md_0_1Mu_noWater.xtc: 7e4b8446
+  ./11_Martini2_PW/3_303K/Take_1/md_0_1Mu_noWater.xtc: 359e7672
+  ./11_Martini2_PW/3_303K/Take_2/md_0_1Mu_noWater.xtc: 21f7c40b
+  ./11_Martini2_PW/3_303K/Take_3/md_0_1Mu_noWater.xtc: b443473c
+  ./11_Martini2_PW/3_303K/Take_4/md_0_1Mu_noWater.xtc: dfd40501
+  ./11_Martini2_PW/3_303K/Take_5/md_0_1Mu_noWater.xtc: 00de28a1
   ./12_AA/0_dimer/Take_1/md_2_1002ns_noWater.xtc: 5670b3d8
   ./12_AA/0_dimer/Take_2/md_2_1002ns_noWater.xtc: 7dbef64f
   ./12_AA/0_dimer/Take_3/md_2_1002ns_noWater.xtc: 0610b3a2
@@ -483,3 +756,105 @@ whole_traj:
   ./9_Martini3/1_monomer/Take_3/md_0_1Mu_noWater.xtc: 5f7506eb
   ./9_Martini3/1_monomer/Take_4/md_0_1Mu_noWater.xtc: a33a1a80
   ./9_Martini3/1_monomer/Take_5/md_0_1Mu_noWater.xtc: d8250217
+  ./9_Martini3/3_303K/Take_1/md_0_1Mu_noWater.xtc: 32dd6879
+  ./9_Martini3/3_303K/Take_2/md_0_1Mu_noWater.xtc: b52c9286
+  ./9_Martini3/3_303K/Take_3/md_0_1Mu_noWater.xtc: 654a5ea7
+  ./9_Martini3/3_303K/Take_4/md_0_1Mu_noWater.xtc: de54b961
+  ./9_Martini3/3_303K/Take_5/md_0_1Mu_noWater.xtc: '75915567'
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/2_identical/1nnx/Take_3/md_0_1Mu_noWater.xtc
+  : cbe61852
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_1/md_2_1002ns_noWater.xtc
+  : 4520b156
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_2/md_2_1002ns_noWater.xtc
+  : 167f66f0
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_3/md_2_1002ns_noWater.xtc
+  : e90caeba
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_4/md_2_1002ns_noWater.xtc
+  : 5caf0e45
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_5/md_2_1002ns_noWater.xtc
+  : 8a905595
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_CHARMM/Take_1/md_2_1002ns_noWater.xtc
+  : 0072e433
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_CHARMM/Take_2/md_2_1002ns_noWater.xtc
+  : 7b50c99a
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_CHARMM/Take_3/md_2_1002ns_noWater.xtc
+  : 42f060a0
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_CHARMM/Take_4/md_2_1002ns_noWater.xtc
+  : 1cbecd4d
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_CHARMM/Take_5/md_2_1002ns_noWater.xtc
+  : 708f61db
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_SIRAH/Take_1/md_2_1002ns_noWater.xtc
+  : d973626f
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_SIRAH/Take_2/md_2_1002ns_noWater.xtc
+  : 52f11daa
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_SIRAH/Take_3/md_2_1002ns_noWater.xtc
+  : 1b53ed95
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_SIRAH/Take_4/md_2_1002ns_noWater.xtc
+  : 397704bf
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_SIRAH/Take_5/md_2_1002ns_noWater.xtc
+  : 3f970e1a
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_1/md_2_1002ns_noWater.xtc
+  : 79f745a9
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_2/md_2_1002ns_noWater.xtc
+  : f87d27a0
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_3/md_2_1002ns_noWater.xtc
+  : fff40ad1
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_4/md_2_1002ns_noWater.xtc
+  : d148ef5b
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_5/md_2_1002ns_noWater.xtc
+  : 39dc78e5
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_CHARMM/Take_1/md_2_1002ns_noWater.xtc
+  : 1356826a
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_CHARMM/Take_2/md_2_1002ns_noWater.xtc
+  : 4d5a64bc
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_CHARMM/Take_3/md_2_1002ns_noWater.xtc
+  : 1c5d1ad9
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_CHARMM/Take_4/md_2_1002ns_noWater.xtc
+  : 62f8283a
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_CHARMM/Take_5/md_2_1002ns_noWater.xtc
+  : cf492882
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_SIRAH/Take_1/md_2_1002ns_noWater.xtc
+  : 7e19addd
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_SIRAH/Take_2/md_2_1002ns_noWater.xtc
+  : 86a3174c
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_SIRAH/Take_3/md_2_1002ns_noWater.xtc
+  : f82fa3fe
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_SIRAH/Take_4/md_2_1002ns_noWater.xtc
+  : c62e91a8
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_SIRAH/Take_5/md_2_1002ns_noWater.xtc
+  : 5f73cf38
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_1/md_0_1Mu_noWater.xtc
+  : d746c5b1
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_2/md_0_1Mu_noWater.xtc
+  : 1a054253
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_3/md_0_1Mu_noWater.xtc
+  : a34d8cc4
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_4/md_0_1Mu_noWater.xtc
+  : 6ae13d7d
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_5/md_0_1Mu_noWater.xtc
+  : 1f39e5fc
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_1/md_0_1Mu_noWater.xtc
+  : c5e6085c
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_2/md_0_1Mu_noWater.xtc
+  : 55bba7b2
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_3/md_0_1Mu_noWater.xtc
+  : 099ddab4
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_4/md_0_1Mu_noWater.xtc
+  : 49cbbf40
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_90/Take_5/md_0_1Mu_noWater.xtc
+  : 8cabc84c
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2/A_md_1000_backbone_noWater.xtc: c2bb1685
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2/B_md_1000_backbone_noWater.xtc: f1e77445
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2/C_md_1000_backbone_noWater.xtc: cbba789f
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2/D_md_1000_backbone_noWater.xtc: 7828a104
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2/E_md_1000_backbone_noWater.xtc: a951f7e1
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2PW/A_md_1000_backbone_noWater.xtc: 5fe9f7ec
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2PW/B_md_1000_backbone_noWater.xtc: c244bae0
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2PW/C_md_1000_backbone_noWater.xtc: 38917a79
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2PW/D_md_1000_backbone_noWater.xtc: f7a658dc
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M2PW/E_md_1000_backbone_noWater.xtc: f52f015f
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_1/md_0_1Mu_noWater.xtc: d2fad8b9
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_2/md_0_1Mu_noWater.xtc: 5d62880f
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_3/md_0_1Mu_noWater.xtc: 7cdf15e6
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_4/md_0_1Mu_noWater.xtc: f432acba
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/9_Folder7_elasticNET/4_RbsB_elastic_net_edit/Take_5/md_0_1Mu_noWater.xtc: 93ef8ebc

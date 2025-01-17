@@ -10,7 +10,7 @@ import RMSF_calculator
 import RMSD_visualizer
 import RMSF_visualizer
 import Radius_of_gyration_calculator
-
+import dssp_to_index_file
 
 # Lock for file writing
 file_write_lock = multiprocessing.Lock()
@@ -178,15 +178,15 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
 
 # Example usage
 if __name__ == "__main__":
-    # traverse_directory_tree_parallel(root_path="./", remove_solvent=False, calculate_RMSD=False, calculate_RMSF=False,
-    #                                  radius_gyration=True)
+    traverse_directory_tree_parallel(root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_1/", remove_solvent=True, calculate_RMSD=True, calculate_RMSF=True,
+                                     radius_gyration=True)
 
-   # RMSD_visualizer.plt_dat_files(root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure",
-   #                               destination_root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure",
+   # RMSD_visualizer.plt_dat_files(root_path="34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/4_RbsB_elastic_net_edit/",
+   #                               destination_root_path="34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/4_RbsB_elastic_net_edit/",
    #                               results_folder="rmsd_results", all_takes_rmsd=True, rmsd_minus_250ns=True)   #no checksum so far
-
-   # RMSF_visualizer.plt_dat_files(root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure",
-   #                               destination_root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure",
+   #
+   # RMSF_visualizer.plt_dat_files(root_path="34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/4_RbsB_elastic_net_edit/",
+   #                               destination_root_path="34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/4_RbsB_elastic_net_edit/",
    #                               results_folder="rmsf_results")        #no checksum so far
-
-   # RMSF_calculator.calculate_b_factor(root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure") #no checksum so far
+   #
+   # RMSF_calculator.calculate_b_factor(root_path="34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/4_RbsB_elastic_net_edit/") #no checksum so far
