@@ -74,5 +74,5 @@ def gromacs_DSSP(xtc_noWater):
 
 # Example usage
 if __name__ == "__main__":
-    input_xtc_file = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_SIRAH/Take_4/md_2_1002ns_noWater.xtc"
+    input_xtc_file = "/26_RbsB_only/AF_SIRAH/Take_4/md_2_1002ns_noWater.xtc"
     PBC_unwrap(input_xtc_file)
