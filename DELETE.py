@@ -4,12 +4,12 @@ import numpy as np
 
 
 def plot_average_rmsf_across_all_from_csv(csv_file):
-    y_label = ["AMBER\n", "CHARMM", "Martini 3\n", "Martini 2", "Martini 2\n(PW)"]
+    y_label = ["XRC\n", "AMBER", "CHARMM\n", "SIRAH", "M3\n", "M2", "M2\n(PW)"]
     # Read CSV file into a pandas DataFrame
     df = pd.read_csv(csv_file)
-
+    num_columns = int(df.shape[1])
     # Create a 15x661 numpy matrix filled with NaN
-    final_matrix = np.full((661, 15), np.nan)
+    final_matrix = np.full((662, num_columns), np.nan)
 
     num_columns = int(df.shape[1] /3)
     for j in range(num_columns):
@@ -48,12 +48,14 @@ def plot_average_rmsf_across_all_from_csv(csv_file):
             average_col2 = triplet_df[i - 1, 1]
             average_col3 = triplet_df[i - 1, 2]
         # Update the corresponding rows in final_matrix for the last row of the triplet
-        final_matrix[660, (j * 3):(j * 3 + 3)] = [661,average_col2,average_col3]
+        final_matrix[245, (j * 3):(j * 3 + 3)] = [245,average_col2,average_col3]
+
+        ################change last number!!!!####################
 
 ###PLOTTING
 
     # Create subplots
-    fig, axs = plt.subplots(5, 1, figsize=(7, 4), sharex=True)
+    fig, axs = plt.subplots(num_columns, 1, figsize=(7, 4), sharex=True)
     # Loop through each subplot
     for i in range(num_columns):
         residue_numbers = final_matrix[:, 3 * i]
@@ -69,19 +71,42 @@ def plot_average_rmsf_across_all_from_csv(csv_file):
 
         # Add grid
         axs[i].yaxis.grid(True, linestyle='-', alpha=0.3)
+        if i==0:
+            axs[i].set_ylim(0, 5)  # Set y-axis limits
+            axs[i].set_yticks([0,2.5, 5])  # Set y-axis ticks
+        else:
+            axs[i].set_ylim(0, 20)  # Set y-axis limits
+            axs[i].set_yticks([0, 10])  # Set y-axis ticks
 
-        axs[i].set_ylim(0, 15)  # Set y-axis limits
-        axs[i].set_yticks([0, 5,10])  # Set y-axis ticks
+        # Set y-axis tick labels with the Ångström symbol
+        y_tick_labels = [f'{tick} $\mathrm{{\AA}}$' for tick in axs[i].get_yticks()]
+        axs[i].set_yticklabels(y_tick_labels)
 
-    axs[0].set_yticks([0, 5, 10,15])  # Set y-axis ticks
+    axs[1].set_yticks([0,10])  # Set y-axis ticks
+    # Set y-axis tick labels with the Ångström symbol
+    y_tick_labels = [f'{tick} $\mathrm{{\AA}}$' for tick in axs[1].get_yticks()]
+    axs[1].set_yticklabels(y_tick_labels)
 
     # Add vertical background bands to each subplot
     for ax in axs:
-        ax.axvspan(223, 245, color='orange', alpha=0.3)
-        ax.axvspan(381, 481, color='yellow', alpha=0.3)
+        # ax.axvspan(223, 245, color='orange', alpha=0.3)   #SpeA
+        # ax.axvspan(381, 481, color='yellow', alpha=0.3)   #SpeA
+        ax.axvspan(40, 49, color='orange', alpha=0.3)   #FkpA
+        ax.axvspan(60, 66, color='yellow', alpha=0.3)  # FkpA
+        ax.axvspan(150, 220, color='darkviolet', alpha=0.3)  # FkpA
+        ax.axvspan(115, 150, color='violet', alpha=0.3, edgecolor = None)  # FkpA
+        ax.axvspan(220, 224, color='violet', alpha=0.3, edgecolor = None)  # FkpA
+        # ax.axvspan(180, 230, color='orange', alpha=0.3)   #RbsB
+        # ax.axvspan(42, 100, color='yellow', alpha=0.3)   #RbsB
+        # ax.axvspan(130, 135, color='violet', alpha=0.3)   #RbsB
+
 
     # Set common x-axis label
     axs[-1].set_xlabel('Residue Number')
+
+    # Use LaTeX for Å symbol in y-axis labels
+    plt.rcParams["axes.formatter.use_mathtext"] = True
+
     # Title
     #fig.suptitle('Root Mean Square Fluctuation (RMSF) with Standard Deviation (SD) across repeat simulations for force fields', y=0.95)
     # Show the plot
@@ -97,7 +122,7 @@ def plot_average_rmsf_across_all_from_csv(csv_file):
 
 
 # Specify your CSV file path
-csv_file_path = 'SpeA_RMSF_averages.csv'
+csv_file_path = 'FkpA_RMSF_averages.csv'
 
 # Call the function to create stacked subplots with AMBER data
 plot_average_rmsf_across_all_from_csv(csv_file_path)

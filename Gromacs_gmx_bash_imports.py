@@ -54,7 +54,9 @@ def gromacs_DSSP(xtc_noWater):
         # Change directory to the path of the file
         os.chdir(dir_name)
         # gmx perform dssp
+
         command = f"bash -c source /ceph/groups/structbio/GROMACS/GROMACS-2023.0/bin/GMXRC && echo -e \"1\" | gmx dssp -f {filename_xtc_noWater} -s {name_tpr} -tu ns -o {output_name.dat}"
+
         exit_code = subprocess.run(command, shell=True)
         print(f"Exit code: {exit_code.returncode}")
 
