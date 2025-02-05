@@ -30,6 +30,7 @@ def whole_traj(xtc_noWater):
     try:
         print("Processing:", xtc_noWater)
         Gromacs_gmx_bash_imports.PBC_unwrap(xtc_noWater)
+        Gromacs_gmx_bash_imports.thousand_frames(xtc_noWater)
         checksum = Checksum.compute_checksum_CRC32(xtc_noWater)
         with file_write_lock:
             Checksum.store_checksum(xtc_noWater, checksum, "whole_traj")
@@ -178,7 +179,7 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
 
 # Example usage
 if __name__ == "__main__":
-    traverse_directory_tree_parallel(root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_A_AMBER/Take_1/", remove_solvent=True, calculate_RMSD=True, calculate_RMSF=True,
+    traverse_directory_tree_parallel(root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_AMBER/", remove_solvent=True, calculate_RMSD=True, calculate_RMSF=True,
                                      radius_gyration=True)
 
    # RMSD_visualizer.plt_dat_files(root_path="34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/4_RbsB_elastic_net_edit/",
