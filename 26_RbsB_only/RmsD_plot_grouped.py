@@ -43,7 +43,7 @@ def create_collage(image_files, output_filename="RMSD_collage.png"):
     # Sort filenames alphabetically to maintain logical order
     sorted_files = sorted(image_files)
 
-    fig, axes = plt.subplots(2, 3, figsize=(15, 10))  # 2x3 grid
+    fig, axes = plt.subplots(6, 3, figsize=(15, 10))  # 2x3 grid
     axes = axes.ravel()
 
     for idx, image_file in enumerate(sorted_files):
