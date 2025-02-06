@@ -57,8 +57,8 @@ def plot_rmsd_density_combined(force_field, protein_data):
     plt.ylabel('Density')
     plt.legend()
     plt.grid(True)
-    plt.show()
     plt.savefig(f"RMSD_Density_{force_field}.png", dpi=300)  # Save instead of show
+    plt.show()
     plt.close()  # Close the plot
 
 
@@ -91,8 +91,8 @@ def plot_rmsd_density_for_protein(force_field, protein_data, protein_name_to_plo
     plt.ylabel('Density')
     plt.legend()
     plt.grid(True)
-    plt.show()
     plt.savefig(f"RMSD_Density_{protein_name_to_plot}_{force_field}.png", dpi=300)  # Save instead of show
+    plt.show()
     plt.close()  # Close the plot
 
 def main():
