@@ -70,7 +70,7 @@ def plot_rog_density_for_protein(force_field, protein_data, protein_name_to_plot
         return None
 
     plt.figure(figsize=(6, 4))
-    color = 'black'
+    color = 'skyblue'
 
     combined_data = protein_data[protein_name_to_plot]
     if combined_data is None or len(combined_data) == 0:
@@ -89,7 +89,6 @@ def plot_rog_density_for_protein(force_field, protein_data, protein_name_to_plot
 
     plt.xlim(1.85, 2.20)  # Adjusted x-axis range for RoG
     plt.ylim(0, 40.0)    # Adjusted y-axis range for RoG
-
     filename = f"RoG_Density_{protein_name_to_plot}_{force_field}.png"
     plt.savefig(filename, dpi=600)
     plt.close()

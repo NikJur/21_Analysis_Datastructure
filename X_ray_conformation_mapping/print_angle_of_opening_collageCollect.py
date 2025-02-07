@@ -1,7 +1,7 @@
 import os
 from PIL import Image, ImageDraw, ImageFont
 
-def create_collage(dir1, dir2, dir3, output_file):
+def create_collage(dir1, dir2, dir3, output_file, protein_name):
     # Labels for the columns and rows
     column_labels = ["AMBER", "CHARMM", "SIRAH"]
     row_labels = [f"Take_{i}" for i in range(1, 6)]
@@ -38,32 +38,43 @@ def create_collage(dir1, dir2, dir3, output_file):
     total_height = collage_height * (image_size[1] + margin) - margin + font_size + margin
     collage = Image.new("RGB", (total_width, total_height + font_size + margin), (255, 255, 255))
 
-    # Draw column labels
+    # Draw protein title
     try:
-        font = ImageFont.truetype(font_path, font_size)
+        font = ImageFont.truetype(font_path, font_size + 5)  # Larger font for title
     except IOError:
         font = ImageFont.load_default()
     draw = ImageDraw.Draw(collage)
+    title_x = total_width // 2
+    title_y = margin
+    draw.text((title_x, title_y), protein_name, fill="black", anchor="mm", font=font)
+
+    # Draw column labels (under the title)
+    label_y = title_y + font_size + margin  # Below the title
     for col_idx, label in enumerate(column_labels):
         label_x = col_idx * (image_size[0] + margin) + image_size[0] // 2
-        draw.text((label_x, margin), label, fill="black", anchor="mm", font=font)
+        draw.text((label_x, label_y), label, fill="black", anchor="mm", font=font)
 
     # Draw the images in the grid
     for row_idx, row_label in enumerate(row_labels):
         for col_idx, img in enumerate(images):
             x = col_idx * (image_size[0] + margin)
-            y = row_idx * (image_size[1] + margin) + font_size + margin
+            y = row_idx * (image_size[1] + margin) + label_y + font_size + margin
             collage.paste(img[row_idx], (x, y))
-
 
     # Save the collage
     collage.save(output_file)
     print(f"Collage saved as {output_file}")
 
 # Example usage
-dir1 = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/"
-dir2 = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/1_monomer/"
-dir3 = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/"
-output_file = "print_angle_of_opening_collage_3x5_1ba2_A_RbsBonly.png"
+basedir = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/"
+ForceFields = ["AMBER", "CHARMM", "SIRAH"]
+Proteins = ["2DRI", "AF", "2DRI_withRibose", "1urp_actual", "1ba2_A", "1ba2_B"]
 
-create_collage(dir1, dir2, dir3, output_file)
+for protein in Proteins:
+    dir1 = os.path.join(basedir, f"{protein}_{ForceFields[0]}")
+    dir2 = os.path.join(basedir, f"{protein}_{ForceFields[1]}")
+    dir3 = os.path.join(basedir, f"{protein}_{ForceFields[2]}")
+
+    output_file = f"print_angle_of_opening_collage_3x5_{protein}_26_RbsB_only.png"
+
+    create_collage(dir1, dir2, dir3, output_file, protein)

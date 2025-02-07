@@ -70,7 +70,7 @@ def plot_rmsd_density_for_protein(force_field, protein_data, protein_name_to_plo
         return None
 
     plt.figure(figsize=(6, 4))
-    color = 'black'
+    color = 'skyblue'
 
     combined_data = protein_data[protein_name_to_plot]
     if combined_data is None or len(combined_data) == 0:
