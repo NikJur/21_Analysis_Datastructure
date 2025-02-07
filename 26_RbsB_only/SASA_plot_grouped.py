@@ -18,7 +18,7 @@ def load_sasa_data(filename):
 
 # Plot SASA data for a group of sub-subfolders
 def plot_sasa_group(group_name, folder_data):
-    plt.figure(figsize=(10, 6))
+    plt.figure(figsize=(6, 4), dpi=600)
 
     for subfolder, data in folder_data.items():
         time_ns = data[:, 0] / 1000  # Convert time from ps to ns
@@ -44,7 +44,7 @@ def create_collage(image_files, output_filename="SASA_collage.png"):
     # Sort filenames alphabetically to maintain logical order
     sorted_files = sorted(image_files)
 
-    fig, axes = plt.subplots(2, 3, figsize=(15, 10))  # 2x3 grid
+    fig, axes = plt.subplots(6, 3, figsize=(10, 10), dpi=600)  # 2x3 grid
     axes = axes.ravel()
 
     for idx, image_file in enumerate(sorted_files):
