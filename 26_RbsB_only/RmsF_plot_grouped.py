@@ -18,7 +18,7 @@ def load_rmsf_data(filename):
 
 # Plot the RMSF values for a group of sub-subfolders
 def plot_rmsf_group(group_name, folder_data):
-    plt.figure(figsize=(10, 6))
+    plt.figure(figsize=(6, 4), dpi=600)
 
     for subfolder, data in folder_data.items():
         residue_numbers = data[:, 0]  # Residue numbers
@@ -28,7 +28,7 @@ def plot_rmsf_group(group_name, folder_data):
     plt.title(f'Root Mean Square Fluctuation (RMSF): {group_name}')
     plt.xlabel('Residue Number')
     plt.ylabel('RMSF (nm)')
-    plt.ylim(0.0, 0.5)  # Adjust y-axis range for typical RMSF values (customize if needed)
+    plt.ylim(0.0, 0.6)  # Adjust y-axis range for typical RMSF values (customize if needed)
     plt.legend()
     plt.grid(True)
     filename = f"{group_name}_rmsf.png"
@@ -38,12 +38,12 @@ def plot_rmsf_group(group_name, folder_data):
     return filename
 
 
-# Create a collage of the saved plots
 def create_collage(image_files, output_filename="RMSF_collage.png"):
     # Sort filenames alphabetically to maintain logical order
     sorted_files = sorted(image_files)
 
-    fig, axes = plt.subplots(2, 3, figsize=(15, 10))  # 2x3 grid
+    # Adjusting figure size to make subplots larger
+    fig, axes = plt.subplots(6, 3, figsize=(10, 10), dpi=600)  # Increase figure size
     axes = axes.ravel()
 
     for idx, image_file in enumerate(sorted_files):
@@ -51,13 +51,14 @@ def create_collage(image_files, output_filename="RMSF_collage.png"):
             img = imread(image_file)
             axes[idx].imshow(img)
             axes[idx].axis('off')
-            axes[idx].set_title(os.path.splitext(os.path.basename(image_file))[0])
+            # Adjust title font size to be smaller
+            axes[idx].set_title(os.path.splitext(os.path.basename(image_file))[0], fontsize=8)
 
     # Hide unused axes if there are fewer than 6 images
     for idx in range(len(sorted_files), len(axes)):
         axes[idx].axis('off')
 
-    plt.tight_layout()
+    plt.tight_layout(pad=0.1)  # Adjust padding between subplots
     plt.savefig(output_filename)
     plt.close()
     print(f"Collage saved as {output_filename}")

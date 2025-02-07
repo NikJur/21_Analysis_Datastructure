@@ -18,7 +18,7 @@ def load_rmsd_data(filename):
 
 # Plot the RMSD values for a group of sub-subfolders
 def plot_rmsd_group(group_name, folder_data):
-    plt.figure(figsize=(10, 6))
+    plt.figure(figsize=(6, 4), dpi=600)
 
     for subfolder, data in folder_data.items():
         time_ns = data[:, 0] / 1000  # Convert time from ps to ns
@@ -43,7 +43,7 @@ def create_collage(image_files, output_filename="RMSD_collage.png"):
     # Sort filenames alphabetically to maintain logical order
     sorted_files = sorted(image_files)
 
-    fig, axes = plt.subplots(6, 3, figsize=(15, 10))  # 2x3 grid
+    fig, axes = plt.subplots(6, 3, figsize=(10, 10), dpi=600)  # 2x3 grid
     axes = axes.ravel()
 
     for idx, image_file in enumerate(sorted_files):

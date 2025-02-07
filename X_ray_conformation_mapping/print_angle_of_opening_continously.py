@@ -46,8 +46,8 @@ def process_xtc_and_pdb(directory, pdb_file, xtc_file, primary_set, fallback_set
 
     # Extract the chain
     print("line 48: chain select, currently: CHAINid")
-    chain = u.select_atoms(f"chainID {chain_id}")   #########################################################cHANGE!!!
-    # chain = u.select_atoms("protein")
+    # chain = u.select_atoms(f"chainID {chain_id}")   #########################################################cHANGE!!!
+    chain = u.select_atoms("protein")
 
     # Select primary or fallback atoms
     try:
@@ -115,8 +115,8 @@ def process_xtc_and_pdb(directory, pdb_file, xtc_file, primary_set, fallback_set
 
 
 if __name__ == "__main__":
-    base_directory = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/"  # Replace with your directory containing PDB and XTC files
-    pdb_file = "md_0_1Mu.pdb"  # Replace with your PDB file name
+    base_directory = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_CHARMM/"  # Replace with your directory containing PDB and XTC files
+    pdb_file = "md_0_1002ns.pdb"  # Replace with your PDB file name
     xtc_file = "md_noWater_PBC_unwrapped_1000FRAMES.xtc"  # Replace with your XTC file name
 
     # Define primary atom set (residue name, residue ID, atom name)

@@ -149,6 +149,16 @@ process_RMSD:
   : 43c6e0db
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_CHARMM/Take_5/md_2_1002ns_noWater_PBCunwrapped.xtc
   : 634510e1
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_1/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : f6109343
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_2/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 12e20447
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_3/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 0722272e
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_4/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 8d70ab58
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_5/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 8d0e9491
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
   : f162b233
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
@@ -338,6 +348,16 @@ process_RMSF:
   : 43c6e0db
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_CHARMM/Take_5/md_2_1002ns_noWater_PBCunwrapped.xtc
   : 634510e1
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_1/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : f6109343
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_2/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 12e20447
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_3/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 0722272e
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_4/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 8d70ab58
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_5/md_2_1002ns_noWater_PBCunwrapped.xtc
+  : 8d0e9491
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_1/md_0_1Mu_noWater_PBCunwrapped.xtc
   : f162b233
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/1_monomer/Take_2/md_0_1Mu_noWater_PBCunwrapped.xtc
@@ -673,6 +693,16 @@ process_water:
   : 2c7230ae
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_B_CHARMM/Take_5/md_2_1002ns.xtc
   : 36ba676f
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_B_SIRAH/Take_1/md_2_1002ns.xtc
+  : 979a747d
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_B_SIRAH/Take_2/md_2_1002ns.xtc
+  : 24b8e49c
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_B_SIRAH/Take_3/md_2_1002ns.xtc
+  : 6e4c1a84
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_B_SIRAH/Take_4/md_2_1002ns.xtc
+  : 2b37bc34
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_B_SIRAH/Take_5/md_2_1002ns.xtc
+  : 3aabcd62
   /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_1/md_2_1002ns.xtc: 438c492b
   /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_2/md_2_1002ns.xtc: 1849c096
   /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_3/md_2_1002ns.xtc: b5386af5
@@ -713,6 +743,16 @@ process_water:
   : dc55aa3f
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_CHARMM/Take_5/md_2_1002ns.xtc
   : cc38928b
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_SIRAH/Take_1/md_2_1002ns.xtc
+  : 7a510b3d
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_SIRAH/Take_2/md_2_1002ns.xtc
+  : 9907e7b2
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_SIRAH/Take_3/md_2_1002ns.xtc
+  : 3de9ac51
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_SIRAH/Take_4/md_2_1002ns.xtc
+  : 1f630c27
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_SIRAH/Take_5/md_2_1002ns.xtc
+  : c8593b42
   /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_AMBER/Take_1/md_2_1002ns.xtc: 1501e3a1
   /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_AMBER/Take_2/md_2_1002ns.xtc: af5e316c
   /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_AMBER/Take_3/md_2_1002ns.xtc: 6e14154e
@@ -728,6 +768,11 @@ process_water:
   : fe4a86d5
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_CHARMM/Take_5/md_2_1002ns.xtc
   : 875d7386
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_SIRAH/Take_1/md_2_1002ns.xtc: 9697f786
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_SIRAH/Take_2/md_2_1002ns.xtc: 8945cd0c
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_SIRAH/Take_3/md_2_1002ns.xtc: ca7bf4bf
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_SIRAH/Take_4/md_2_1002ns.xtc: 4f4bed93
+  /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_SIRAH/Take_5/md_2_1002ns.xtc: 5b2088b4
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_AMBER/Take_1/md_2_1002ns.xtc
   : a136d850
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_AMBER/Take_2/md_2_1002ns.xtc
@@ -748,6 +793,16 @@ process_water:
   : 3cc3e05c
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_CHARMM/Take_5/md_2_1002ns.xtc
   : 3acf3297
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_1/md_2_1002ns.xtc
+  : a8eae725
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_2/md_2_1002ns.xtc
+  : 7379ed95
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_3/md_2_1002ns.xtc
+  : 3d0b9ff1
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_4/md_2_1002ns.xtc
+  : 07d6179c
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_5/md_2_1002ns.xtc
+  : bdf46060
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_1/md_0_1Mu.xtc
   : 7377736a
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_2/md_0_1Mu.xtc
@@ -924,6 +979,16 @@ whole_traj:
   : d0fd8503
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_B_CHARMM/Take_5/md_2_1002ns_noWater.xtc
   : 003a48a5
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_B_SIRAH/Take_1/md_2_1002ns_noWater.xtc
+  : cdec8785
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_B_SIRAH/Take_2/md_2_1002ns_noWater.xtc
+  : 4eef3dd6
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_B_SIRAH/Take_3/md_2_1002ns_noWater.xtc
+  : 21071e48
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_B_SIRAH/Take_4/md_2_1002ns_noWater.xtc
+  : 5f929f92
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1ba2_B_SIRAH/Take_5/md_2_1002ns_noWater.xtc
+  : 2324d6a4
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_1/md_2_1002ns_noWater.xtc
   : 79f745a9
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_AMBER/Take_2/md_2_1002ns_noWater.xtc
@@ -974,6 +1039,16 @@ whole_traj:
   : 757b398e
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_CHARMM/Take_5/md_2_1002ns_noWater.xtc
   : dad6ddbf
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_SIRAH/Take_1/md_2_1002ns_noWater.xtc
+  : dd6fcaf9
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_SIRAH/Take_2/md_2_1002ns_noWater.xtc
+  : a135b870
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_SIRAH/Take_3/md_2_1002ns_noWater.xtc
+  : aafa5634
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_SIRAH/Take_4/md_2_1002ns_noWater.xtc
+  : 31d33917
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_SIRAH/Take_5/md_2_1002ns_noWater.xtc
+  : 15a14a84
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_AMBER/Take_1/md_2_1002ns_noWater.xtc
   : c137bec6
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_AMBER/Take_2/md_2_1002ns_noWater.xtc
@@ -994,6 +1069,16 @@ whole_traj:
   : e6457bf7
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_CHARMM/Take_5/md_2_1002ns_noWater.xtc
   : d3df3081
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_SIRAH/Take_1/md_2_1002ns_noWater.xtc
+  : 619709db
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_SIRAH/Take_2/md_2_1002ns_noWater.xtc
+  : 3fd5257d
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_SIRAH/Take_3/md_2_1002ns_noWater.xtc
+  : 523b3082
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_SIRAH/Take_4/md_2_1002ns_noWater.xtc
+  : 351c5e7f
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_SIRAH/Take_5/md_2_1002ns_noWater.xtc
+  : f3827a78
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_AMBER/Take_1/md_2_1002ns_noWater.xtc
   : 564cecbb
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_AMBER/Take_2/md_2_1002ns_noWater.xtc
@@ -1014,6 +1099,16 @@ whole_traj:
   : c074722a
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_CHARMM/Take_5/md_2_1002ns_noWater.xtc
   : 9c06bf16
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_1/md_2_1002ns_noWater.xtc
+  : e8147934
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_2/md_2_1002ns_noWater.xtc
+  : 464aa534
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_3/md_2_1002ns_noWater.xtc
+  : da206eff
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_4/md_2_1002ns_noWater.xtc
+  : 319d59fa
+  ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_5/md_2_1002ns_noWater.xtc
+  : 520a7e09
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_1/md_0_1Mu_noWater.xtc
   : d746c5b1
   ? /ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/5_water_protein_scaling_110/Take_2/md_0_1Mu_noWater.xtc

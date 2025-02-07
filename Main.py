@@ -179,7 +179,7 @@ def traverse_directory_tree_parallel(root_path, remove_solvent=False, calculate_
 
 # Example usage
 if __name__ == "__main__":
-    traverse_directory_tree_parallel(root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_AMBER/", remove_solvent=True, calculate_RMSD=True, calculate_RMSF=True,
+    traverse_directory_tree_parallel(root_path="/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_SIRAH/", remove_solvent=True, calculate_RMSD=True, calculate_RMSF=True,
                                      radius_gyration=True)
 
    # RMSD_visualizer.plt_dat_files(root_path="34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/9_Martini3/4_RbsB_elastic_net_edit/",
