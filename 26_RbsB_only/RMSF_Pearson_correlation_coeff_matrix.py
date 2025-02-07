@@ -54,10 +54,21 @@ def compute_correlation_matrix(data_dict):
 
     return labels, correlation_matrix
 
-def plot_correlation_matrix(labels, correlation_matrix, output_filename="RMSF_correlation_matrix.png"):
-    """Plot and save the Pearson correlation matrix as a heatmap, ordered by the first row."""
-    # Sort the labels based on the correlation values in the first row (highest to lowest)
-    sorted_indices = np.argsort(correlation_matrix[0])[::-1]
+
+def plot_correlation_matrix(labels, correlation_matrix, order="sorted", output_filename="RMSF_correlation_matrix.png"):
+    """
+    Plot and save the Pearson correlation matrix as a heatmap.
+    `order` can be:
+        - "sorted": Sorted by highest correlation in the first row
+        - "alphabetical": Sorted alphabetically by label name
+    """
+    if order == "sorted":
+        sorted_indices = np.argsort(correlation_matrix[0])[::-1]  # Sort by highest correlation in first row
+    elif order == "alphabetical":
+        sorted_indices = np.argsort(labels)  # Sort by alphabetical order of labels
+    else:
+        raise ValueError("Invalid order parameter. Use 'sorted' or 'alphabetical'.")
+
     sorted_labels = [labels[i] for i in sorted_indices]
     sorted_correlation_matrix = correlation_matrix[sorted_indices][:, sorted_indices]
 
@@ -72,10 +83,10 @@ def plot_correlation_matrix(labels, correlation_matrix, output_filename="RMSF_co
         square=True,
         cbar_kws={"label": "Pearson Correlation Coefficient"}
     )
-    plt.title("Pearson Correlation Coefficients Between RMSF Profiles")
+    plt.title(f"Pearson Correlation Coefficients Between RMSF Profiles ({order.capitalize()})")
     plt.tight_layout()
     plt.savefig(output_filename)
-    plt.show()  # Show the plot interactively
+    plt.show()
     print(f"Correlation matrix saved as {output_filename}")
 
 
@@ -101,8 +112,9 @@ def main():
     # Compute the Pearson correlation matrix
     labels, correlation_matrix = compute_correlation_matrix(rmsf_data)
 
-    # Plot the heatmap
-    plot_correlation_matrix(labels, correlation_matrix)
+    # Plot both heatmaps
+    plot_correlation_matrix(labels, correlation_matrix, order="sorted", output_filename="RMSF_correlation_matrix_sorted.png")
+    plot_correlation_matrix(labels, correlation_matrix, order="alphabetical", output_filename="RMSF_correlation_matrix_alphabetical.png")
 
 
 if __name__ == "__main__":

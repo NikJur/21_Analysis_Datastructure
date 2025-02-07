@@ -94,7 +94,7 @@ def process_xtc_and_pdb(directory, pdb_file, xtc_file, primary_set, fallback_set
     # Save plot with legend
     plt.legend()
     output_file_with_legend = os.path.join(directory, "RbsB_opening_angle_vs_time_with_legend.png")
-    plt.savefig(output_file_with_legend)
+    plt.savefig(output_file_with_legend, dpi=300)
     print(f"Plot with legend saved to {output_file_with_legend}")
 
     # Remove the legend for the second plot
@@ -104,18 +104,21 @@ def process_xtc_and_pdb(directory, pdb_file, xtc_file, primary_set, fallback_set
 
     # Save plot without legend
     output_file_without_legend = os.path.join(directory, "RbsB_opening_angle_vs_time_without_legend.png")
-    plt.savefig(output_file_without_legend)
+    plt.savefig(output_file_without_legend, dpi=600)
     print(f"Plot without legend saved to {output_file_without_legend}")
 
     # Finally, show the plot to the user
-    plt.show()
+    # plt.show()
 
     # Close the plot to free up memory
     plt.close()
 
 
 if __name__ == "__main__":
-    base_directory = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/1urp_actual_CHARMM/"  # Replace with your directory containing PDB and XTC files
+    base_directory_half = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/"
+    ForceFields = ["AMBER", "CHARMM", "SIRAH"]
+    Proteins = ["2DRI", "AF", "2DRI_withRibose", "1urp_actual", "1ba2_A", "1ba2_B"]
+
     pdb_file = "md_0_1002ns.pdb"  # Replace with your PDB file name
     xtc_file = "md_noWater_PBC_unwrapped_1000FRAMES.xtc"  # Replace with your XTC file name
 
@@ -132,10 +135,20 @@ if __name__ == "__main__":
         ("ASP", 289, "CA"),
         ("GLN", 185, "CA")
     ]
-
-    # Iterate over subfolders if needed
-    for subfolder in os.listdir(base_directory):
-        subfolder_path = os.path.join(base_directory, subfolder)
-        if os.path.isdir(subfolder_path) and subfolder.startswith("Take_"):  # Ensure it's a directory and starts with "Take_"
-            print(f"Processing folder: {subfolder_path}")
-            process_xtc_and_pdb(subfolder_path, pdb_file, xtc_file, primary_set, fallback_set, chain_id="F") #check chainID for FF (SIRAH=F, AMBER=H, CHARMM=H)
+    for field in ForceFields:
+        for protein in Proteins:
+            base_directory = os.path.join(base_directory_half, f"{protein}_{field}")
+            if not os.path.exists(base_directory):
+                print(f"Warning: Base directory not found: {base_directory}")
+                continue
+            # Iterate over subfolders if needed
+            for subfolder in os.listdir(base_directory):
+                subfolder_path = os.path.join(base_directory, subfolder)
+                if os.path.isdir(subfolder_path) and subfolder.startswith("Take_"):  # Ensure it's a directory and starts with "Take_"
+                    print(f"Processing folder: {subfolder_path}")
+                    try:
+                        process_xtc_and_pdb(subfolder_path, pdb_file, xtc_file, primary_set, fallback_set, chain_id="F") #check chainID for FF (SIRAH=F, AMBER=H, CHARMM=H)
+                    except FileNotFoundError as e:
+                        print(f"FileNotFoundError: {e}")
+                    except Exception as e:
+                        print(f"Unexpected error: {e}")
