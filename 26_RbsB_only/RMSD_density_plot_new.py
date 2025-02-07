@@ -47,6 +47,9 @@ def plot_rmsd_density_combined(force_field, protein_data):
     bin_range = (np.min(all_rmsd_values), np.max(all_rmsd_values))
     plt.hist(all_rmsd_values, bins=30, density=True, alpha=0.5, label="Combined RMSD", color='gray', range=bin_range)
 
+    plt.xlim(0, 0.9)  # Set x-axis range
+    plt.ylim(0, 18)   # Set y-axis range
+
     plt.title(f'RMSD Density Comparison: {force_field}')
     plt.xlabel('RMSD (nm)')
     plt.ylabel('Density')
@@ -83,6 +86,9 @@ def plot_rmsd_density_for_protein(force_field, protein_data, protein_name_to_plo
     plt.ylabel('Density')
     plt.legend()
     plt.grid(True)
+
+    plt.xlim(0, 0.9)  # Set x-axis range
+    plt.ylim(0, 18)   # Set y-axis range
 
     filename = f"RMSD_Density_{protein_name_to_plot}_{force_field}.png"
     plt.savefig(filename, dpi=600)

@@ -28,7 +28,7 @@ def plot_rmsf_group(group_name, folder_data):
     plt.title(f'Root Mean Square Fluctuation (RMSF): {group_name}')
     plt.xlabel('Residue Number')
     plt.ylabel('RMSF (nm)')
-    plt.ylim(0.0, 0.5)  # Adjust y-axis range for typical RMSF values (customize if needed)
+    plt.ylim(0.0, 0.6)  # Adjust y-axis range for typical RMSF values (customize if needed)
     plt.legend()
     plt.grid(True)
     filename = f"{group_name}_rmsf.png"
