@@ -1,8 +1,6 @@
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.image import imread
-
 
 # Load the data from the xvg file
 def load_rmsd_data(filename):
@@ -15,81 +13,85 @@ def load_rmsd_data(filename):
             data.append(values)
     return np.array(data)
 
-
 # Plot the RMSD values for a group of sub-subfolders
-def plot_rmsd_group(group_name, folder_data):
-    plt.figure(figsize=(6, 4), dpi=600)
-
+def plot_rmsd_group(ax, folder_data):
     for subfolder, data in folder_data.items():
         time_ns = data[:, 0] / 1000  # Convert time from ps to ns
         rmsd_total = data[:, 1]
-        plt.plot(time_ns, rmsd_total, label=subfolder)
+        ax.plot(time_ns, rmsd_total)
 
-    plt.title(f'Root Mean Square Deviation (RMSD): {group_name}')
-    plt.xlabel('Time (ns)')
-    plt.ylabel('RMSD (nm)')
-    plt.ylim(0.0, 1.0)  # Adjust y-axis range for typical RMSD values (customize if needed)
-    plt.legend()
-    plt.grid(True)
-    filename = f"{group_name}_rmsd.png"
-    plt.savefig(filename)
-    plt.close()
-    print(f"Plot saved as {filename}")
-    return filename
+    # Add dashed horizontal lines at X-ray structure values
+    ax.axhline(0.6137, color='purple', linestyle='--')
+    ax.axhline(0.4827, color='green', linestyle='--')
+    ax.axhline(0.4053, color='yellow', linestyle='--')
+    ax.axhline(0.0676, color='red', linestyle='--')
 
+    ax.set_xlabel('Time (ns)', fontsize=14)
+    ax.set_ylabel('RMSD (nm)', fontsize=14)
+    ax.set_xticks(np.arange(0, max(time_ns) + 1, 200))  # Set x ticks every 200 ns
+    ax.set_yticks(np.arange(0.0, 1.0, 0.2))  # Set y ticks every 0.1
+    ax.tick_params(axis='both', which='major', labelsize=12)
+    ax.grid(True)
+    ax.set_box_aspect(1/1.5)  # Make the subplot more square
 
-# Create a collage of the saved plots
-def create_collage(image_files, output_filename="RMSD_collage.png"):
-    # Sort filenames alphabetically to maintain logical order
-    sorted_files = sorted(image_files)
-
-    fig, axes = plt.subplots(6, 3, figsize=(10, 10), dpi=600)  # 2x3 grid
+# Create a big grid for all the plots
+def plot_all_groups_in_grid(group_data):
+    fig, axes = plt.subplots(6, 3, figsize=(18, 18), dpi=600)
     axes = axes.ravel()
 
-    for idx, image_file in enumerate(sorted_files):
-        if idx < len(axes):
-            img = imread(image_file)
-            axes[idx].imshow(img)
-            axes[idx].axis('off')
-            axes[idx].set_title(os.path.splitext(os.path.basename(image_file))[0])
+    row_order = ["1ba2_A", "1ba2_B", "1urp_actual", "2DRI", "2DRI_withRibose", "AF"]
+    col_order = ["AMBER", "CHARMM", "SIRAH"]
 
-    # Hide unused axes if there are fewer than 6 images
-    for idx in range(len(sorted_files), len(axes)):
-        axes[idx].axis('off')
+    for i, protein in enumerate(row_order):
+        for j, field in enumerate(col_order):
+            ax = axes[i * 3 + j]
 
-    plt.tight_layout()
-    plt.savefig(output_filename)
+            key = (field, protein)
+            if key in group_data:
+                plot_rmsd_group(ax, group_data[key])  # Ensure correct matching
+
+    plt.subplots_adjust(hspace=0.5, wspace=0.2)  # Increase spacing between subplots
+    plt.savefig("RMSD_grid_plot.png")
     plt.close()
-    print(f"Collage saved as {output_filename}")
+    print("Grid plot saved as RMSD_grid_plot.png")
 
 
-# Main script
 def main():
     base_dir = '.'  # Base directory to start looking for subfolders
     group_data = {}
-    saved_plots = []
+
+    # Define the expected row and column structure
+    row_order = ["1ba2_A", "1ba2_B", "1urp_actual", "2DRI", "2DRI_withRibose", "AF"]
+    col_order = ["AMBER", "CHARMM", "SIRAH"]
 
     # Traverse the directory structure
     for root, dirs, files in os.walk(base_dir):
         for file in files:
-            if file == "RbsB_rmsd.xvg":  # Replace with the filename convention for RMSD files
-                group_name = os.path.basename(os.path.dirname(root))  # Parent folder name
-                subfolder_name = os.path.basename(root)  # Sub-subfolder name
+            if file == "RbsB_rmsd.xvg":
+                parent_folder = os.path.basename(os.path.dirname(root))  # Ex: "AMBER"
+                subfolder_name = os.path.basename(root)  # Ex: "Take_1"
+
+                # Extract protein and force field names from the parent folder
+                parts = parent_folder.split('_')
+                if len(parts) < 2:
+                    continue  # Skip folders that don't match expected naming
+
+                protein, force_field = '_'.join(parts[:-1]), parts[-1]  # Split correctly
+
+                # Ensure the keys match the order from the RoG script
+                if protein not in row_order or force_field not in col_order:
+                    continue  # Ignore unexpected folders
+
                 filepath = os.path.join(root, file)
 
-                if group_name not in group_data:
-                    group_data[group_name] = {}
+                if (force_field, protein) not in group_data:
+                    group_data[(force_field, protein)] = {}
 
                 data = load_rmsd_data(filepath)
-                group_data[group_name][subfolder_name] = data
+                group_data[(force_field, protein)][subfolder_name] = data
 
-    # Generate plots for each group
-    for group_name, folder_data in group_data.items():
-        saved_plot = plot_rmsd_group(group_name, folder_data)
-        saved_plots.append(saved_plot)
-
-    # Create a collage from all saved plots
-    create_collage(saved_plots)
+    # Plot all groups in a grid
+    plot_all_groups_in_grid(group_data)
 
 
 if __name__ == "__main__":

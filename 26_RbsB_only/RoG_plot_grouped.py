@@ -1,7 +1,6 @@
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.image import imread
 
 # Load the data from the xvg file
 def load_gyrate_data(filename):
@@ -15,99 +14,87 @@ def load_gyrate_data(filename):
     return np.array(data)
 
 # Plot the RoG values for a group of sub-subfolders
-def plot_gyrate_group(group_name, folder_data):
-    plt.figure(figsize=(6, 4), dpi=600)
-    
+def plot_gyrate_group(ax, group_name, folder_data):
     for subfolder, data in folder_data.items():
         time_ns = data[:, 0] / 1000  # Convert time from ps to ns
         rg_total = data[:, 1]
-        plt.plot(time_ns, rg_total, label=subfolder)
-
-    # group_name = group_name.split("_", 2)[:2]
-    # group_name = "_".join(group_name)
+        ax.plot(time_ns, rg_total)
 
     # Add dashed horizontal lines at X-ray structure values
-    plt.axhline(2.0891, color='purple', linestyle='--', label="2.0891")
-    plt.axhline(2.0480, color='green', linestyle='--', label="2.0480")
-    plt.axhline(2.0214, color='yellow', linestyle='--', label="2.0214")
-    plt.axhline(1.9217, color='red', linestyle='--', label="1.9217")
+    ax.axhline(2.0891, color='purple', linestyle='--')
+    ax.axhline(2.0480, color='green', linestyle='--')
+    ax.axhline(2.0214, color='yellow', linestyle='--')
+    ax.axhline(1.9217, color='red', linestyle='--')
 
-    # plt.title(f'{group_name}')
-    plt.xlabel('Time (ns)', fontsize=16)
-    plt.ylabel('Radius of Gyration (nm)', fontsize=16)
-    plt.ylim(1.8, 2.2)  # Set y-axis range to 1.8 to 2.2
-    plt.xticks(fontsize=14)  # Adjust x-axis tick font size
-    plt.yticks(fontsize=14)  # Adjust y-axis tick font size
-    # plt.legend()
-    plt.grid(True)
-    filename = f"{group_name}_gyrate.png"
-    plt.savefig(filename)
-    plt.close()
-    print(f"Plot saved as {filename}")
-    return filename
+    ax.set_xlabel('Time (ns)', fontsize=14)
+    ax.set_ylabel('RoG (nm)', fontsize=14)
+    ax.set_xticks(np.arange(0, max(time_ns) + 1, 200))  # Set x ticks every 200 ns
+    ax.set_yticks(np.arange(1.8, 2.3, 0.1))  # Set y ticks every 0.1
+    ax.set_ylim(1.8, 2.2)  # Set y-axis range to 1.8 to 2.2
+    ax.tick_params(axis='both', which='major', labelsize=12)
+    ax.grid(True)
+    ax.set_box_aspect(1/1.5)  # Make the subplot more square
 
-# Create a collage of the saved plots
-def create_collage(image_files, output_filename="RoG_collage.png"):
-    # Sort filenames alphabetically to maintain logical order
-    sorted_files = sorted(image_files)
-    # row_labels = ["1ba2_A", "1ba2_B", "1urp", "2DRI", "2DRI_withRibose", "AF-P02925"]
-    # col_labels = ["AMBER", "CHARMM", "SIRAH"]
 
-    fig, axes = plt.subplots(6, 3, figsize=(10, 10), dpi=600)  # 2x3 grid
+# Create a big grid for all the plots
+def plot_all_groups_in_grid(group_data):
+    fig, axes = plt.subplots(6, 3, figsize=(18, 18), dpi=600)
     axes = axes.ravel()
-    
-    for idx, image_file in enumerate(sorted_files):
-        if idx < len(axes):
-            img = imread(image_file)
-            axes[idx].imshow(img)
-            axes[idx].axis('off')
-            # axes[idx].set_title(os.path.splitext(os.path.basename(image_file))[0])
 
-    # Add column labels
-    # for col, label in enumerate(col_labels):
-    #     fig.text(0.17 + col * 0.33, 0.99, label, ha='center', va='top', fontsize=14, fontweight='bold')
-    # # Add row labels
-    # for row, label in enumerate(row_labels):
-    #     fig.text(0.005, 0.85 - row * 0.14, label, ha='left', va='center', fontsize=12, fontweight='bold', rotation=90)
+    row_order = ["1ba2_A", "1ba2_B", "1urp_actual", "2DRI", "2DRI_withRibose", "AF"]
+    col_order = ["AMBER", "CHARMM", "SIRAH"]
 
-    # # Hide unused axes if there are fewer than 6 images
-    # for idx in range(len(sorted_files), len(axes)):
-    #     axes[idx].axis('off')
-    
-    plt.tight_layout()
-    plt.savefig(output_filename)
+    for i, protein in enumerate(row_order):
+        for j, field in enumerate(col_order):
+            ax = axes[i * 3 + j]
+
+            key = (field, protein)
+            if key in group_data:
+                plot_gyrate_group(ax, protein, group_data[key])  # Ensure correct matching
+
+    plt.subplots_adjust(hspace=0.5, wspace=0.2)  # Increase spacing between subplots
+    plt.savefig("RoG_grid_plot.png")
     plt.close()
-    print(f"Collage saved as {output_filename}")
+    print("Grid plot saved as RoG_grid_plot.png")
 
 
-# Main script
 def main():
     base_dir = '.'  # Base directory to start looking for subfolders
     group_data = {}
-    saved_plots = []
+
+    # Define the expected row and column structure
+    row_order = ["1ba2_A", "1ba2_B", "1urp_actual", "2DRI", "2DRI_withRibose", "AF"]
+    col_order = ["AMBER", "CHARMM", "SIRAH"]
 
     # Traverse the directory structure
     for root, dirs, files in os.walk(base_dir):
         for file in files:
             if file == "RbsB_gyrate.xvg":
-                group_name = os.path.basename(os.path.dirname(root))  # Parent folder name
-                subfolder_name = os.path.basename(root)  # Sub-subfolder name
+                parent_folder = os.path.basename(os.path.dirname(root))  # Ex: "AMBER"
+                subfolder_name = os.path.basename(root)  # Ex: "Take_1"
+
+                # Extract protein and force field names from the parent folder
+                parts = parent_folder.split('_')
+                if len(parts) < 2:
+                    continue  # Skip folders that don't match expected naming
+
+                protein, force_field = '_'.join(parts[:-1]), parts[-1]  # Split correctly
+
+                # Ensure the keys match the order from the angle script
+                if protein not in row_order or force_field not in col_order:
+                    continue  # Ignore unexpected folders
+
                 filepath = os.path.join(root, file)
 
-                if group_name not in group_data:
-                    group_data[group_name] = {}
+                if (force_field, protein) not in group_data:
+                    group_data[(force_field, protein)] = {}
 
                 data = load_gyrate_data(filepath)
-                group_data[group_name][subfolder_name] = data
+                group_data[(force_field, protein)][subfolder_name] = data
 
-    # Generate plots for each group
-    for group_name, folder_data in group_data.items():
-        saved_plot = plot_gyrate_group(group_name, folder_data)
-        saved_plots.append(saved_plot)
-    
-    # Create a collage from all saved plots
-    create_collage(saved_plots)
+    # Plot all groups in a grid
+    plot_all_groups_in_grid(group_data)
+
 
 if __name__ == "__main__":
     main()
-
