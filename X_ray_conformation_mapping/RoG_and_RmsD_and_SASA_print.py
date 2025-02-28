@@ -1,5 +1,6 @@
 import MDAnalysis as mda
 from MDAnalysis.analysis.rms import RMSD
+import mdtraj as md
 import numpy as np
 
 
@@ -48,6 +49,12 @@ def calculate_rmsd(pdb_file, reference_file):
     return rmsd_calc.rmsd[-1, 2]  # Last frame RMSD
 
 
+def calculate_sasa(pdb_file):
+    """Compute the solvent-accessible surface area (SASA) using MDTraj."""
+    traj = md.load(pdb_file)  # Load PDB structure
+    sasa = md.shrake_rupley(traj, mode="residue", probe_radius=0.191)  # Compute per-residue SASA
+    total_sasa = sasa.sum(axis=1)  # Sum over all residues for total SASA
+    return total_sasa.mean()  # Return average SASA over frames
 
 
 def main():
@@ -60,13 +67,17 @@ def main():
         try:
             rog = calculate_radius_of_gyration(pdb)
             rmsd = calculate_rmsd(pdb, reference_file)
-            results[pdb] = {"Radius of Gyration (Å)": rog, "RMSD (Å)": rmsd}
+            sasa = calculate_sasa(pdb)  # New SASA calculation
+            results[pdb] = {"Radius of Gyration (Å)": rog,
+                            "RMSD (Å)": rmsd,
+                            "SASA (nm²)": sasa}  # Store SASA
         except Exception as e:
             print(f"Error processing {pdb}: {e}")
 
     for pdb, values in results.items():
-        print(f"{pdb}: RoG = {values['Radius of Gyration (Å)']:.3f} Å, RMSD = {values['RMSD (Å)']:.3f} Å")
-
+        print(f"{pdb}: RoG = {values['Radius of Gyration (Å)']:.3f} Å, "
+              f"RMSD = {values['RMSD (Å)']:.3f} Å, "
+              f"SASA = {values['SASA (nm²)']:.3f} nm²")
 
 if __name__ == "__main__":
     main()
