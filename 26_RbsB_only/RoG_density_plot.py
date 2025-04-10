@@ -1,133 +1,160 @@
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.image import imread
 
 
+# Load the RoG data from the xvg file
 def load_rog_data(filename):
-    """Load RoG data from a file."""
     data = []
-    try:
-        with open(filename, 'r') as file:
-            for line in file:
-                if line.startswith(('@', '#')):  # Skip header lines
-                    continue
-                values = list(map(float, line.split()))
-                data.append(values)
-        return np.array(data)
-    except Exception as e:
-        print(f"Error reading file {filename}: {e}")
-        return None
+    with open(filename, 'r') as file:
+        for line in file:
+            if line.startswith(('@', '#')):  # Skip header lines
+                continue
+            values = list(map(float, line.split()))
+            data.append(values)
+    return np.array(data)
 
 
-def plot_rog_density_combined(force_field, protein_data):
-    """Plot RoG density for a single force field comparing 6 structures."""
-    if not protein_data:
-        print(f"No data found for force field {force_field}. Skipping plot.")
-        return None
+# Plot the RoG density for a specific protein-force field combination
+def plot_rog_density(ax, protein_name, force_field, data, color):
+    if data is None or len(data) == 0:
+        return
 
-    plt.figure(figsize=(6, 4))
-    colors = ['blue', 'red', 'yellow', 'black', 'orange', 'pink']
-    labels = ['AF', '2DRI', '2DRI_withRibose', '1ba2_A', '1ba2_B', '1urp_actual']
-
-    expected_order = ['AF', '2DRI', '2DRI_withRibose', '1ba2_A', '1ba2_B', '1urp_actual']
-    sorted_proteins = [p for p in expected_order if p in protein_data]
-
-    all_rog_values = []
-
-    for idx, protein_name in enumerate(sorted_proteins):
-        combined_data = protein_data[protein_name]
-        if combined_data is None or len(combined_data) == 0:
-            continue
-        rog_values = combined_data[:, 1]
-        all_rog_values.extend(rog_values)
-        plt.hist(rog_values, bins=30, density=True, alpha=0.5, label=f"{protein_name} ({labels[idx]})",
-                 color=colors[idx])
-
-    bin_range = (np.min(all_rog_values), np.max(all_rog_values))
-    plt.hist(all_rog_values, bins=30, density=True, alpha=0.5, label="Combined RoG", color='gray', range=bin_range)
-
-    plt.xlim(1.85, 2.20)  # Adjusted x-axis range for RoG
-    plt.ylim(0, 40)    # Adjusted y-axis range for RoG
-
-    plt.title(f'RoG Density Comparison: {force_field}')
-    plt.xlabel('Radius of Gyration (nm)')
-    plt.ylabel('Density')
-    plt.legend()
-    plt.grid(True)
-
-    filename = f"RoG_Density_{force_field}.png"
-    plt.savefig(filename, dpi=600)
-    plt.close()
-    print(f"Plot saved as {filename}")
-    return filename
-
-
-def plot_rog_density_for_protein(force_field, protein_data, protein_name_to_plot):
-    """Plot RoG density for a specific protein."""
-    if not protein_data or protein_name_to_plot not in protein_data:
-        print(f"No data found for {protein_name_to_plot} in force field {force_field}. Skipping plot.")
-        return None
-
-    plt.figure(figsize=(6, 4))
-    color = 'skyblue'
-
-    combined_data = protein_data[protein_name_to_plot]
-    if combined_data is None or len(combined_data) == 0:
-        return None
-
-    rog_values = combined_data[:, 1]
+    rog_values = data[:, 1]
     bin_range = (np.min(rog_values), np.max(rog_values))
+    ax.hist(rog_values, bins=30, density=True, alpha=0.7, label=protein_name, color=color, range=bin_range)
 
-    plt.hist(rog_values, bins=30, density=True, alpha=0.7, label=protein_name_to_plot, color=color, range=bin_range)
+    # Add dashed horizontal lines at X-ray structure values
+    ax.axvline(2.0891, color='purple', linestyle='--')
+    ax.axvline(2.0480, color='green', linestyle='--')
+    ax.axvline(2.0214, color='yellow', linestyle='--')
+    ax.axvline(1.9217, color='red', linestyle='--')
 
-    plt.title(f'RoG Density for {protein_name_to_plot}: {force_field}')
-    plt.xlabel('Radius of Gyration (nm)')
-    plt.ylabel('Density')
-    plt.legend()
-    plt.grid(True)
+    ax.set_xlabel('Radius of Gyration (nm)', fontsize=14)
+    ax.set_ylabel('Density', fontsize=14)
+    ax.set_xlim(1.85, 2.20)
+    ax.set_ylim(0, 55.0)
+    # Set y-ticks every 10 units
+    ax.set_yticks(np.arange(0, 55, 10))
+    ax.set_xticks(np.arange(1.85, 2.25, 0.10))
 
-    plt.xlim(1.85, 2.20)  # Adjusted x-axis range for RoG
-    plt.ylim(0, 40.0)    # Adjusted y-axis range for RoG
-    filename = f"RoG_Density_{protein_name_to_plot}_{force_field}.png"
-    plt.savefig(filename, dpi=600)
-    plt.close()
-    print(f"Plot saved as {filename}")
-    return filename
+    ax.tick_params(axis='both', which='major', labelsize=12)
+    ax.grid(True)
+    ax.set_box_aspect(1 / 1.5)  # Maintain aspect ratio
 
 
-def create_rog_collage(image_files, output_filename="RoG_density_collage.png"):
-    """Create a collage of RoG density plots."""
-    sorted_files = sorted(image_files)
-
-    fig, axes = plt.subplots(6, 3, figsize=(10, 10), dpi=600)  # Adjust grid size as needed
+# Create a grid plot for all protein-force field combinations
+def plot_all_rog_densities(grid_data):
+    fig, axes = plt.subplots(6, 3, figsize=(18, 18), dpi=600)
     axes = axes.ravel()
 
-    for idx, image_file in enumerate(sorted_files):
-        if idx < len(axes):
-            img = imread(image_file)
-            axes[idx].imshow(img)
-            axes[idx].axis('off')
+    row_order = ["1ba2_A", "1ba2_B", "1urp_actual", "2DRI", "2DRI_withRibose", "AF"]
+    col_order = ["AMBER", "CHARMM", "SIRAH"]
 
-            # Remove "RoG_Density_" prefix from the title
-            title = os.path.splitext(os.path.basename(image_file))[0].replace("RoG_Density_", "")
-            axes[idx].set_title(title)
+    for i, protein in enumerate(row_order):
+        for j, field in enumerate(col_order):
+            ax = axes[i * 3 + j]
+            key = (field, protein)
+            if key in grid_data:
+                # Use blue for all densities in RoG_grid_plot.png
+                color = 'blue'
+                plot_rog_density(ax, protein, field, grid_data[key], color)
+            else:
+                ax.axis('off')
 
-    for idx in range(len(sorted_files), len(axes)):
-        axes[idx].axis('off')
+    plt.subplots_adjust(hspace=0.5, wspace=0.2)
+    plt.savefig("RoG_grid_plot.png")
+    plt.close()
+    print("Grid plot saved as RoG_grid_plot.png")
+
+    # Create the second plot with each row in the same plot (2x3 grid)
+    fig, axes = plt.subplots(2, 3, figsize=(18, 10), dpi=600)
+    axes = axes.ravel()  # Flatten for easy indexing
+
+    for i, protein in enumerate(row_order):
+        ax = axes[i]
+        colors = {'AMBER': 'olive', 'CHARMM': 'cyan', 'SIRAH': 'brown'}
+        for field in col_order:
+            key = (field, protein)
+            if key in grid_data:
+                color = colors[field]
+                plot_rog_density(ax, protein, field, grid_data[key], color)
+
+        ax.set_xlabel('Radius of Gyration (nm)', fontsize=18)
+        ax.set_ylabel('Density', fontsize=18)
+        ax.set_xlim(1.85, 2.20)
+        ax.set_ylim(0, 55.0)
+        ax.grid(True)
+        ax.tick_params(labelsize=14)
+
+    plt.subplots_adjust(hspace=0.5)
+    plt.savefig("RoG_combined_rows_plot.png")
+    plt.close()
+    print("Combined rows plot saved as RoG_combined_rows_plot.png")
+
+
+# Plot the density for "2DRI_withRibose" for AMBER, separating the last 200 ns and the rest for Take_2
+def plot_2dri_with_ribose_amber_density(grid_data, base_dir):
+    # Only look at 2DRI_withRibose for AMBER force field in the Take_2 folder
+    protein_name = "2DRI_withRibose"
+    force_field = "AMBER"
+    take_2_folder = os.path.join(base_dir, "2DRI_withRibose_AMBER", "Take_7")
+
+    print(f"Looking for data in: {take_2_folder}")
+
+    # Check if Take_2 folder exists
+    if not os.path.exists(take_2_folder):
+        print(f"Folder {take_2_folder} does not exist.")
+        return
+
+    # Initialize empty list to hold the data from Take_2 folder
+    data = []
+
+    for root, dirs, files in os.walk(take_2_folder):
+        for file in files:
+            # Check if file matches the expected pattern
+            if file.endswith("RbsB_gyrate.xvg"):
+                filepath = os.path.join(root, file)
+                print(f"Found file: {filepath}")
+
+                if (force_field, protein_name) not in grid_data:
+                    grid_data[(force_field, protein_name)] = None
+
+                new_data = load_rog_data(filepath)
+                if new_data is not None:
+                    data.append(new_data)
+
+    if not data:
+        print(f"Data for {protein_name} with {force_field} not found in Take_7!")
+        return
+
+    # Combine all the data from the Take_2 folder
+    data = np.concatenate(data)
+
+    # Split the data into the last 200 ns and the rest
+    last_200ns_data = data[-200:]
+    rest_data = data[:-200]
+
+    fig, axes = plt.subplots(1, 2, figsize=(12, 6), dpi=600)
+
+    # Plot for the last 200 ns
+    plot_rog_density(axes[0], protein_name, force_field, last_200ns_data, color='blue')
+    axes[0].set_title('Last 200 ns')
+
+    # Plot for the rest
+    plot_rog_density(axes[1], protein_name, force_field, rest_data, color='blue')
+    axes[1].set_title('Rest of the data')
 
     plt.tight_layout()
-    plt.savefig(output_filename)
+    plt.savefig("2DRI_withRibose_AMBER_density_plot_Take_7.png")
     plt.close()
-    print(f"Collage saved as {output_filename}")
+    print("2DRI_withRibose AMBER density plot for Take_7 saved as 2DRI_withRibose_AMBER_density_plot_Take_7.png")
 
 
+# Main function to scan directories and collect data
 def main():
     base_dir = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only"
-    force_fields = {}  # {force_field: {protein_name: combined_data}}
-    saved_plots = []
-
-    print(f"Scanning base directory: {base_dir}")
+    grid_data = {}
 
     for root, dirs, files in os.walk(base_dir):
         for file in files:
@@ -139,35 +166,15 @@ def main():
                 protein_name, force_field = parts
                 filepath = os.path.join(root, file)
 
-                if force_field not in force_fields:
-                    force_fields[force_field] = {}
-
-                if protein_name not in force_fields[force_field]:
-                    force_fields[force_field][protein_name] = []
+                if (force_field, protein_name) not in grid_data:
+                    grid_data[(force_field, protein_name)] = None
 
                 data = load_rog_data(filepath)
                 if data is not None:
-                    force_fields[force_field][protein_name].append(data)
+                    grid_data[(force_field, protein_name)] = data
 
-    for force_field, proteins in force_fields.items():
-        for protein_name, data_list in proteins.items():
-            if data_list:
-                combined_data = np.vstack(data_list)
-                force_fields[force_field][protein_name] = combined_data
-
-    for force_field, protein_data in force_fields.items():
-        if len(protein_data) == 6:
-            plot_file = plot_rog_density_combined(force_field, protein_data)
-            if plot_file:
-                saved_plots.append(plot_file)
-
-            for protein_name in ['2DRI_withRibose', '2DRI', '1ba2_A', '1ba2_B', '1urp_actual', 'AF']:
-                plot_file = plot_rog_density_for_protein(force_field, protein_data, protein_name)
-                if plot_file:
-                    saved_plots.append(plot_file)
-
-    if saved_plots:
-        create_rog_collage(saved_plots)
+    plot_all_rog_densities(grid_data)
+    plot_2dri_with_ribose_amber_density(grid_data, base_dir)
 
 
 if __name__ == "__main__":
