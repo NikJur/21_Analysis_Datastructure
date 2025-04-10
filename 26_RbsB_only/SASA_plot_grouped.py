@@ -9,27 +9,31 @@ def load_sasa_data(filename):
         for line in file:
             if line.startswith(('@', '#')):  # Skip header lines
                 continue
-            values = list(map(float, line.split()))
+            try:
+                values = list(map(float, line.split()))
+            except ValueError:
+                print(f"Skipping malformed line in {filename}: {line.strip()}")
+                continue
             data.append(values)
     return np.array(data)
 
 # Plot SASA data for a group of sub-subfolders
 def plot_sasa_group(ax, folder_data):
     for subfolder, data in folder_data.items():
-        time_ns = data[:, 0] / 1000  # Convert time from ps to ns
+        time_us = data[:, 0] / 1e6  # Convert time from ps to µs
         sasa_total = data[:, 1]
-        ax.plot(time_ns, sasa_total)
+        ax.plot(time_us, sasa_total)
 
-    ax.set_xlabel('Time (ns)', fontsize=14)
+    ax.set_xlabel('Time (µs)', fontsize=14)
     ax.set_ylabel('SASA (nm²)', fontsize=14)
 
     # Add dashed horizontal lines at X-ray structure values
-    ax.axhline(121.935, color='purple', linestyle='--')
-    ax.axhline(121.164, color='green', linestyle='--')
+    ax.axhline(122.918, color='purple', linestyle='--')
+    ax.axhline(122.107, color='green', linestyle='--')
     ax.axhline(118.249, color='yellow', linestyle='--')
     ax.axhline(113.172, color='red', linestyle='--')
 
-    ax.set_xticks(np.arange(0, max(time_ns) + 1, 200))  # Set x ticks every 200 ns
+    ax.set_xticks(np.arange(0, max(time_us) + 0.1, 0.2))  # Set x ticks every 0.2 µs
     ax.set_yticks(np.arange(110, 136, 5))  # Set y ticks every 5
     ax.set_ylim(110, 135)  # Set y-axis range
     ax.tick_params(axis='both', which='major', labelsize=12)

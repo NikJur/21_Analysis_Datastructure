@@ -16,9 +16,9 @@ def load_gyrate_data(filename):
 # Plot the RoG values for a group of sub-subfolders
 def plot_gyrate_group(ax, group_name, folder_data):
     for subfolder, data in folder_data.items():
-        time_ns = data[:, 0] / 1000  # Convert time from ps to ns
+        time_us = data[:, 0] / 1e6  # Convert time from ps to µs
         rg_total = data[:, 1]
-        ax.plot(time_ns, rg_total)
+        ax.plot(time_us, rg_total)
 
     # Add dashed horizontal lines at X-ray structure values
     ax.axhline(2.0891, color='purple', linestyle='--')
@@ -26,9 +26,9 @@ def plot_gyrate_group(ax, group_name, folder_data):
     ax.axhline(2.0214, color='yellow', linestyle='--')
     ax.axhline(1.9217, color='red', linestyle='--')
 
-    ax.set_xlabel('Time (ns)', fontsize=14)
+    ax.set_xlabel('Time (µs)', fontsize=14)
     ax.set_ylabel('RoG (nm)', fontsize=14)
-    ax.set_xticks(np.arange(0, max(time_ns) + 1, 200))  # Set x ticks every 200 ns
+    ax.set_xticks(np.arange(0, max(time_us) + 0.1, 0.2))  # Set x ticks every 0.2 µs
     ax.set_yticks(np.arange(1.8, 2.3, 0.1))  # Set y ticks every 0.1
     ax.set_ylim(1.8, 2.2)  # Set y-axis range to 1.8 to 2.2
     ax.tick_params(axis='both', which='major', labelsize=12)
