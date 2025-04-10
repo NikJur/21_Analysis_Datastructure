@@ -1,5 +1,6 @@
 import MDAnalysis as mda
 from MDAnalysis.analysis.rms import RMSD
+import mdtraj as md
 import numpy as np
 
 
@@ -33,25 +34,29 @@ def calculate_rmsd(pdb_file, reference_file):
     ref = mda.Universe(reference_file)
     mob = mda.Universe(pdb_file)
 
-    # Select only the backbone atoms
     ref_backbone = ref.select_atoms("backbone")
     mob_backbone = mob.select_atoms("backbone")
 
-    # Exclude the last atom in the mobile structure
-    mob_backbone = mob_backbone[:-1]
-
-    # Ensure the selections have the same number of atoms
-    if len(ref_backbone) != len(mob_backbone):
-        raise ValueError(f"Mismatch in number of atoms: Reference has {len(ref_backbone)}, but mobile has {len(mob_backbone)}.")
+    # Match atom numbers by trimming the larger selection
+    min_atoms = min(len(ref_backbone), len(mob_backbone))
+    ref_backbone = ref_backbone[:min_atoms]
+    mob_backbone = mob_backbone[:min_atoms]
 
     rmsd_calc = RMSD(mob_backbone, ref_backbone).run()
-    return rmsd_calc.rmsd[-1, 2]  # Last frame RMSD
+    return rmsd_calc.results.rmsd[-1, 2]  # Last frame RMSD
 
 
+
+def calculate_sasa(pdb_file):
+    """Compute the solvent-accessible surface area (SASA) using MDTraj."""
+    traj = md.load(pdb_file)  # Load PDB structure
+    sasa = md.shrake_rupley(traj, mode="residue", probe_radius=0.191)  # Compute per-residue SASA
+    total_sasa = sasa.sum(axis=1)  # Sum over all residues for total SASA
+    return total_sasa.mean()  # Return average SASA over frames
 
 
 def main():
-    pdb_files = ["1ba2_molA.pdb", "1ba2_molB.pdb", "2dri.pdb", "1urp.pdb"]
+    pdb_files = ["1ba2_molA_withHydrogens.pdb", "1ba2_molB_withHydrogens.pdb", "2dri.pdb", "1urp.pdb"]
     reference_file = "RbsB_backbone_reference.pdb"
 
     results = {}
@@ -60,13 +65,17 @@ def main():
         try:
             rog = calculate_radius_of_gyration(pdb)
             rmsd = calculate_rmsd(pdb, reference_file)
-            results[pdb] = {"Radius of Gyration (Å)": rog, "RMSD (Å)": rmsd}
+            sasa = calculate_sasa(pdb)  # New SASA calculation
+            results[pdb] = {"Radius of Gyration (Å)": rog,
+                            "RMSD (Å)": rmsd,
+                            "SASA (nm²)": sasa}  # Store SASA
         except Exception as e:
             print(f"Error processing {pdb}: {e}")
 
     for pdb, values in results.items():
-        print(f"{pdb}: RoG = {values['Radius of Gyration (Å)']:.3f} Å, RMSD = {values['RMSD (Å)']:.3f} Å")
-
+        print(f"{pdb}: RoG = {values['Radius of Gyration (Å)']:.3f} Å, "
+              f"RMSD = {values['RMSD (Å)']:.3f} Å, "
+              f"SASA = {values['SASA (nm²)']:.3f} nm²")
 
 if __name__ == "__main__":
     main()

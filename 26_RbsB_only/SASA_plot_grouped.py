@@ -1,8 +1,6 @@
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.image import imread
-
 
 # Load SASA data from the xvg file
 def load_sasa_data(filename):
@@ -11,87 +9,83 @@ def load_sasa_data(filename):
         for line in file:
             if line.startswith(('@', '#')):  # Skip header lines
                 continue
-            values = list(map(float, line.split()))
+            try:
+                values = list(map(float, line.split()))
+            except ValueError:
+                print(f"Skipping malformed line in {filename}: {line.strip()}")
+                continue
             data.append(values)
     return np.array(data)
 
-
 # Plot SASA data for a group of sub-subfolders
-def plot_sasa_group(group_name, folder_data):
-    plt.figure(figsize=(6, 4), dpi=600)
-
+def plot_sasa_group(ax, folder_data):
     for subfolder, data in folder_data.items():
-        time_ns = data[:, 0] / 1000  # Convert time from ps to ns
+        time_us = data[:, 0] / 1e6  # Convert time from ps to µs
         sasa_total = data[:, 1]
-        plt.plot(time_ns, sasa_total, label=subfolder)
+        ax.plot(time_us, sasa_total)
 
-    plt.title(f'Solvent Accessible Surface Area (SASA): {group_name}')
-    plt.xlabel('Time (ns)')
-    plt.ylabel('SASA (nm²)')
-    plt.ylim(110, 135)  # Set y-axis range from 110 to 135
-    plt.grid(True)
-    plt.legend(loc='best')
+    ax.set_xlabel('Time (µs)', fontsize=14)
+    ax.set_ylabel('SASA (nm²)', fontsize=14)
 
-    filename = f"{group_name}_sasa.png"
-    plt.savefig(filename)
-    plt.close()
-    print(f"Plot saved as {filename}")
-    return filename
+    # Add dashed horizontal lines at X-ray structure values
+    ax.axhline(122.918, color='purple', linestyle='--')
+    ax.axhline(122.107, color='green', linestyle='--')
+    ax.axhline(118.249, color='yellow', linestyle='--')
+    ax.axhline(113.172, color='red', linestyle='--')
 
+    ax.set_xticks(np.arange(0, max(time_us) + 0.1, 0.2))  # Set x ticks every 0.2 µs
+    ax.set_yticks(np.arange(110, 136, 5))  # Set y ticks every 5
+    ax.set_ylim(110, 135)  # Set y-axis range
+    ax.tick_params(axis='both', which='major', labelsize=12)
+    ax.grid(True)
+    ax.set_box_aspect(1/1.5)
 
-# Create a collage of the saved plots
-def create_collage(image_files, output_filename="SASA_collage.png"):
-    # Sort filenames alphabetically to maintain logical order
-    sorted_files = sorted(image_files)
-
-    fig, axes = plt.subplots(6, 3, figsize=(10, 10), dpi=600)  # 2x3 grid
+# Create a big grid for all the plots
+def plot_all_groups_in_grid(group_data):
+    fig, axes = plt.subplots(6, 3, figsize=(18, 18), dpi=600)
     axes = axes.ravel()
 
-    for idx, image_file in enumerate(sorted_files):
-        if idx < len(axes):
-            img = imread(image_file)
-            axes[idx].imshow(img)
-            axes[idx].axis('off')
-            axes[idx].set_title(os.path.splitext(os.path.basename(image_file))[0])
+    row_order = ["1ba2_A", "1ba2_B", "1urp_actual", "2DRI", "2DRI_withRibose", "AF"]
+    col_order = ["AMBER", "CHARMM", "SIRAH"]
 
-    # Hide unused axes if there are fewer than 6 images
-    for idx in range(len(sorted_files), len(axes)):
-        axes[idx].axis('off')
+    for i, protein in enumerate(row_order):
+        for j, field in enumerate(col_order):
+            ax = axes[i * 3 + j]
+            key = (field, protein)
+            if key in group_data:
+                plot_sasa_group(ax, group_data[key])
 
-    plt.tight_layout()
-    plt.savefig(output_filename)
+    plt.subplots_adjust(hspace=0.5, wspace=0.2)  # Increase spacing between subplots
+    plt.savefig("SASA_grid_plot.png")
     plt.close()
-    print(f"Collage saved as {output_filename}")
+    print("Grid plot saved as SASA_grid_plot.png")
 
-
-# Main script
 def main():
     base_dir = '.'  # Base directory to start looking for subfolders
     group_data = {}
-    saved_plots = []
+
+    row_order = ["1ba2_A", "1ba2_B", "1urp_actual", "2DRI", "2DRI_withRibose", "AF"]
+    col_order = ["AMBER", "CHARMM", "SIRAH"]
 
     # Traverse the directory structure
     for root, dirs, files in os.walk(base_dir):
         for file in files:
-            if file.endswith("RbsB_sasa.xvg"):  # Replace with the filename convention for SASA files
-                group_name = os.path.basename(os.path.dirname(root))  # Parent folder name
-                subfolder_name = os.path.basename(root)  # Sub-subfolder name
+            if file.endswith("RbsB_sasa.xvg"):
+                parent_folder = os.path.basename(os.path.dirname(root))
+                subfolder_name = os.path.basename(root)
+                parts = parent_folder.split('_')
+                if len(parts) < 2:
+                    continue
+                protein, force_field = '_'.join(parts[:-1]), parts[-1]
+                if protein not in row_order or force_field not in col_order:
+                    continue
                 filepath = os.path.join(root, file)
-
-                if group_name not in group_data:
-                    group_data[group_name] = {}
-
+                if (force_field, protein) not in group_data:
+                    group_data[(force_field, protein)] = {}
                 data = load_sasa_data(filepath)
-                group_data[group_name][subfolder_name] = data
+                group_data[(force_field, protein)][subfolder_name] = data
 
-    # Generate plots for each group
-    for group_name, folder_data in group_data.items():
-        saved_plot = plot_sasa_group(group_name, folder_data)
-        saved_plots.append(saved_plot)
-
-    # Create a collage from all saved plots
-    create_collage(saved_plots)
-
+    plot_all_groups_in_grid(group_data)
 
 if __name__ == "__main__":
     main()
