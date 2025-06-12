@@ -14,7 +14,8 @@ This version calculates and plots:
 
 The script outputs:
 -   A CSV file ('analysis_data.csv') with the raw data for each frame.
--   A plot ('analysis_plot.png') visualizing the metrics over time.
+-   A plot ('distance_plot.png') showing the COM distance over time.
+-   A plot ('analysis_plot.png') visualizing the COM distance and water count over time.
 """
 import argparse
 import os
@@ -54,7 +55,7 @@ def analyze_unbinding(topology_file, trajectory_file):
 
     # --- Define Atom Selections (Customize these if needed) ---
     # This selection now treats 0RB and RON as components of a single ligand group.
-    LIGAND_SELECTION = "resname 0RB or resname RON or resname BRIBP"
+    LIGAND_SELECTION = "resname 0RB or resname ROH or resname BRIBP"
     PROTEIN_SELECTION = "protein"
     WATER_SELECTION = "resname OPC or resname SOL"  # Re-introducing water selection
 
@@ -117,14 +118,38 @@ def analyze_unbinding(topology_file, trajectory_file):
     print(f"Data saved to {output_csv}")
 
     # --- Plotting ---
-    print(f"Generating plot...")
+    print(f"Generating plots...")
+    # Convert time from picoseconds to nanoseconds and microseconds
+    time_ns = df["Time (ps)"] / 1000.0
+    time_us = df["Time (ps)"] / 1000000.0
+
+
+    # Convert distance from Angstroms to nanometers for the square plot
+    distance_nm = df["Distance (A)"] / 10.0
+
+    # --- NEW PLOT: Square plot of Ligand-Site COM Distance ---
+    plt.figure(figsize=(6, 4))
+    plt.plot(time_us, distance_nm, color='purple', lw=2)    #C0 for blue; green; purple
+    # plt.title("Ligand-Site COM Distance", fontsize=14)
+    plt.xlabel("Time (µs)", fontsize=18)
+    plt.ylabel("Δ (Ribose - Binding Site) (nm)", fontsize=16)
+    plt.ylim(0, 13)
+    plt.grid(True, linestyle='--', alpha=0.6)
+    plt.tick_params(axis='both', labelsize=16) # Set tick label size
+    plt.tight_layout()
+    # Save the new plot to a file
+    new_plot_output = "distance_plot.png"
+    plt.savefig(new_plot_output, dpi=600)
+    print(f"Square distance plot saved to {new_plot_output}")
+    # Show the plot as requested
+    plt.show()
+
+    # --- ORIGINAL PLOT: 2x1 subplot ---
     # Create a 2x1 subplot figure that shares the x-axis
     fig, axes = plt.subplots(2, 1, figsize=(12, 10), sharex=True)
     fig.suptitle('Protein-Ligand Dissociation and Water Intrusion', fontsize=16, y=0.95)
 
-    time_ns = df["Time (ps)"] / 1000.0
-
-    # Panel 1: Distance
+    # Panel 1: Distance (still uses nanoseconds for this plot)
     axes[0].plot(time_ns, df["Distance (A)"], color='black', lw=2)
     axes[0].set_ylabel("Ligand-Site COM Distance (Å)", fontsize=12)
     axes[0].set_title("Ligand Dissociation", fontsize=14)
@@ -139,14 +164,14 @@ def analyze_unbinding(topology_file, trajectory_file):
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])
     output_plot = "analysis_plot.png"
-    plt.savefig(output_plot, dpi=300)
-    print(f"Plot saved to {output_plot}")
+    plt.savefig(output_plot, dpi=600)
+    print(f"Combined plot saved to {output_plot}")
     plt.show()
 
 
 if __name__ == "__main__":
     # --- Hardcoded paths for debugging in an IDE like PyCharm ---
-    folder_dir = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_AMBER/Take_7/"
+    folder_dir = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_CHARMM/Take_1"
     topology_file_path = os.path.join(folder_dir, "md_0_1002ns.gro")
     xtc_file_path = os.path.join(folder_dir, "md_2_1002ns.xtc")
 

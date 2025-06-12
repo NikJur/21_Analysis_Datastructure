@@ -48,7 +48,7 @@ def analyze_water_residency(topology_file, trajectory_file, stride=100):
     print(f"Trajectory contains {len(u.trajectory)} frames.")
 
     # --- Atom Selections (More Robust) ---
-    LIGAND_SELECTION = "resname 0RB or resname RON or resname BRIBP"
+    LIGAND_SELECTION = "resname 0RB or resname ROH or resname BRIBP"
     PROTEIN_SELECTION = "protein"
     # Use MDAnalysis's 'water' keyword for robust selection across different water models (SOL, WAT, HOH, etc.)
     WATER_SELECTION = "water or resname OPC or resname SOL"
@@ -75,11 +75,11 @@ def analyze_water_residency(topology_file, trajectory_file, stride=100):
     print(f"Binding site defined with {binding_site_atoms.n_atoms} atoms.")
 
     # --- VMD Selection Output (for visual check) ---
-    vmd_indices = binding_site_atoms.indices
-    index_str = ' '.join(map(str, vmd_indices))
-    print("\n--- For VMD Visualization ---")
-    print("Copy-paste this into the VMD Tk Console to see the binding site:")
-    print(f'set sel [atomselect top "index {index_str}"]\n')
+    # vmd_indices = binding_site_atoms.indices
+    # index_str = ' '.join(map(str, vmd_indices))
+    # print("\n--- For VMD Visualization ---")
+    # print("Copy-paste this into the VMD Tk Console to see the binding site:")
+    # print(f'set sel [atomselect top "index {index_str}"]\n')
 
     # --- Identify All Water Molecules in the System ---
     all_waters = u.select_atoms(WATER_SELECTION)
@@ -97,12 +97,18 @@ def analyze_water_residency(topology_file, trajectory_file, stride=100):
     print(f"Tracking water presence within {RESIDENCY_CUTOFF} Å of the binding site atoms...")
     print(f"Analyzing every {stride} frames...")
 
-    for ts in tqdm(u.trajectory[::stride]):
+    for ts in tqdm(u.trajectory[:6500:stride]):    #6500 for SIRAH2 #7600 for AMBER7  #4100 for CHARMM1
+    # for ts in tqdm(u.trajectory[::stride]):
+
         # Select whole water residues where any atom is within the cutoff distance
         waters_in_site = u.select_atoms(
             f"byres ({WATER_SELECTION} and around {RESIDENCY_CUTOFF} group binding_site)",
             binding_site=binding_site_atoms
         )
+        # The coordinates of the LIGAND_SELECTION are updated automatically for each timestep.
+        # waters_in_site = u.select_atoms(
+        #     f"byres ({WATER_SELECTION} and around {RESIDENCY_CUTOFF} ({LIGAND_SELECTION}))"
+        # )
         current_resids_in_site = set(waters_in_site.resids)
 
         for resid in water_resids:
@@ -127,7 +133,8 @@ def analyze_water_residency(topology_file, trajectory_file, stride=100):
                 "Resid": resid,
                 "Max_Contiguous_Frames": max_block,
                 "Max_Residency_Time_ps": max_time_ps,
-                "Max_Residency_Time_ns": max_time_ps / 1000.0
+                "Max_Residency_Time_ns": max_time_ps / 1000.0,
+                "Max_Residency_Time_us": max_time_ps / 1000000.0
             })
 
     if not results:
@@ -145,24 +152,30 @@ def analyze_water_residency(topology_file, trajectory_file, stride=100):
     print(f"\nFull residency times saved to: {output_csv}")
 
     # --- Plotting ---
-    plt.figure(figsize=(10, 6))
-    plt.hist(df["Max_Residency_Time_ns"], bins=50, color='dodgerblue', edgecolor='black')
-    plt.xlabel("Maximum Continuous Residency Time (ns)")
-    plt.ylabel("Number of Water Molecules")
-    plt.title("Distribution of Water Residency Times in Binding Site")
+    plt.figure(figsize=(6, 6))
+    plt.hist(df["Max_Residency_Time_us"], bins=50, color='dodgerblue', edgecolor='black')
+    plt.xlabel("Max. Cont. Residency Time (µs)", fontsize=22)
+    plt.ylabel("Number of Water Molecules", fontsize=22)
+    # plt.title("Distribution of Water Residency Times in Binding Site")
+
+    # --- et custom axis limits ---
+    plt.xlim(left=0, right=0.5)  # Set x-axis limit to 760 ns (0.76 µs)
+    plt.ylim(top=10)  # Set y-axis limit to 10
+    plt.tick_params(axis='both', which='major', labelsize=22) # Set tick label size
+
+
     plt.grid(True, linestyle='--', alpha=0.6)
     plt.tight_layout()
     output_plot = "water_residency_histogram.png"
-    plt.savefig(output_plot, dpi=300)
+    plt.savefig(output_plot, dpi=600)
     print(f"Plot saved to: {output_plot}")
     plt.show()
 
 
 if __name__ == "__main__":
     # --- IMPORTANT: Set your file paths here ---
-    # Using dummy paths for demonstration. Replace with your actual file paths.
     try:
-        folder_dir = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_CHARMM/Take_1/"
+        folder_dir = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_2/"
         topology_file_path = os.path.join(folder_dir, "md_0_1002ns.gro")
         xtc_file_path = os.path.join(folder_dir, "md_2_1002ns.xtc")
 
