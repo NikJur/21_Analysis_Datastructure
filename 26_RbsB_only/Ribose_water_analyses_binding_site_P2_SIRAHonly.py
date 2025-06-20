@@ -200,11 +200,13 @@ def analyze_unbinding(topology_file, trajectory_file):
     # --- NEW PLOT: Square plot of Ligand-Site COM Distance ---
     plt.figure(figsize=(6, 4))
     plt.plot(time_us, distance_nm, color='C0', lw=2)
-    plt.xlabel("Time (µs)", fontsize=20)
-    plt.ylabel("Distance Ribose - Binding Site (nm)", fontsize=20)
+    plt.xlabel("Time (µs)", fontsize=16)
+    plt.ylabel("Δ (Ribose - Binding Site) (nm)", fontsize=16)
     plt.ylim(0, 13)
     plt.grid(True, linestyle='--', alpha=0.6)
     plt.tight_layout()
+    plt.tick_params(axis='both', labelsize=16) # Set tick label size
+
     new_plot_output = "distance_plot.png"
     plt.savefig(new_plot_output, dpi=600)
     print(f"Square distance plot saved to {new_plot_output}")

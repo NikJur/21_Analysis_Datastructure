@@ -27,6 +27,7 @@ from MDAnalysis.analysis.distances import distance_array
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
 from tqdm import tqdm
 import warnings
 
@@ -127,15 +128,21 @@ def analyze_unbinding(topology_file, trajectory_file):
     # Convert distance from Angstroms to nanometers for the square plot
     distance_nm = df["Distance (A)"] / 10.0
 
-    # --- NEW PLOT: Square plot of Ligand-Site COM Distance ---
-    plt.figure(figsize=(6, 4))
-    plt.plot(time_us, distance_nm, color='purple', lw=2)    #C0 for blue; green; purple
-    # plt.title("Ligand-Site COM Distance", fontsize=14)
-    plt.xlabel("Time (µs)", fontsize=18)
-    plt.ylabel("Δ (Ribose - Binding Site) (nm)", fontsize=16)
-    plt.ylim(0, 13)
-    plt.grid(True, linestyle='--', alpha=0.6)
-    plt.tick_params(axis='both', labelsize=16) # Set tick label size
+    # --- MODIFIED PLOT: Square plot of Ligand-Site COM Distance ---
+    # Create figure and axes objects to have more control over the plot elements
+    fig, ax = plt.subplots(figsize=(6, 4))
+
+    ax.plot(time_us, distance_nm, color='green', lw=2)
+    ax.set_xlabel("Time (µs)", fontsize=18)
+    ax.set_ylabel("Δ (Ribose - Binding Site) (nm)", fontsize=16)
+    ax.set_ylim(0, 13)
+    ax.grid(True, linestyle='--', alpha=0.6)
+    ax.tick_params(axis='both', labelsize=16) # Set tick label size
+
+    # --- KEY CHANGE HERE ---
+    # Set the y-axis major tick locator to ensure only integers are used.
+    ax.yaxis.set_major_locator(mticker.MaxNLocator(integer=True))
+
     plt.tight_layout()
     # Save the new plot to a file
     new_plot_output = "distance_plot.png"
@@ -171,7 +178,7 @@ def analyze_unbinding(topology_file, trajectory_file):
 
 if __name__ == "__main__":
     # --- Hardcoded paths for debugging in an IDE like PyCharm ---
-    folder_dir = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_CHARMM/Take_1"
+    folder_dir = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_AMBER/Take_7"
     topology_file_path = os.path.join(folder_dir, "md_0_1002ns.gro")
     xtc_file_path = os.path.join(folder_dir, "md_2_1002ns.xtc")
 
