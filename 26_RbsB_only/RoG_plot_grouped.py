@@ -2,6 +2,48 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 
+"""
+This script is designed to visualize the time evolution of the Radius of Gyration (RoG)
+for various protein-force field combinations from molecular dynamics simulations.
+It focuses on plotting individual simulation replicates ('Take_X' runs) as
+separate trajectories on a single subplot, allowing for direct visual comparison
+of convergence and consistency across runs.
+
+Key operations performed:
+1.  **Data Loading (`load_gyrate_data`)**: Reads RoG data from GROMACS '.xvg' files,
+    typically named 'RbsB_gyrate.xvg', by skipping header lines and parsing
+    time (first column) and RoG (second column) values.
+2.  **Trajectory Plotting (`plot_gyrate_group`)**:
+    * For a given protein and force field combination, it plots the RoG
+        value (in nm) against simulation time (converted to microseconds, µs).
+    * Crucially, it plots *multiple individual simulation replicates* (e.g.,
+        'Take_1', 'Take_2', etc.) on the *same subplot*, allowing their
+        trajectories to be overlaid and compared directly.
+    * Adds dashed horizontal lines at specific RoG values (2.0891, 2.0480, 2.0214, 1.9217 nm)
+        which likely represent X-ray crystallography structure values, serving as reference points.
+    * Applies consistent axis labels, tick formatting (x-ticks every 0.2 µs, y-ticks every 0.1 nm),
+        and sets a fixed y-axis range (1.8 to 2.2 nm) for better comparability across plots.
+3.  **Grid Plot Generation (`plot_all_groups_in_grid`)**:
+    * Creates a comprehensive `6x3` grid of subplots.
+    * The rows are organized by protein names ("1ba2_A", "1ba2_B", "1urp_actual", "2DRI", "2DRI_withRibose", "AF").
+    * The columns are organized by force field names ("AMBER", "CHARMM", "SIRAH").
+    * Each cell in this grid will contain the overlaid RoG trajectories for all
+        found 'Take_X' runs corresponding to that specific protein and force field.
+4.  **Directory Traversal (`main`)**:
+    * Scans a specified base directory (defaults to the current directory `'.'`).
+    * Identifies 'RbsB_gyrate.xvg' files within a specific folder structure,
+        assuming the format 'PROTEIN_NAME_FORCE_FIELD/Take_X/RbsB_gyrate.xvg'.
+    * Parses the protein name and force field from the directory structure.
+    * Collects all RoG data for each 'Take_X' run under its respective
+        (force_field, protein) key in a dictionary.
+5.  **Output**: Saves the generated grid plot as 'RoG_grid_plot.png'.
+
+This script is particularly useful for visually inspecting the time-dependent
+behavior and convergence of molecular dynamics simulations, as well as
+comparing the consistency of results across different simulation replicates
+for various protein-force field systems.
+"""
+
 # Load the data from the xvg file
 def load_gyrate_data(filename):
     data = []
