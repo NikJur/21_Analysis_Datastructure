@@ -2,6 +2,29 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 
+"""
+This script automates the analysis and visualization of Radius of Gyration (RoG) data
+from molecular dynamics simulations, primarily focusing on the RbsB protein.
+
+It performs the following key operations:
+1.  Loads RoG data from GROMACS-generated '.xvg' files, skipping header information.
+2.  Generates density plots (histograms) of RoG values, with consistent plotting
+    parameters and inclusion of reference X-ray structure RoG values as dashed lines.
+3.  Creates a comprehensive grid of RoG density plots for various protein-force field
+    combinations, saved as 'RoG_grid_plot.png'. This plot uses a single color for all densities.
+4.  Generates a second set of plots where densities for different force fields
+    are overlaid on a single subplot for each protein, allowing for easy comparison
+    of force field effects, saved as 'RoG_combined_rows_plot.png'.
+5.  Specifically analyzes the '2DRI_withRibose' protein simulated with the 'AMBER'
+    force field from a designated 'Take_7' simulation run. It splits this data
+    into the last 200 ns and the preceding simulation time, plotting their
+    respective RoG densities to assess simulation stability and convergence.
+    This plot is saved as '2DRI_withRibose_AMBER_density_plot_Take_7.png'.
+
+The script assumes a specific directory structure where '.xvg' files
+(named 'RbsB_gyrate.xvg') are located within folders named
+'PROTEIN_NAME_FORCE_FIELD' (e.g., '1ba2_A_AMBER').
+"""
 
 # Load the RoG data from the xvg file
 def load_rog_data(filename):
