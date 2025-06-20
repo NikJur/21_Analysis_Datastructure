@@ -2,6 +2,40 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 
+"""
+This script is designed for a highly specific analysis and visualization
+of Radius of Gyration (RoG) data for the '2DRI_withRibose' protein
+simulated with AMBER and CHARMM force fields.
+
+Its primary goal is to compare the RoG density distributions of specific
+terminal simulation segments against the combined 'rest' of the simulation
+data from various replicates.
+
+Key operations performed:
+1.  **Data Loading**: Reads RoG data from GROMACS '.xvg' files, specifically
+    'RbsB_gyrate.xvg', skipping header information.
+2.  **Specific Data Slicing and Aggregation**:
+    * For the '2DRI_withRibose' protein, it accesses data from 'Take_7' and 'Take_1'
+        simulation replicates.
+    * It extracts the last 200 nanoseconds (ns) from the 'Take_7' run.
+    * It extracts the last 600 ns from the 'Take_1' run.
+    * It constructs 'rest' datasets by combining the initial portions of 'Take_7'
+        (first 800 ns) with data from 'Take_1' through 'Take_6' replicates.
+    * Similarly, it constructs 'rest' datasets for 'Take_1' (first 400 ns)
+        combined with data from 'Take_2' through 'Take_7' replicates.
+3.  **Density Plotting**: Generates 2x2 grid plots for direct comparison:
+    * Top-left: RoG density for 'Take_7 Last 200 ns' (using AMBER data).
+    * Bottom-left: RoG density for 'Rest (Take_7 First 800 ns + Take_1-6)' (using AMBER data).
+    * Top-right: RoG density for 'Take_1 Last 600 ns' (using CHARMM data).
+    * Bottom-right: RoG density for 'Rest (Take_1 First 400 ns + Take_2-7)' (using CHARMM data).
+    * All plots include dashed horizontal lines indicating known X-ray structure RoG values for reference.
+4.  **Output**: Saves the comparison plot as 'RoG_Take7_Take1_vs_Rest.png'.
+
+This script is particularly useful for assessing the convergence and stability
+of specific simulation runs by comparing their final states to the broader
+ensemble of collected data from multiple replicates.
+"""
+
 
 # Load the RoG data from the xvg file
 def load_rog_data(filename):
