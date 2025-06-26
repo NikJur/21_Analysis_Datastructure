@@ -18,7 +18,7 @@ def load_proj_data(filename):
 
 
 # Function to plot PCA projection data for a group of subfolders on one Axes
-def plot_proj_group(ax, folder_data):
+def plot_proj_group(ax, folder_data, color=None):
     for subfolder, data in folder_data.items():
         # If there are three or more columns, assume the first column might be a time/index,
         # and the next two are the PCA projections. Otherwise, use the first two columns.
@@ -28,7 +28,10 @@ def plot_proj_group(ax, folder_data):
         else:
             x = data[:, 0]
             y = data[:, 1]
-        ax.scatter(x, y, s=5, alpha=0.7, label=subfolder)
+        if color:
+            ax.scatter(x, y, s=5, alpha=0.7, color=color)
+        else:
+            ax.scatter(x, y, s=5, alpha=0.7, label=subfolder)
 
     ax.set_xlabel('PC1 (nm)', fontsize=12)
     ax.set_ylabel('PC2 (nm)', fontsize=12)
@@ -63,6 +66,31 @@ def plot_all_proj_groups(group_data):
     plt.savefig("PCA_proj_grid_plot.png")
     plt.close()
     print("Grid plot saved as PCA_proj_grid_plot.png")
+
+def plot_combined_proj_per_protein(group_data):
+    fig, axes = plt.subplots(2, 3, figsize=(12, 8), dpi=600)
+    axes = axes.ravel()
+
+    # Desired layout order: top row then bottom row
+    protein_order = ["1ba2_A", "1ba2_B", "1urp_actual", "2DRI", "2DRI_withRibose", "AF"]
+
+    for i, protein in enumerate(protein_order):
+        ax = axes[i]
+        combined_data = {}
+        for field in ["AMBER", "CHARMM", "SIRAH"]:
+            key = (field, protein)
+            if key in group_data:
+                combined_data.update(group_data[key])
+        if combined_data:
+            plot_proj_group(ax, combined_data, color='blue')
+            # ax.set_title(protein, fontsize=10)
+        else:
+            ax.set_title(f"{protein}\nNo data", fontsize=10)
+
+    plt.tight_layout()
+    plt.savefig("PCA_proj_combined_FFs.png")
+    plt.close()
+    print("Combined force field plot saved as PCA_proj_combined_FFs.png")
 
 
 # Main script: search for "RbsB_proj.xvg" files in the directory tree,
@@ -100,6 +128,33 @@ def main():
 
     plot_all_proj_groups(group_data)
 
+def main_FFs_combined():
+    base_dir = '.'
+    group_data = {}
+
+    row_order = ["1ba2_A", "1ba2_B", "1urp_actual", "2DRI", "2DRI_withRibose", "AF"]
+    col_order = ["AMBER", "CHARMM", "SIRAH"]
+
+    for root, dirs, files in os.walk(base_dir):
+        for file in files:
+            if file == "RbsB_proj.xvg":
+                parent_folder = os.path.basename(os.path.dirname(root))
+                subfolder_name = os.path.basename(root)
+                parts = parent_folder.split('_')
+                if len(parts) < 2:
+                    continue
+                protein = '_'.join(parts[:-1])
+                force_field = parts[-1]
+                if protein not in row_order or force_field not in col_order:
+                    continue
+                filepath = os.path.join(root, file)
+                if (force_field, protein) not in group_data:
+                    group_data[(force_field, protein)] = {}
+                data = load_proj_data(filepath)
+                group_data[(force_field, protein)][subfolder_name] = data
+
+    plot_combined_proj_per_protein(group_data)
 
 if __name__ == "__main__":
-    main()
+    # main()
+    main_FFs_combined()
