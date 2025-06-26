@@ -138,7 +138,7 @@ def plot_collage(all_results, window_size_frames):
     plt.tight_layout(rect=[0, 0, 0.88, 1]) # Adjust rect to make space for the legend
 
     output_filename = "RbsB_Opening_Angle_Collage_Averaged.png"
-    plt.savefig(output_file_name, dpi=600)
+    plt.savefig(output_filename, dpi=600)
     plt.close()
     print(f"\nCollage plot saved as {output_filename}")
 
