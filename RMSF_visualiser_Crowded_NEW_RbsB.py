@@ -67,7 +67,7 @@ def plot_average_rmsf_across_all_from_csv(csv_file):
             avg_col3 = total_col3 / count
             final_matrix[int(current_res_num - 1), (j * 3):(j * 3 + 3)] = [current_res_num, avg_col2, avg_col3]
 
-    ###PLOTTING
+    ### PLOTTING
 
     # Create subplots, using constrained_layout to prevent labels from overlapping
     fig, axs = plt.subplots(num_data_sets, 1, figsize=(7, 4), sharex=True, constrained_layout=True)
@@ -80,6 +80,10 @@ def plot_average_rmsf_across_all_from_csv(csv_file):
 
         # Plot the average against residue number, with the curve in black
         axs[i].plot(residue_numbers, averages_nm, color='black', linewidth=0.8, label=f'Subplot {i + 1}')
+
+        # --- NEWLY ADDED LINE TO PLOT STANDARD DEVIATION ---
+        # This function shades the area between the average minus SD and the average plus SD.
+        axs[i].fill_between(residue_numbers, averages_nm - SD_nm, averages_nm + SD_nm, color='gray', alpha=0.4, label='Standard Deviation')
 
         # Set y-label to be horizontal
         axs[i].set_ylabel(y_label[i], rotation=0, ha='right', va='center', labelpad=10)
@@ -116,9 +120,6 @@ def plot_average_rmsf_across_all_from_csv(csv_file):
 
     # Set common x-axis label
     axs[-1].set_xlabel('Residue Number')
-
-    # Title
-    # fig.suptitle('Root Mean Square Fluctuation (RMSF) with Standard Deviation (SD)', y=1.0)
 
     # Show the plot
     plt.show()
