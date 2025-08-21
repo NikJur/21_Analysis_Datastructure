@@ -21,6 +21,7 @@ folder_paths = [
 ff_labels = ["AMBER", "CHARMM", "SIRAH hybrid", "Martini 3", "Martini 2", "Martini 2 PW"]
 
 # The specific protein whose interactions you want to analyze.
+# You can change "RbsB" to "SpeA" or any other protein name present in the YAML files.
 PROTEIN_OF_INTEREST = "RbsB"
 
 # The total simulation time for a single replica in microseconds (µs).
@@ -158,8 +159,9 @@ def analyze_and_plot_survival_curves():
     plt.grid(True, which="both", ls="--", linewidth=0.5)
     plt.tight_layout()
 
-    # Save the final plot
-    filename = "interaction_survival_curves.png"
+    # --- MODIFIED LINE ---
+    # Save the final plot with the protein of interest in the filename.
+    filename = f"interaction_survival_curves_{PROTEIN_OF_INTEREST}.png"
     plt.savefig(filename, dpi=600)
     plt.close()
     print(f"Plot saved successfully to {filename}")
