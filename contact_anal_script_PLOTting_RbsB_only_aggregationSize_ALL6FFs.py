@@ -40,7 +40,7 @@ def plot_protein_contacts():
     """
     # Create a figure and a set of subplots in a 2x3 grid.
     # The figure size is adjusted for the new layout.
-    fig, axes = plt.subplots(2, 3, figsize=(21, 8), sharey=False, dpi=600)
+    fig, axes = plt.subplots(2, 3, figsize=(14, 8), sharey=False, dpi=600)
     axes = axes.flatten()  # Flatten the 2D array of axes for easy iteration
 
     # Loop over each specified folder and its corresponding subplot axis
@@ -121,7 +121,7 @@ def plot_protein_contacts():
 
         # --- Subplot Customization ---
         # Set the force field label as the title for each subplot
-        ax.set_title(ff_label, fontsize=24, fontweight='bold')
+        ax.set_title(" ", fontsize=24, fontweight='bold')
 
         # Set the y-axis label for each subplot
         ax.set_ylabel("Number of Contacts", fontsize=22)

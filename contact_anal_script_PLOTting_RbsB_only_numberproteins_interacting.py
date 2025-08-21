@@ -110,17 +110,17 @@ for i, (dir_path, ff_label) in enumerate(zip(folder_paths, y_labels)):
 
     # --- Subplot Customization ---
     # Set the force field label as the title for each subplot
-    ax.set_title(ff_label, fontsize=18, fontweight='bold')
+    # ax.set_title(ff_label, fontsize=18, fontweight='bold')
 
     # Set the y-axis label for each subplot
-    ax.set_ylabel("Number of Contacts", fontsize=18)
+    ax.set_ylabel("Number of Contacts", fontsize=22)
 
     # Set the x-axis label for each subplot
-    ax.set_xlabel('Time (µs)', fontsize=18)
+    ax.set_xlabel('Time (µs)', fontsize=22)
 
     # Set tick label sizes
-    ax.tick_params(axis='y', labelsize=16)
-    ax.tick_params(axis='x', labelsize=16)
+    ax.tick_params(axis='y', labelsize=20)
+    ax.tick_params(axis='x', labelsize=20)
 
     # Add grid along the y-axis for better readability
     ax.grid(axis='y', linestyle='--', alpha=0.7)
@@ -141,6 +141,6 @@ plt.tight_layout()
 
 # --- Save and Show Plot ---
 # Save the plot as an SVG vector file before showing it
-plt.savefig("RbsB_contacts_plot_horizontal.svg", format="svg", bbox_inches='tight')
+plt.savefig("RbsB_contacts_plot_horizontal.png", format="png", bbox_inches='tight')
 print("Plot saved to RbsB_contacts_plot_horizontal.svg")
 

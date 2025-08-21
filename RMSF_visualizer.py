@@ -380,5 +380,5 @@ if __name__ == "__main__":
     # plot_rmsf(root_path, directory, destination_root_path, chain_labels)
     # plot_averaged_rmsf(root_path, directory, destination_root_path, chain_labels)
 
-    csv_file_path = 'SpeA_RMSF_averages.csv'
+    csv_file_path = 'RbsB_RMSF_averages.csv'
     plot_average_rmsf_across_all_from_csv(csv_file_path)

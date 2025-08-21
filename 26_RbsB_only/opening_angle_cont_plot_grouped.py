@@ -34,15 +34,21 @@ def process_xtc_and_pdb(directory, pdb_file, xtc_file, primary_set, fallback_set
 
     return times, angles  # Return data instead of plotting
 
-def plot_collage(all_results, output_file, averaged=False):
+def plot_collage(all_results, output_file, averaged=False, all_references_lines=True):
     fig, axes = plt.subplots(6, 3, figsize=(18, 18), dpi=600)
 
-    reference_lines = [
-        (113.05, 'purple', "1BA2_A (Open)"),
-        (99.98, 'green', "1BA2_B"),
-        (94.04, 'orange', "1URP"),
-        (66.44, 'red', "2DRI (Closed)")
-    ]
+    if all_references_lines==True:
+        reference_lines = [
+            (113.05, 'purple', "1BA2_A (Open)"),
+            (99.98, 'green', "1BA2_B"),
+            (94.04, 'orange', "1URP"),
+            (66.44, 'red', "2DRI (Closed)")
+        ]
+    else:
+        reference_lines = [
+            (94.04, 'orange', "1URP"),
+            (66.44, 'red', "2DRI (Closed)")
+        ]
 
     row_order = ["1ba2_A", "1ba2_B", "1urp_actual", "2DRI", "2DRI_withRibose", "AF"]
     col_order = ["AMBER", "CHARMM", "SIRAH"]
@@ -185,4 +191,5 @@ if __name__ == "__main__":
             print("No valid values found matching the criteria.")
 
         plot_collage(all_results, os.path.join(base_directory_half, "RbsB_Opening_Angle_Collage.png"))
-        plot_collage(all_results, os.path.join(base_directory_half, "RbsB_Opening_Angle_Collage_Averaged.png"), averaged=True)
+        plot_collage(all_results, os.path.join(base_directory_half, "RbsB_Opening_Angle_Collage_Averaged.png"), averaged=True, all_references_lines=True)
+        plot_collage(all_results, os.path.join(base_directory_half, "RbsB_Opening_Angle_Collage_Averaged_Only_1URPand2DRI_crystStrucLines.png"), averaged=True, all_references_lines=False)

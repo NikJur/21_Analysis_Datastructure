@@ -1,6 +1,7 @@
 import os
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.pyplot import yticks
 
 """
 This script analyzes Radius of Gyration (RoG) data for the RbsB protein
@@ -69,7 +70,7 @@ def plot_combined_rog_densities(data_collection):
         data_collection (dict): A dictionary where keys are force field names
                                 and values are arrays of RoG data.
     """
-    fig, ax = plt.subplots(figsize=(10, 7), dpi=300)
+    fig, ax = plt.subplots(figsize=(6, 4), dpi=600)
 
     colors = {'AMBER': 'olive', 'CHARMM': 'cyan', 'SIRAH': 'brown'}
 
@@ -84,13 +85,14 @@ def plot_combined_rog_densities(data_collection):
     ax.axvline(1.9217, color='red', linestyle='--', label='2DRI X-ray')
 
     # --- Formatting ---
-    ax.set_xlabel('Radius of Gyration (nm)', fontsize=14)
-    ax.set_ylabel('Density', fontsize=14)
-    ax.set_title('RbsB Radius of Gyration Comparison', fontsize=16)
+    ax.set_xlabel('Radius of Gyration (nm)', fontsize=20)
+    ax.set_ylabel('Density', fontsize=20)
+    # ax.set_title('RbsB Radius of Gyration Comparison', fontsize=16)
     ax.set_xlim(1.85, 2.20)
     ax.set_ylim(0, 55.0)
-    ax.tick_params(axis='both', which='major', labelsize=12)
-    ax.grid(True, linestyle='--', alpha=0.6)
+    ax.set_xticks(np.arange(1.85, 2.20, 0.1))
+    ax.tick_params(axis='both', which='major', labelsize=18)
+    ax.grid(True, linestyle='-', alpha=0.8)
     # ax.legend()
 
     # Save the figure

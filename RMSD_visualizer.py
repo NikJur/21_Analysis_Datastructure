@@ -258,15 +258,15 @@ def plt_dat_files(root_path, destination_root_path, results_folder="rmsd_results
 if __name__ == "__main__":
     root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure"
     destination_root_path = root_path
-    #plt_dat_files(root_path, destination_root_path, results_folder="rmsd_results", all_takes_rmsd=True, rmsd_minus_250ns=True)
+    plt_dat_files(root_path, destination_root_path, results_folder="rmsd_results", all_takes_rmsd=True, rmsd_minus_250ns=False)
 
-    root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/RbsB_across_takes/"
-    directory = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/RbsB_across_takes/rmsd_results/"
-    chain_labels = RMSF_visualizer.read_protein_names(root_path, last_folder_name="rmsd_results")
-    plot_rmsd(root_path, directory, destination_root_path, chain_labels)
-    plot_rmsd_minus_250_ns(root_path,directory, destination_root_path, chain_labels)
-
-    plot_averaged_rmsf(root_path, directory, destination_root_path, chain_labels)
+    # root_path = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/RbsB_across_takes/"
+    # directory = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/RbsB_across_takes/rmsd_results/"
+    # chain_labels = RMSF_visualizer.read_protein_names(root_path, last_folder_name="rmsd_results")
+    # plot_rmsd(root_path, directory, destination_root_path, chain_labels)
+    # plot_rmsd_minus_250_ns(root_path,directory, destination_root_path, chain_labels)
+    #
+    # plot_averaged_rmsf(root_path, directory, destination_root_path, chain_labels)
 
     # csv_file_path = 'RbsB_RMSD_averages.csv'
     ### currently in DELETE.py

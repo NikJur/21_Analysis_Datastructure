@@ -33,7 +33,7 @@ def plot_dssp_group(group_name, folder_data):
         percentages_other_structures = (counts_other_structures / total_counts) * 100
 
         # Time in frames (assume frame index corresponds to time steps)
-        time = np.arange(len(percentages_alpha_helix))
+        time = np.linspace(0, 1.0, len(percentages_alpha_helix))
 
         # Plot percentages using fixed colors
         plt.plot(time, percentages_alpha_helix, color='red')
@@ -41,21 +41,23 @@ def plot_dssp_group(group_name, folder_data):
         plt.plot(time, percentages_other_structures, color='green')
 
     # Add plot title and labels
-    plt.title(f'DSSP Curves: {group_name}')
-    plt.xlabel('Time (frames)')
-    plt.ylabel('Percentage (%)')
+    # plt.title(f'DSSP Curves: {group_name}')
+    plt.xlabel('Time (μs)', fontsize=22)
+    plt.ylabel('Percentage (%)', fontsize=22)
+    plt.tick_params(labelsize=18)
     plt.ylim(0, 100)  # Percentages range from 0 to 100
     plt.grid(True)
+    plt.tight_layout()
 
     # Add fixed legend entries for all DSSP curves
-    plt.legend(
-        [
-            "Alpha Helix (Take 1-5)",
-            "Beta Structures (Take 1-5)",
-            "Other Structures (Take 1-5)"
-        ],
-        loc='upper right'
-    )
+    # plt.legend(
+    #     [
+    #         "Alpha Helix (Take 1-5)",
+    #         "Beta Structures (Take 1-5)",
+    #         "Other Structures (Take 1-5)"
+    #     ],
+    #     loc='upper right'
+    # )
 
     filename = f"{group_name}_dssp.png"
     plt.savefig(filename)
@@ -77,7 +79,7 @@ def create_collage(image_files, output_filename="DSSP_collage.png"):
             img = imread(image_file)
             axes[idx].imshow(img)
             axes[idx].axis('off')
-            axes[idx].set_title(os.path.splitext(os.path.basename(image_file))[0])
+            # axes[idx].set_title(os.path.splitext(os.path.basename(image_file))[0])
 
     # Hide unused axes if there are fewer than 6 images
     for idx in range(len(sorted_files), len(axes)):

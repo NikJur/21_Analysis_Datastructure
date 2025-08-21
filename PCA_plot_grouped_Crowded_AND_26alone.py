@@ -76,11 +76,13 @@ def plot_combined_proj_per_protein(group_data, reference_data):
                 plot_proj_group(ax, group_data[key], color='blue')
 
         # --- Step 3: Formatting ---
-        ax.set_title(protein, fontsize=14)
-        ax.set_xlabel('PC1 (nm)', fontsize=12)
-        ax.set_ylabel('PC2 (nm)', fontsize=12)
+        # ax.set_title(protein, fontsize=14)
+        ax.set_xlabel('PC1 (nm)', fontsize=16)
+        ax.set_ylabel('PC2 (nm)', fontsize=16)
         ax.set_xlim(-10, 20)
         ax.set_ylim(-20, 10)
+        ax.set_xticks(np.arange(-10, 21, 5))
+        ax.tick_params(axis='both', which='major', labelsize=14)
         ax.grid(True)
         ax.set_box_aspect(1)
 

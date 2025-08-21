@@ -15,7 +15,7 @@ folder_paths = [
 
 # Labels and colors for the plot, corresponding to the folder_paths list.
 Y_LABEL = ["AMBER", "CHARMM", "SIRAH hybrid", "M3", "M2", "M2 (PW)"]
-COLOURS = ['blue', 'orange', 'green', 'red', 'purple', 'brown']
+COLOURS = ['olive', 'cyan', 'brown', 'magenta', 'orange', 'blue']
 
 # Initialize lists to store aggregated results from all force fields.
 all_across_FFs = []
@@ -59,8 +59,7 @@ for i, main_folder_path in enumerate(folder_paths):
                 return tau, msd
 
 
-            # --- FIX: Process each file independently ---
-            # Read and parse data from each chunk file.
+            # Process each file independently
             for filename in filenames:
                 if os.path.isfile(filename):
                     tau, msd = parse_file(filename)
@@ -86,9 +85,12 @@ for i, main_folder_path in enumerate(folder_paths):
                     # Perform linear regression
                     slope, intercept, r_value, p_value, std_err = linregress(time[time_mask], msd_array[time_mask])
 
-                    # Convert slope to diffusion coefficient and store it
-                    # The factor of 1e2 is a unit conversion to 1e-5 cm^2/s.
-                    diffusion_coefficient = slope * 1e2
+                    # --- UNIT CONVERSION ---
+                    # Convert slope (nm^2/ps) to diffusion coefficient in plot units (10^7 nm^2/s).
+                    # D = slope / 6 (from Einstein relation MSD = 6Dt)
+                    # Conversion: (nm^2/ps) -> (nm^2/s) is * 10^12
+                    # Final conversion to plot units: ((slope/6) * 10^12) / 10^7 = (slope/6) * 10^5
+                    diffusion_coefficient = (slope / 6) * 1e5
                     all_diffusion_coefficients.append(diffusion_coefficient)
 
     # If all_diffusion_coefficients is empty, it means no data was found for this force field.
@@ -112,21 +114,10 @@ for i, main_folder_path in enumerate(folder_paths):
 # Create the plot.
 fig, ax = plt.subplots(figsize=(6, 4))
 
-# Loop through the results for each force field to plot the data.
-for i, folder_data in enumerate(all_across_FFs):
-    # Skip plotting for force fields with no data.
-    if not folder_data:
-        continue
-
-    # Plot all individual diffusion coefficients as semi-transparent points.
-    ax.scatter([Y_LABEL[i]] * len(folder_data), folder_data, color=COLOURS[i], alpha=0.3, label=Y_LABEL[i])
-    # Plot the mean diffusion coefficient as a distinct black marker.
-    ax.scatter(Y_LABEL[i], averages_across_FFs[i], color='black', marker='^')
-
 # --- Add experimental values ---
-# Convert units: 1 μm^2/s = 1e-8 cm^2/s. Plot units are 1e-5 cm^2/s.
-# Conversion factor = 1e-8 / 1e-5 = 1e-3
-conversion_factor = 1e-3
+# Convert units: 1 μm^2/s = 10^6 nm^2/s. Plot units are 10^7 nm^2/s.
+# Conversion factor = 10^6 / 10^7 = 0.1
+conversion_factor = 0.1
 
 # Ecotin experimental value: 2.6 ± 1.2 μm^2/s
 ecotin_exp_mean = 2.6 * conversion_factor
@@ -137,21 +128,34 @@ gfp_exp_mean = 7.7 * conversion_factor
 gfp_exp_std = 2.5 * conversion_factor
 
 # Plot the Ecotin mean experimental value as a horizontal dashed line
-ax.axhline(y=ecotin_exp_mean, color='green', linestyle='--', linewidth=2)
+# Use a low zorder to place it behind the data points
+ax.axhline(y=ecotin_exp_mean, color='lime', linestyle='--', linewidth=2, zorder=1)
 # Plot the Ecotin standard deviation as a shaded region
-ax.axhspan(ecotin_exp_mean - ecotin_exp_std, ecotin_exp_mean + ecotin_exp_std, color='green', alpha=0.2)
+ax.axhspan(ecotin_exp_mean - ecotin_exp_std, ecotin_exp_mean + ecotin_exp_std, color='green', alpha=0.2, zorder=0)
 
 # Plot the GFP mean experimental value as a horizontal dotted line
-ax.axhline(y=gfp_exp_mean, color='magenta', linestyle=':', linewidth=2)
+ax.axhline(y=gfp_exp_mean, color='magenta', linestyle=':', linewidth=2, zorder=1)
 # Plot the GFP standard deviation as a shaded region
-ax.axhspan(gfp_exp_mean - gfp_exp_std, gfp_exp_mean + gfp_exp_std, color='magenta', alpha=0.2)
+ax.axhspan(gfp_exp_mean - gfp_exp_std, gfp_exp_mean + gfp_exp_std, color='magenta', alpha=0.2, zorder=0)
+
+# Loop through the results for each force field to plot the data.
+for i, folder_data in enumerate(all_across_FFs):
+    # Skip plotting for force fields with no data.
+    if not folder_data:
+        continue
+
+    # Plot all individual diffusion coefficients as semi-transparent points.
+    # Use a higher zorder to place them in front of the experimental lines.
+    ax.scatter([Y_LABEL[i]] * len(folder_data), folder_data, color=COLOURS[i], alpha=0.3, label=Y_LABEL[i], zorder=2)
+    # Plot the mean diffusion coefficient as a distinct black marker.
+    ax.scatter(Y_LABEL[i], averages_across_FFs[i], color='black', marker='^', zorder=3)
 
 # --- Legend Handling ---
 # Get handles from the scatter plots
 handles, labels = ax.get_legend_handles_labels()
 # Create manual handles for the markers/lines not automatically labeled
 mean_marker = plt.Line2D([], [], color='black', marker='^', linestyle='None', label='Mean (in silico)')
-ecotin_exp_line = plt.Line2D([], [], color='green', linestyle='--', label='periplasmic GFP (in vivo)')
+ecotin_exp_line = plt.Line2D([], [], color='lime', linestyle='--', label='periplasmic GFP (in vivo)')
 gfp_exp_line = plt.Line2D([], [], color='magenta', linestyle=':', label='cytoplasmic GFP (in vivo)')
 # Add the manual handles
 handles.extend([mean_marker, ecotin_exp_line, gfp_exp_line])
@@ -159,10 +163,10 @@ handles.extend([mean_marker, ecotin_exp_line, gfp_exp_line])
 ax.legend(handles=handles, loc='center left', bbox_to_anchor=(1, 0.5))
 
 # Set plot titles and labels.
-plt.ylabel('D (1e-5 cm^2/s)')
+plt.ylabel('D (10^7 nm^2/s)')
 plt.title('Diffusion Coefficients of Ecotin')
 plt.xticks(rotation=45)
-plt.ylim(0, 0.10)
+plt.ylim(0, 20)
 # Adjust layout to make space for the legend on the right
 plt.tight_layout(rect=[0, 0, 0.85, 1])
 plt.show()

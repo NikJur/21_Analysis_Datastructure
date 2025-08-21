@@ -292,7 +292,7 @@ if __name__ == "__main__":
     file_path2 = '/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/M3_M3edited_comp/RbsB_proj.xvg'
     # plot_2dproj(file_path, save_fig=False, save_name=None, save_dir=None)
     # plot_2dproj_combined2(file_path2, save_fig=False, save_name=None, save_dir=None)       # PCA M3 & M3_edited on same plot
-    # plot_2dproj_combined3(file_path3, save_fig=False, save_name=None, save_dir=None)         # PCA AMBER & CHARMM & SIRAH on same plot
+    plot_2dproj_combined3(file_path, save_fig=False, save_name=None, save_dir=None)         # PCA AMBER & CHARMM & SIRAH on same plot
 
     # Example to save plot for each forcefield and folder
     base_dir = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/PCA/"
@@ -304,4 +304,4 @@ if __name__ == "__main__":
     # elbow_method(combined_data)
     # Plot the data using K-means with a specified number of clusters (e.g., K=3)
     k = 4  # You can set this to the desired number of clusters
-    plot_kmeans_clusters(combined_data, k)
+    # plot_kmeans_clusters(combined_data, k)
