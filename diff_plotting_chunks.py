@@ -56,8 +56,8 @@ def parse_file(filename):
     return tau, msd
 
 
-# Create a 2x3 subplot grid
-fig, axes = plt.subplots(2, 3, figsize=(18, 8), sharex=False, sharey=False)
+# Create a 2x3 subplot grid with a more square aspect ratio for each plot
+fig, axes = plt.subplots(2, 3, figsize=(18, 10), sharex=False, sharey=False)
 axes = axes.flatten()  # Flatten the 2D array of axes to easily iterate over it
 
 # Loop through each folder path and its corresponding subplot
@@ -122,10 +122,10 @@ for i, folder_path in enumerate(folder_paths):
 # Adjust layout to prevent titles and labels from overlapping
 plt.tight_layout(rect=[0, 0.03, 1, 0.95])
 
-# Save the plot to a file with high resolution
+# Save the plot to a file with high resolution and the new filename
 plt.savefig('msd_subplots_lines_all_reps_andFFs.png', dpi=600)
 
 # Show the plot
 plt.show()
 
-print("Plot saved as msd_subplots_high_res.png")
+print("Plot saved as msd_subplots_lines_all_reps_andFFs.png")
