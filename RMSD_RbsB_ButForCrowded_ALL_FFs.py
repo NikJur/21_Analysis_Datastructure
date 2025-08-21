@@ -17,8 +17,10 @@ Key Operations:
 3.  A temperature-specific sub-directory ('3_303K') is added to the path
     ONLY for the Coarse-Grained force fields.
 4.  All RMSD values are processed into nanometers (nm) and plotted against a
-    time axis of 0 to 1.0 microseconds (µs).
+    time axis of 0 to 1.0 microseconds (us).
 5.  The final output is a 2x3 collage plot showing the RMSD for each force field.
+6.  The script also calculates and prints the overall average and standard
+    deviation of RMSD values across all replicas for each force field.
 """
 
 # --- Configuration ---
@@ -209,8 +211,22 @@ def main():
             if rmsds_nm is not None:
                 ff_takes_data[take_folder_name] = (times, rmsds_nm)
 
+        # <<< START: New section for calculating and printing average/SD >>>
+        # This block aggregates all RMSD data points from all successful
+        # replicas (takes) for the current force field to compute statistics.
         if ff_takes_data:
+            # Concatenate RMSD values from all replicas into a single array
+            all_replicas_rmsds = np.concatenate([data[1] for data in ff_takes_data.values()])
+
+            # Calculate the mean and standard deviation
+            mean_rmsd = np.mean(all_replicas_rmsds)
+            std_rmsd = np.std(all_replicas_rmsds)
+
+            # Print the formatted results for the current force field
+            print(f"  -> Overall Average RMSD for {ff_name}: {mean_rmsd:.4f} ± {std_rmsd:.4f} nm")
+
             all_results[ff_name] = ff_takes_data
+        # <<< END: New section >>>
 
     if not all_results:
         print("\nNo data was processed. Cannot generate plot.")

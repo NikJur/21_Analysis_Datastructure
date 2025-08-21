@@ -3,7 +3,16 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import linregress
 
-# List of folders
+# --- CONFIGURATION ---
+
+# List of proteins to analyze and their corresponding column index in the .xvg file.
+PROTEINS_TO_ANALYZE = {
+    "RbsB": 1,
+    "SpeA": 2,
+    "FkpA": 3
+}
+
+# List of folders containing the simulation data for different force fields.
 folder_paths = [
     "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/",
     "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/1_monomer/",
@@ -13,125 +22,138 @@ folder_paths = [
     "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/11_Martini2_PW/3_303K/"
 ]
 
+# Labels and colors for the plot, corresponding to the folder_paths list.
 Y_LABEL = ["AMBER", "CHARMM", "SIRAH", "M3", "M2", "M2 (PW)"]
-COLOURS = ['blue','orange','green','red','purple','brown']
+COLOURS = ['olive', 'cyan', 'brown', 'magenta', 'orange', 'blue']
 
 
-all_across_FFs = []
-averages_across_FFs = []
-std_devs_across_FFs = []
-
-for main_folder_path in folder_paths:
-
-    # Initialize lists to store results for plotting
-    replica_names = []
-    all_diffusion_coefficients = []
-    averages = []
-
-    # Loop over folders that match the pattern 'Take_*'
-    for folder_name in os.listdir(main_folder_path):
-        if folder_name.startswith("Take_"):
-            folder_path = os.path.join(main_folder_path, folder_name)
-
-            # List of filenames to be read
-            filenames = [os.path.join(folder_path, f'diff_RbsB_SpeA_FkpA_{i * 100000}_{(i + 1) * 100000}.xvg') for i in
-                         range(10)]
-
-            # Initialize lists to hold time and MSD data
-            time = None
-            msd_data = []
+# --- [EDIT] FONT AND LABEL SIZE CONFIGURATION ---
+# This section updates the default plotting parameters for font sizes.
+plt.rcParams.update({
+    'font.size': 18,                # Default font size for text
+    'axes.labelsize': 18,           # Fontsize of the x and y labels
+    'axes.titlesize': 18,           # Fontsize of the subplot titles
+    'xtick.labelsize': 16,          # Fontsize of the x-axis tick labels
+    'ytick.labelsize': 16,          # Fontsize of the y-axis tick labels
+    'legend.fontsize': 18,          # Fontsize of the legend
+})
+# --- END OF EDIT ---
 
 
-            # Function to parse the data from the file
-            def parse_file(filename):
-                tau = []
-                msd = []
-                with open(filename, 'r') as file:
-                    lines = file.readlines()
-                    for line in lines:
-                        if line.startswith("#") or line.startswith("@"):
+def parse_file(filename, column_index):
+    """
+    Parses a GROMACS .xvg file to extract time and MSD values for a specific column.
+    Skips lines starting with '#' or '@'.
+    Args:
+        filename (str): The path to the .xvg file.
+        column_index (int): The data column to read for MSD.
+    Returns:
+        tuple: A tuple containing two lists, (time, msd).
+    """
+    tau, msd = [], []
+    with open(filename, 'r') as file:
+        for line in file:
+            if line.startswith("#") or line.startswith("@"):
+                continue
+            data = line.split()
+            try:
+                tau.append(float(data[0]))
+                msd.append(float(data[column_index]))
+            except (ValueError, IndexError):
+                print(f"Warning: Could not parse line in {filename}: {line.strip()}")
+                continue
+    return tau, msd
+
+
+# --- PLOTTING SETUP ---
+# Create a figure with 1 row and 3 columns of subplots.
+fig, axes = plt.subplots(1, 3, figsize=(18, 6))
+
+# Loop through each protein to create its corresponding subplot.
+for ax, (protein_name, column_idx) in zip(axes, PROTEINS_TO_ANALYZE.items()):
+
+    all_across_FFs = []
+    averages_across_FFs = []
+    stdevs_across_FFs = []
+
+    # Loop through each force field to calculate data for the current protein.
+    for main_folder_path in folder_paths:
+        all_diffusion_coefficients = []
+
+        # Loop over replica folders ('Take_*').
+        for folder_name in os.listdir(main_folder_path):
+            if folder_name.startswith("Take_"):
+                folder_path = os.path.join(main_folder_path, folder_name)
+
+                filenames = [os.path.join(folder_path, f'diff_RbsB_SpeA_FkpA_{i * 100000}_{(i + 1) * 100000}.xvg') for i in
+                             range(10)]
+
+                for filename in filenames:
+                    if os.path.isfile(filename):
+                        tau, msd = parse_file(filename, column_idx)
+
+                        if len(tau) != len(msd) or not tau:
                             continue
-                        data = line.split()
-                        tau.append(float(data[0]))
-                        msd.append(float(data[2]))  # 1 = RbsB, 2 = SpeA, 3 = FkpA             #######################################################
-                return tau, msd
+
+                        time = np.array(tau)
+                        msd_array = np.array(msd)
+
+                        start_time, end_time = 2000, 4000
+                        time_mask = (time >= start_time) & (time <= end_time)
+
+                        if not np.any(time_mask):
+                            continue
+
+                        slope, _, _, _, _ = linregress(time[time_mask], msd_array[time_mask])
+
+                        diffusion_coefficient = (slope / 6) * 1e5
+                        all_diffusion_coefficients.append(diffusion_coefficient)
+
+        # Store the results for the current force field.
+        if all_diffusion_coefficients:
+            averages_across_FFs.append(np.mean(all_diffusion_coefficients))
+            stdevs_across_FFs.append(np.std(all_diffusion_coefficients))
+            all_across_FFs.append(all_diffusion_coefficients)
+        else:
+            averages_across_FFs.append(np.nan)
+            stdevs_across_FFs.append(np.nan)
+            all_across_FFs.append([])
+
+    # --- PRINTING THE MEANS AND STANDARD DEVIATIONS ---
+    print(f"--- Mean ± StDev Diffusion Coefficients for {protein_name} (D in 10^7 nm^2/s) ---")
+    for i, label in enumerate(Y_LABEL):
+        if not np.isnan(averages_across_FFs[i]):
+            print(f"{label:>8}: {averages_across_FFs[i]:.4f} ± {stdevs_across_FFs[i]:.4f}")
+        else:
+            print(f"{label:>8}: Not Available")
+    print("-" * 70)
+
+    # --- Plotting on the current subplot (ax) ---
+    for i, folder_data in enumerate(all_across_FFs):
+        if not folder_data:
+            continue
+        ax.scatter([Y_LABEL[i]] * len(folder_data), folder_data, color=COLOURS[i], alpha=0.3, label=Y_LABEL[i],
+                   zorder=2)
+        ax.scatter(Y_LABEL[i], averages_across_FFs[i], color='black', marker='^', zorder=3)
+
+    # --- SUBPLOT-SPECIFIC ADJUSTMENTS ---
+    # ax.set_title(protein_name)
+    ax.set_xticklabels(Y_LABEL, rotation=45, ha="right")
+    ax.set_xticks(range(len(Y_LABEL)))
+    ax.set_ylim(0, 20)
+    ax.set_ylabel('D (10$^7$ nm$^2$/s)')
+
+    # Create a unique legend for each subplot.
+    handles, labels = ax.get_legend_handles_labels()
+    by_label = dict(zip(labels, handles))
+    mean_marker = plt.Line2D([], [], color='black', marker='^', linestyle='None', label='Mean (in silico)')
+    by_label['Mean (in silico)'] = mean_marker
+    # ax.legend(by_label.values(), by_label.keys())
 
 
-            # Read data from each file
-            for filename in filenames:
-                if os.path.isfile(filename):
-                    tau, msd = parse_file(filename)
-                    if time is None:
-                        time = tau  # Set the time array from the first file
-                    if len(time) == len(msd):
-                        msd_data.append(msd)  # Append only if lengths match
-                    else:
-                        print(f"Warning: Length mismatch in file {filename} (time: {len(time)}, msd: {len(msd)})")
-
-            # Convert lists to numpy arrays for easier manipulation
-            time = np.array(time)
-            msd_data = np.array(msd_data)
-
-            # Select the data points between 200000 and 400000 picoseconds
-            start_time = 2000
-            end_time = 4000
-            time_mask = (time >= start_time) & (time <= end_time)
-
-            # Initialize list to hold the slopes from the linear fits
-            slopes = []
-
-            # Perform linear fit for each dataset
-            for msd in msd_data:
-                slope, intercept, r_value, p_value, std_err = linregress(time[time_mask], msd[time_mask])
-                slopes.append(slope)
-
-            # Convert slopes to diffusion coefficients in 1e-5 cm^2/s
-            diffusion_coefficients = [slope * 1e2 for slope in slopes]
-
-            # Store results for plotting
-            replica_names.append(folder_name)
-            all_diffusion_coefficients.extend(diffusion_coefficients)
-
-    average_coeffs = np.mean(all_diffusion_coefficients)
-    std_dev_coeffs = np.std(all_diffusion_coefficients)
-
-    all_across_FFs.append(all_diffusion_coefficients)
-    averages_across_FFs.append(average_coeffs)
-    std_devs_across_FFs.append(std_dev_coeffs)
-
-# Calculate overall range of all diffusion coefficients
-all_diffusion_coefficients_combined = np.concatenate(all_across_FFs)
-overall_range = (np.min(all_diffusion_coefficients_combined), np.max(all_diffusion_coefficients_combined))
-
-# Create the plot
-fig, ax = plt.subplots(figsize = (6,4))
-
-for i, folder in enumerate(all_across_FFs):
-    # Plot all diffusion coefficients at the same x-tick
-    ax.scatter([Y_LABEL[i]] * len(folder), folder, color=COLOURS[i], alpha=0.3, label=Y_LABEL[i])
-    # Plot black scatter dot for each folder's mean diffusion coefficient
-    ax.scatter(Y_LABEL[i], averages_across_FFs[i], color='black', marker='^')
-
-    print(Y_LABEL[i] + " Mean D_coeff:", averages_across_FFs[i])
-    print(f"{Y_LABEL[i]} Std Dev D_coeff: {std_devs_across_FFs[i]:.5f}")
-
-print(f"Overall Range of D_coeff: {overall_range[0]:.5f} to {overall_range[1]:.5f}")
-
-
-## Add Mean to Legend
-# access legend objects automatically created from data
-handles, labels = plt.gca().get_legend_handles_labels()
-# create manual symbols for legend
-line = plt.Line2D([0], [0], label='Mean', color='black', linestyle='',marker='^')
-
-# add manual symbols to auto legend
-handles.extend([line])
-plt.legend(handles=handles, loc='center left', bbox_to_anchor=(1, 0.5))
-
-
-plt.ylabel('D_RbsB (1e-5 cm^2/s)')                                      ##############################################
-plt.title('Diffusion coefficients (SpeA)')                              ##############################################
-plt.xticks(rotation=45)
-plt.ylim(0,0.10)
+# Adjust layout to prevent labels from overlapping.
 plt.tight_layout()
+output_filename = "RbsB_SpeA_FkpA_diff_coeff.png"
+plt.savefig(output_filename, dpi=600, bbox_inches='tight')
+
 plt.show()

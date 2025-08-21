@@ -198,7 +198,7 @@ def analyze_opening_angle(topology_file, xtc_file, primary_set, fallback_set):
 
 
 if __name__ == "__main__":
-    base_dir = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_AMBER/Take_7/"
+    base_dir = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_SIRAH/Take_2/"
 
     topology_file = os.path.join(base_dir, "md_0_1002ns.tpr")
 
@@ -216,7 +216,7 @@ if __name__ == "__main__":
         print("\nCould not generate plot due to errors in the analysis steps.")
     else:
         # --- CHANGE: Window size is now 5 for a 50ns average with ::100 sampling ---
-        window_size = 5
+        window_size = 1
         print(f"\nApplying a {window_size}-point (50 ns) running average to smooth data...")
 
         avg_distance_nm = running_average(distance_nm, window_size)
@@ -243,8 +243,8 @@ if __name__ == "__main__":
                  label="Ligand Distance (50ns avg)")
         ax1.tick_params(axis='y', labelcolor=color1, labelsize=28)
         ax1.tick_params(axis='x', labelsize=28)
-        ax1.set_ylim(0, 7)     #AMBER 7
-        # ax1.set_ylim(0, 5.5)     #SIRAH 3
+        # ax1.set_ylim(0, 7)     #AMBER 7
+        ax1.set_ylim(0, 5.5)     #SIRAH 3
         ax1.grid(True, linestyle='--', alpha=0.6)
 
         ax2 = ax1.twinx()
@@ -253,8 +253,8 @@ if __name__ == "__main__":
         # color2 = 'pink'  #SIRAH Take 6
         # color2 = 'orange'  #SIRAH Take 4
         # color2 = 'red'  #SIRAH Take 3
-        # color2 = 'C0'  #SIRAH Take 2
-        color2 = 'green'  #AMBER Take 7
+        color2 = 'C0'  #SIRAH Take 2
+        # color2 = 'green'  #AMBER Take 7
 
 
 

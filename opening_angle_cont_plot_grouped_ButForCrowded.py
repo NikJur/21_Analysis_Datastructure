@@ -23,10 +23,11 @@ Key Operations:
 """
 
 # --- Configuration ---
+# NOTE: Please update BASE_DIR to your actual data directory path.
 BASE_DIR = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/"
 FORCE_FIELD_CONFIG = {
     "20_AMBER": {"name": "AMBER", "col": 0},
-    "12_AA":    {"name": "CHARMM", "col": 1},
+    "12_AA": {"name": "CHARMM", "col": 1},
     "13_SIRAH": {"name": "SIRAH", "col": 2}
 }
 
@@ -36,7 +37,7 @@ XTC_FILE = "RbsB_backbone_fitted.xtc"
 PRIMARY_SET = [("LEU", 37, "CA"), ("ASP", 264, "CA"), ("GLN", 160, "CA")]
 FALLBACK_SET = [("LEU", 62, "CA"), ("ASP", 289, "CA"), ("GLN", 185, "CA")]
 TAKE_COUNT = 5
-AVG_WINDOW_US = 0.05 # The desired averaging window in microseconds (50 ns).
+AVG_WINDOW_US = 0.05  # The desired averaging window in microseconds (50 ns).
 
 
 def calculate_angle(atom1, atom2, atom3):
@@ -47,10 +48,12 @@ def calculate_angle(atom1, atom2, atom3):
     cos_theta = np.clip(cos_theta, -1.0, 1.0)
     return np.degrees(np.arccos(cos_theta))
 
+
 def running_average(data, window_size):
     """Calculates a running average of 1D data."""
     if window_size <= 1: return data
-    return np.convolve(data, np.ones(window_size)/window_size, mode='valid')
+    return np.convolve(data, np.ones(window_size) / window_size, mode='valid')
+
 
 def process_simulation(directory, pdb_file, xtc_file, primary_set, fallback_set):
     """Processes a single simulation trajectory to calculate opening angles."""
@@ -60,14 +63,20 @@ def process_simulation(directory, pdb_file, xtc_file, primary_set, fallback_set)
         u = mda.Universe(pdb_path, xtc_path)
         protein = u.select_atoms("protein")
         try:
-            atom1 = protein.select_atoms(f"resname {primary_set[0][0]} and resid {primary_set[0][1]} and name {primary_set[0][2]}")[0]
-            atom2 = protein.select_atoms(f"resname {primary_set[1][0]} and resid {primary_set[1][1]} and name {primary_set[1][2]}")[0]
-            atom3 = protein.select_atoms(f"resname {primary_set[2][0]} and resid {primary_set[2][1]} and name {primary_set[2][2]}")[0]
+            atom1 = protein.select_atoms(
+                f"resname {primary_set[0][0]} and resid {primary_set[0][1]} and name {primary_set[0][2]}")[0]
+            atom2 = protein.select_atoms(
+                f"resname {primary_set[1][0]} and resid {primary_set[1][1]} and name {primary_set[1][2]}")[0]
+            atom3 = protein.select_atoms(
+                f"resname {primary_set[2][0]} and resid {primary_set[2][1]} and name {primary_set[2][2]}")[0]
         except IndexError:
             print(f"  -> Primary atom set not found. Trying fallback.")
-            atom1 = protein.select_atoms(f"resname {fallback_set[0][0]} and resid {fallback_set[0][1]} and name {fallback_set[0][2]}")[0]
-            atom2 = protein.select_atoms(f"resname {fallback_set[1][0]} and resid {fallback_set[1][1]} and name {fallback_set[1][2]}")[0]
-            atom3 = protein.select_atoms(f"resname {fallback_set[2][0]} and resid {fallback_set[2][1]} and name {fallback_set[2][2]}")[0]
+            atom1 = protein.select_atoms(
+                f"resname {fallback_set[0][0]} and resid {fallback_set[0][1]} and name {fallback_set[0][2]}")[0]
+            atom2 = protein.select_atoms(
+                f"resname {fallback_set[1][0]} and resid {fallback_set[1][1]} and name {fallback_set[1][2]}")[0]
+            atom3 = protein.select_atoms(
+                f"resname {fallback_set[2][0]} and resid {fallback_set[2][1]} and name {fallback_set[2][2]}")[0]
 
         # Convert time from picoseconds to microseconds
         times = [ts.time / 1_000_000 for ts in u.trajectory]
@@ -77,16 +86,19 @@ def process_simulation(directory, pdb_file, xtc_file, primary_set, fallback_set)
         print(f"  -> ERROR processing files in {directory}: {e}")
         return None, None
 
+
 def plot_collage(all_results, window_size_frames):
     """Generates and saves the 1x3 collage plot."""
-    fig, axes = plt.subplots(1, 3, figsize=(24, 7), sharey=True)
+    # Set sharey=False to ensure all plots get y-axis numbers.
+    # Adjusted figsize to better accommodate the repeated y-axis labels.
+    fig, axes = plt.subplots(1, 3, figsize=(18, 3), sharey=False)
     axes = axes.flatten()
 
     reference_lines = [
-        (113.05, 'purple', "1BA2_A (Open)"),
-        (99.98, 'green', "1BA2_B"),
-        (94.04, 'orange', "1URP"),
-        (66.44, 'red', "2DRI (Closed)")
+        (113.05, 'purple'),
+        (99.98, 'green'),
+        (94.04, 'orange'),
+        (66.44, 'red')
     ]
     col_order = ["AMBER", "CHARMM", "SIRAH"]
 
@@ -103,7 +115,7 @@ def plot_collage(all_results, window_size_frames):
         for take, (times, angles) in all_takes_data.items():
             running_avg = running_average(angles, window_size_frames)
             current_times = times[:len(running_avg)]
-            ax.plot(current_times, running_avg, label=take, alpha=0.5, linewidth=1.5)
+            ax.plot(current_times, running_avg, linewidth=1.5)
             all_avg_angles.append(running_avg)
             if avg_times is None:
                 avg_times = current_times
@@ -117,30 +129,33 @@ def plot_collage(all_results, window_size_frames):
             mean_curve = np.mean(all_avg_angles, axis=0)
             std_curve = np.std(all_avg_angles, axis=0)
 
-            # Draw the standard deviation envelope without the mean line
-            ax.fill_between(avg_times, mean_curve - std_curve, mean_curve + std_curve, color='gray', alpha=0.4, label='Std. Dev.')
+            ax.fill_between(avg_times, mean_curve - std_curve, mean_curve + std_curve, color='gray', alpha=0.3)
 
-        for ref_angle, color, label in reference_lines:
-            ax.axhline(ref_angle, color=color, linestyle="--", linewidth=2.0, label=label)
+        for ref_angle, color in reference_lines:
+            ax.axhline(ref_angle, color=color, linestyle="--", linewidth=1.5)
 
         ax.set_ylim(55, 125)
-        ax.set_xlabel("Time (µs)", fontsize=14)
-        ax.set_title(f"RbsB Opening Angle ({field})", fontsize=16)
-        ax.tick_params(axis='both', which='major', labelsize=12)
-        ax.grid(True, linestyle='--', alpha=0.6)
+        ax.set_xlim(0.0, 1.0)
+        ax.set_xlabel("Time (µs)", fontsize=18)
+        # Set the y-axis label for every subplot
+        ax.set_ylabel("Opening Angle (°)", fontsize=18)
+        ax.tick_params(axis='both', which='major', labelsize=14)
+        ax.grid(True, linestyle='-', alpha=0.7)
+        ax.set_box_aspect(1 / 1.5)
 
-    axes[0].set_ylabel("Opening Angle (°)", fontsize=14)
-
-    # Create a consolidated legend
-    handles, labels = axes[0].get_legend_handles_labels()
-    # Manually re-order if necessary, or create a custom legend order
-    fig.legend(handles, labels, loc='upper right', fontsize=12)
-    plt.tight_layout(rect=[0, 0, 0.88, 1]) # Adjust rect to make space for the legend
+    plt.tight_layout()
 
     output_filename = "RbsB_Opening_Angle_Collage_Averaged.png"
     plt.savefig(output_filename, dpi=600)
+
+    # Show the plot in a window after saving
+    plt.show()
+
+    # Close the plot object to free up memory
     plt.close()
+
     print(f"\nCollage plot saved as {output_filename}")
+
 
 def main():
     """Main function to drive data processing and plotting."""
@@ -188,6 +203,7 @@ def main():
         window_size_frames = 50
 
     plot_collage(all_results, window_size_frames)
+
 
 if __name__ == "__main__":
     main()

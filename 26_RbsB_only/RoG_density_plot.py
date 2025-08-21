@@ -15,7 +15,7 @@ It performs the following key operations:
 4.  Generates a second set of plots where densities for different force fields
     are overlaid on a single subplot for each protein, allowing for easy comparison
     of force field effects, saved as 'RoG_combined_rows_plot.png'.
-5.  Specifically analyzes the '2DRI_withRibose' protein simulated with the 'AMBER'
+5.  Specifically analyses the '2DRI_withRibose' protein simulated with the 'AMBER'
     force field from a designated 'Take_7' simulation run. It splits this data
     into the last 200 ns and the preceding simulation time, plotting their
     respective RoG densities to assess simulation stability and convergence.

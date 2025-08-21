@@ -61,7 +61,7 @@ def plot_rmsd_group(ax, folder_data):
     # Add dashed horizontal lines at X-ray structure values
     ax.axhline(0.6137, color='purple', linestyle='--')
     ax.axhline(0.4827, color='green', linestyle='--')
-    ax.axhline(0.4053, color='yellow', linestyle='--')
+    ax.axhline(0.4053, color='orange', linestyle='--')
     ax.axhline(0.0676, color='red', linestyle='--')
 
     ax.set_xlabel('Time (µs)', fontsize=14)

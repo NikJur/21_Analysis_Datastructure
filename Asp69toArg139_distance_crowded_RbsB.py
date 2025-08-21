@@ -135,7 +135,7 @@ def plot_results(times, distances):
     ax.tick_params(axis='both', which='major', labelsize=14)
 
     # Save the figure to a file
-    plt.savefig(OUTPUT_PLOT_FILE, dpi=300, bbox_inches='tight')
+    plt.savefig(OUTPUT_PLOT_FILE, dpi=600, bbox_inches='tight')
     print(f"\nPlot saved to '{OUTPUT_PLOT_FILE}'")
 
     # --- UPDATED --- Added show() to display the plot in an interactive session

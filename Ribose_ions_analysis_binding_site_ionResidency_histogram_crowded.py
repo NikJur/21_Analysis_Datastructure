@@ -158,17 +158,19 @@ def analyze_ion_residency(topology_file, trajectory_file, binding_site_atoms, st
     print(f"\nFull residency times saved to: {output_csv}")
 
     # --- Plotting ---
-    plt.figure(figsize=(8, 6))
+    plt.figure(figsize=(6, 6))
     plt.hist(df["Max_Residency_Time_us"], bins=50, color='coral', edgecolor='black')
-    plt.xlabel("Max. Contiguous Residency Time (µs)", fontsize=16)
-    plt.ylabel("Number of Ions", fontsize=16)
-    plt.title("Ion Residency Time Distribution", fontsize=18)
-    plt.tick_params(axis='both', which='major', labelsize=12)
+    plt.xlabel("Max. Contiguous Residency Time (µs)", fontsize=22)
+    plt.ylabel("Number of Ions", fontsize=22)
+    plt.xlim(0.0,0.5)
+    plt.ylim(0,10)
+    # plt.title("Ion Residency Time Distribution", fontsize=22)
+    plt.tick_params(axis='both', which='major', labelsize=22)
     plt.grid(True, linestyle='--', alpha=0.6)
     plt.tight_layout()
 
     output_plot = "ion_residency_histogram_crowded.png"
-    plt.savefig(output_plot, dpi=300)
+    plt.savefig(output_plot, dpi=600)
     print(f"Plot saved to: {output_plot}")
     plt.show()
 
