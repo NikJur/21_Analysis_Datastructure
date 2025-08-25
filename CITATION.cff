@@ -1,0 +1,18 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: Custom Analysis Tools
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - family-names: Juraschko
+    given-names: Nikolai
+    email: nikolai.juraschko@rfi.ac.uk
+    affiliation: Oxford University & The Rosalind Franklin Institute
+repository-code: 'https://github.com/NikJur/21_Analysis_Datastructure'
+abstract: Repository of custom analysis scripts.
+license: MIT
+date-released: '2025-10-01'
