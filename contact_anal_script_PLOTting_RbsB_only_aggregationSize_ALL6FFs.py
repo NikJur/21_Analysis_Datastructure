@@ -20,7 +20,7 @@ folder_paths = [
 y_labels = ["AMBER", "CHARMM", "SIRAH hybrid", "Martini 3", "Martini 2", "Martini 2 PW"]
 
 # The specific protein you want to plot
-PROTEIN_TO_PLOT = "RbsB"
+PROTEIN_TO_PLOT = "FkpA"
 
 # Set the total simulation time for one replica in microseconds (µs).
 # Adjust this value if your simulation time is different.
@@ -138,6 +138,8 @@ def plot_protein_contacts():
 
         # Set y-axis limits
         ax.set_ylim(0, 8)
+        if PROTEIN_TO_PLOT=="SpeA" or "FkpA":
+            ax.set_ylim(0,10)
 
         # Set x-axis limits to give some padding
         ax.set_xlim(-0.05, TOTAL_SIMULATION_TIME_US + 0.05)
@@ -145,6 +147,8 @@ def plot_protein_contacts():
         # Set specific ticks for x and y axes
         ax.set_xticks(np.arange(0, TOTAL_SIMULATION_TIME_US + 0.1, 0.2))
         ax.set_yticks(np.arange(0, 9, 1))
+        if PROTEIN_TO_PLOT=="SpeA" or "FkpA":
+            ax.set_yticks(np.arange(0, 11, 1))
 
     # --- Final Figure Customization ---
     # Adjust layout to prevent labels from overlapping
@@ -152,7 +156,7 @@ def plot_protein_contacts():
 
     # --- Save and Show Plot ---
     # Save the plot as a PNG file
-    output_filename = "RbsB_contacts_plot_6FFs.png"
+    output_filename = f"{PROTEIN_TO_PLOT}_contacts_plot_6FFs.png"
     plt.savefig(output_filename, format="png", bbox_inches='tight')
     print(f"Plot saved to {output_filename}")
 
