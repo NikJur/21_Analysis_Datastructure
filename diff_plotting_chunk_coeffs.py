@@ -23,7 +23,7 @@ folder_paths = [
 ]
 
 # Labels and colors for the plot, corresponding to the folder_paths list.
-Y_LABEL = ["AMBER", "CHARMM", "SIRAH", "M3", "M2", "M2 (PW)"]
+Y_LABEL = ["AMBER", "CHARMM", "SIRAH hybrid", "M3", "M2", "M2PW"]
 COLOURS = ['olive', 'cyan', 'brown', 'magenta', 'orange', 'blue']
 
 
@@ -137,7 +137,7 @@ for ax, (protein_name, column_idx) in zip(axes, PROTEINS_TO_ANALYZE.items()):
         ax.scatter(Y_LABEL[i], averages_across_FFs[i], color='black', marker='^', zorder=3)
 
     # --- SUBPLOT-SPECIFIC ADJUSTMENTS ---
-    # ax.set_title(protein_name)
+    ax.set_title(protein_name)
     ax.set_xticklabels(Y_LABEL, rotation=45, ha="right")
     ax.set_xticks(range(len(Y_LABEL)))
     ax.set_ylim(0, 20)
