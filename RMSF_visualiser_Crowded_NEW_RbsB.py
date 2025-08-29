@@ -18,7 +18,7 @@ def plot_average_rmsf_across_all_from_csv(csv_file):
     Args:
         csv_file (str): The file path for the input CSV file.
     """
-    y_label = ["Experimental", "AMBER", "CHARMM", "SIRAH hybrid", "M3", "M2", "M2 (PW)"]
+    y_label = ["Experimental", "AMBER", "CHARMM", "SIRAH hybrid", "M3", "M2", "M2PW"]
     # Read CSV file into a pandas DataFrame
     df = pd.read_csv(csv_file)
     num_columns = int(df.shape[1])

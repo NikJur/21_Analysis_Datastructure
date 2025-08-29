@@ -14,7 +14,7 @@ folder_paths = [
 ]
 
 # Labels and colors for the plot, corresponding to the folder_paths list.
-Y_LABEL = ["AMBER", "CHARMM", "SIRAH hybrid", "M3", "M2", "M2 (PW)"]
+Y_LABEL = ["AMBER", "CHARMM", "SIRAH hybrid", "M3", "M2", "M2PW"]
 COLOURS = ['olive', 'cyan', 'brown', 'magenta', 'orange', 'blue']
 
 # Initialize lists to store aggregated results from all force fields.
@@ -134,9 +134,9 @@ ax.axhline(y=ecotin_exp_mean, color='lime', linestyle='--', linewidth=2, zorder=
 ax.axhspan(ecotin_exp_mean - ecotin_exp_std, ecotin_exp_mean + ecotin_exp_std, color='green', alpha=0.2, zorder=0)
 
 # Plot the GFP mean experimental value as a horizontal dotted line
-ax.axhline(y=gfp_exp_mean, color='magenta', linestyle=':', linewidth=2, zorder=1)
+ax.axhline(y=gfp_exp_mean, color='darkviolet', linestyle=':', linewidth=2, zorder=1)
 # Plot the GFP standard deviation as a shaded region
-ax.axhspan(gfp_exp_mean - gfp_exp_std, gfp_exp_mean + gfp_exp_std, color='magenta', alpha=0.2, zorder=0)
+ax.axhspan(gfp_exp_mean - gfp_exp_std, gfp_exp_mean + gfp_exp_std, color='darkviolet', alpha=0.2, zorder=0)
 
 # Loop through the results for each force field to plot the data.
 for i, folder_data in enumerate(all_across_FFs):
@@ -156,7 +156,7 @@ handles, labels = ax.get_legend_handles_labels()
 # Create manual handles for the markers/lines not automatically labeled
 mean_marker = plt.Line2D([], [], color='black', marker='^', linestyle='None', label='Mean (in silico)')
 ecotin_exp_line = plt.Line2D([], [], color='lime', linestyle='--', label='periplasmic GFP (in vivo)')
-gfp_exp_line = plt.Line2D([], [], color='magenta', linestyle=':', label='cytoplasmic GFP (in vivo)')
+gfp_exp_line = plt.Line2D([], [], color='darkviolet', linestyle=':', label='cytoplasmic GFP (in vivo)')
 # Add the manual handles
 handles.extend([mean_marker, ecotin_exp_line, gfp_exp_line])
 # Create the legend
@@ -164,8 +164,8 @@ ax.legend(handles=handles, loc='center left', bbox_to_anchor=(1, 0.5))
 
 # Set plot titles and labels.
 plt.ylabel('D (10^7 nm^2/s)')
-plt.title('Diffusion Coefficients of Ecotin')
-plt.xticks(rotation=45)
+plt.title('Ecotin')
+plt.xticks(rotation=45, ha="right")
 plt.ylim(0, 20)
 # Adjust layout to make space for the legend on the right
 plt.tight_layout(rect=[0, 0, 0.85, 1])

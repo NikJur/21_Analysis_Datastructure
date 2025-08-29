@@ -12,7 +12,7 @@ simulations across six different force fields using a hybrid approach.
 
 # --- Configuration ---
 BASE_DIR = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/"
-PROTEIN_NAME = "SpeA"  # Define the protein you want to analyze
+PROTEIN_NAME = "FkpA"  # Define the protein you want to analyze
 
 FORCE_FIELD_CONFIG = {
     # All-Atom Force Fields
