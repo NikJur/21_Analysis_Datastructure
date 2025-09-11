@@ -158,18 +158,94 @@ for i, ff in enumerate(Y_LABEL):
         print("  No data available.")
         continue
 
-    # Means ± SD
     def fmt(m, s): return "NA" if np.isnan(m) else f"{m:.4f} ± {s:.4f}"
     print(f"  RbsB : {fmt(rbsb_m, rbsb_s)}")
     print(f"  SpeA : {fmt(spea_m, spea_s)}")
     print(f"  FkpA : {fmt(fkpa_m, fkpa_s)}")
 
-    # Ratios (scaling factors)
     def fmt_ratio(x): return "NA" if np.isnan(x) else f"{x:.2f}"
     print("  Scaling factors:")
     print(f"    FkpA / SpeA = {fmt_ratio(fkp_over_spea)}")
     print(f"    RbsB / SpeA = {fmt_ratio(rbs_over_spea)}")
     print(f"    RbsB / FkpA = {fmt_ratio(rbs_over_fkp)}")
+
+# --- RANKING (LOWEST → HIGHEST) PER PROTEIN ---
+def rank_labels_by_values(labels, values, tie_tol=1e-6):
+    """Return a list of strings with ties merged using '=' and order arrows '<'."""
+    # Filter out NaNs, keep pairs
+    pairs = [(lab, val) for lab, val in zip(labels, values) if not np.isnan(val)]
+    if not pairs:
+        return "No data available."
+
+    # Sort by value ascending
+    pairs.sort(key=lambda x: x[1])
+
+    # Build with tie handling
+    out = []
+    current_group = [pairs[0][0]]
+    current_val = pairs[0][1]
+
+    for lab, val in pairs[1:]:
+        if np.isclose(val, current_val, rtol=0, atol=tie_tol):
+            current_group.append(lab)
+        else:
+            out.append(" = ".join(current_group))
+            out.append("<")
+            current_group = [lab]
+            current_val = val
+    out.append(" = ".join(current_group))
+    return " ".join(out)
+
+print("\n=== Force field ranking (lowest → highest) ===")
+sirah_lowest_flags = []
+avg_ranks_per_ff = {ff: [] for ff in Y_LABEL}
+
+for protein in ["RbsB", "SpeA", "FkpA"]:
+    vals = protein_means[protein]
+    line = rank_labels_by_values(Y_LABEL, vals, tie_tol=1e-6)
+    print(f"{protein:>5}: {line}")
+
+    # Consistency check: is SIRAH hybrid lowest (allowing for ties within tolerance)?
+    if np.isnan(vals).all():
+        sirah_lowest_flags.append(False)
+    else:
+        min_val = np.nanmin(vals)
+        sirah_is_lowest = np.isclose(vals[Y_LABEL.index("SIRAH hybrid")], min_val, atol=1e-6, rtol=0)
+        sirah_lowest_flags.append(bool(sirah_is_lowest))
+
+    # Average rank per FF (1 = lowest). Handle ties by assigning the average of tied ranks.
+    # Compute ranks with tie handling
+    finite_mask = ~np.isnan(vals)
+    finite_vals = vals[finite_mask]
+    finite_labels = np.array(Y_LABEL)[finite_mask]
+    if finite_vals.size:
+        order = np.argsort(finite_vals)
+        sorted_vals = finite_vals[order]
+        sorted_labels = finite_labels[order]
+
+        ranks = np.zeros_like(sorted_vals, dtype=float)
+        start = 0
+        while start < len(sorted_vals):
+            end = start + 1
+            while end < len(sorted_vals) and np.isclose(sorted_vals[end], sorted_vals[start], atol=1e-6, rtol=0):
+                end += 1
+            avg_rank = (start + 1 + end) / 2.0  # average of 1-based ranks in the tie group
+            ranks[start:end] = avg_rank
+            start = end
+
+        for lab, rk in zip(sorted_labels, ranks):
+            avg_ranks_per_ff[lab].append(rk)
+
+# Quick summary about SIRAH consistency and average ranks
+all_sirah_lowest = all(sirah_lowest_flags)
+print("\n--- Summary ---")
+print(f"SIRAH hybrid lowest for all three proteins: {'Yes' if all_sirah_lowest else 'No'}")
+print("Average rank across proteins (1 = lowest):")
+for ff in Y_LABEL:
+    if avg_ranks_per_ff[ff]:
+        print(f"  {ff:12}: {np.mean(avg_ranks_per_ff[ff]):.2f}")
+    else:
+        print(f"  {ff:12}: NA")
 
 # --- SAVE PLOT ---
 plt.tight_layout()
