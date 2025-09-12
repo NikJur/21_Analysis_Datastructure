@@ -119,11 +119,11 @@ fig, ax = plt.subplots(figsize=(6, 4))
 # Conversion factor = 10^6 / 10^7 = 0.1
 conversion_factor = 0.1
 
-# Ecotin experimental value: 2.6 ± 1.2 μm^2/s
+# GFP experimental value: 2.6 ± 1.2 μm^2/s (periplasmic)
 ecotin_exp_mean = 2.6 * conversion_factor
 ecotin_exp_std = 1.2 * conversion_factor
 
-# GFP experimental value: 7.7 ± 2.5 μm^2/s
+# GFP experimental value: 7.7 ± 2.5 μm^2/s (cytoplasmic)
 gfp_exp_mean = 7.7 * conversion_factor
 gfp_exp_std = 2.5 * conversion_factor
 
