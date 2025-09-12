@@ -163,7 +163,7 @@ handles.extend([mean_marker, ecotin_exp_line, gfp_exp_line])
 ax.legend(handles=handles, loc='center left', bbox_to_anchor=(1, 0.5))
 
 # Set plot titles and labels.
-plt.ylabel('D (10^7 nm^2/s)')
+plt.ylabel('D ($1 \\times 10^7$ nm$^2$/s)')
 plt.title('Ecotin')
 plt.xticks(rotation=45, ha="right")
 plt.ylim(0, 20)
