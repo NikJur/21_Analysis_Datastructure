@@ -66,27 +66,50 @@ def plot_interaction_duration(folder_paths, y_label):
     plt.show()
     return None
 
-def plot_all_interactions_numbers(folder_paths, y_label, colours):
+
+# Color palette for use in plotting functions.
+COLORS = {
+    'AMBER': 'olive',
+    'CHARMM': 'cyan',
+    'SIRAH': 'brown',  # Corrected key
+    'M3': 'magenta',
+    'M2': 'orange',
+    'M2 (PW)': 'blue'
+}
+
+
+def plot_all_interactions_numbers(folder_paths, y_label):
+    """
+    Processes and plots the total number of protein-protein interactions over time from simulation data.
+
+    This function iterates through specified folders, each containing simulation trajectory data
+    stored in sparse .npz format. For each folder, it calculates the average number of
+    pairwise protein interactions per frame across all simulation runs. It then plots these
+    time series on a single graph, calculates, and prints the mean and standard deviation for each.
+
+    Args:
+        folder_paths (list): A list of string paths to the directories containing the .npz files.
+        y_label (list): A list of strings used as labels for each corresponding data series in the plot legend.
+                        These labels must be keys in the global COLORS dictionary.
+
+    Returns:
+        None: The function generates and displays a matplotlib plot and does not return any value.
+    """
     plt.figure(figsize=(6, 4))
 
     for folder in range(len(folder_paths)):
-        dir = folder_paths[folder]
+        dir_path = folder_paths[folder]
 
         i = 0
-        # Loop over files in the directory
-        for file in os.listdir(dir):
+        for file in os.listdir(dir_path):
             if file.endswith(".npz"):
-                # Load matrix from sparse format
-                sparse_arr_num_neighbours = sparse.load_npz(os.path.join(dir, file))
+                file_path = os.path.join(dir_path, file)
+                sparse_arr_num_neighbours = sparse.load_npz(file_path)
                 np_num_neighbours = sparse_arr_num_neighbours.todense()
 
-                # Binarise matrix (it has number contacts per atom originally)
                 binary_matrix = np.sign(np_num_neighbours)
-
-                # Sum along the second dimension (axis=1) to get the number of contacts per protein per frame
-                # then sum long the first dimension (axis=0) and then divide by two to get all protein interactions (pairwise) but don't count them twice
                 contacts_per_frame_prelim = np.sum(binary_matrix, axis=1)
-                contacts_per_frame = np.sum(contacts_per_frame_prelim, axis=0)/2
+                contacts_per_frame = np.sum(contacts_per_frame_prelim, axis=0) / 2
 
                 if i == 0:
                     contacts_per_frame_across_takes = contacts_per_frame
@@ -94,30 +117,39 @@ def plot_all_interactions_numbers(folder_paths, y_label, colours):
                     contacts_per_frame_across_takes += contacts_per_frame
                 i += 1
 
-        # Count the number of .npz files
-        num_npz_files = sum(1 for file in os.listdir(dir) if file.endswith(".npz"))
-
-        # Average the contacts_per_frame_all_takes by the number of npz files
+        num_npz_files = sum(1 for file in os.listdir(dir_path) if file.endswith(".npz"))
         average_contacts_per_frame = contacts_per_frame_across_takes / num_npz_files
 
-        # Calculate mean and standard deviation over all frames
         mean_contacts = np.mean(average_contacts_per_frame)
         std_contacts = np.std(average_contacts_per_frame)
 
         print(f'Mean contacts for {y_label[folder]}: {mean_contacts:.2f}')
         print(f'SD contacts for {y_label[folder]}: {std_contacts:.2f}')
 
-        # Determine line style for the curves
+        # --- MODIFICATION START ---
+
+        # 1. Create a time array based on the number of frames.
+        num_frames = len(average_contacts_per_frame)
+
+        # 2. Convert time from nanoseconds to microseconds (1 µs = 1000 ns).
+        time_microseconds = np.arange(num_frames) / 1000.0
+
         linestyle = '-' if folder < 3 else '--'
 
-        plt.plot(average_contacts_per_frame, label=y_label[folder], color=colours[folder], linestyle=linestyle)
+        # 3. Plot the interaction data against the new time axis in microseconds.
+        plt.plot(time_microseconds, average_contacts_per_frame, label=y_label[folder], color=COLORS[y_label[folder]],
+                 linestyle=linestyle)
 
-    plt.xlabel('Time (ns)')
-    plt.ylabel('Number of Interactions')
-    plt.title('Count of all Protein Interactions')
+        # --- MODIFICATION END ---
+
+    # 4. Update the x-axis label to reflect the new units.
+    plt.xlabel('Time ($\\mu$s)')
+    plt.ylabel('Number of Protein Interactions')
+    # plt.title('Count of all Protein Interactions')
     plt.grid(True)
-    plt.legend(ncol=2)
+    # plt.legend(ncol=2)
     plt.show()
+
     return None
 
 
@@ -329,6 +361,6 @@ def most_popular_protein_pair_interactions_by_interactionduration(folder_paths, 
 
 if __name__ == "__main__":
     # plot_interaction_duration(folder_paths, y_label)
-    # plot_all_interactions_numbers(folder_paths, y_label, colours)
+    plot_all_interactions_numbers(folder_paths, y_label)
     # Total_number_of_nanoseconds_spent_interacting(folder_paths, y_label, colors=colours)
-    most_popular_protein_pair_interactions_by_interactionduration(folder_paths,10, y_label, colours)
+    # most_popular_protein_pair_interactions_by_interactionduration(folder_paths,10, y_label, colours)
