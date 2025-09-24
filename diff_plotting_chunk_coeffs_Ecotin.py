@@ -119,11 +119,11 @@ fig, ax = plt.subplots(figsize=(6, 4))
 # Conversion factor = 10^6 / 10^7 = 0.1
 conversion_factor = 0.1
 
-# Ecotin experimental value: 2.6 ± 1.2 μm^2/s
+# GFP experimental value: 2.6 ± 1.2 μm^2/s (periplasmic)
 ecotin_exp_mean = 2.6 * conversion_factor
 ecotin_exp_std = 1.2 * conversion_factor
 
-# GFP experimental value: 7.7 ± 2.5 μm^2/s
+# GFP experimental value: 7.7 ± 2.5 μm^2/s (cytoplasmic)
 gfp_exp_mean = 7.7 * conversion_factor
 gfp_exp_std = 2.5 * conversion_factor
 
@@ -163,7 +163,7 @@ handles.extend([mean_marker, ecotin_exp_line, gfp_exp_line])
 ax.legend(handles=handles, loc='center left', bbox_to_anchor=(1, 0.5))
 
 # Set plot titles and labels.
-plt.ylabel('D (10^7 nm^2/s)')
+plt.ylabel('D ($1 \\times 10^7$ nm$^2$/s)')
 plt.title('Ecotin')
 plt.xticks(rotation=45, ha="right")
 plt.ylim(0, 20)
