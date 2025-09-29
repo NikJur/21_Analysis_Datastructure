@@ -73,7 +73,7 @@ def plot_initial_distance_vs_interaction_prob(config):
     field data, was also generated. Points are not plotted if the sample size
     for a bin is below MIN_SAMPLE_SIZE.
     """
-    plt.figure(figsize=(7, 5), dpi=300)
+    plt.figure(figsize=(7, 5), dpi=600)
 
     all_ff_initial_distances = []
     all_ff_ever_interacted_flags = []
@@ -186,36 +186,41 @@ def plot_initial_distance_vs_interaction_prob(config):
         plt.plot(bin_centers, comb_probability, label='All Combined', color='black', linewidth=2.5, zorder=10)
 
     # --- Final Plot Configuration ---
-    plt.xlabel('Initial COM Distance at Frame 2 (nm)')
+    plt.xlabel('Initial COM Distance (nm)')
     plt.ylabel('Probability of Subsequent Interaction')
-    plt.title('Interaction Probability vs. Initial Distance (PBC Corrected)')
+    # plt.title('Interaction Probability vs. Initial Distance (PBC Corrected)')
     # Using the x-limits from your provided script
     plt.xlim(4.2, 14.6)
     plt.ylim(0, 1.05)
     plt.grid(True, linestyle='--', alpha=0.6)
-    plt.legend(title="Force Field")
     plt.tight_layout()
-    plt.savefig("Initial_Distance_vs_Interaction_Prob_PBC_Combined.png", dpi=300)
+    plt.savefig("Initial_Distance_vs_Interaction_Prob_PBC_Combined.png", dpi=600)
 
     # --- Histogram Plot ---
     if all_ff_initial_distances:
-        plt.figure(figsize=(7, 4), dpi=200)
+        plt.figure(figsize=(7, 4), dpi=600)
         plt.hist(all_ff_initial_distances, bins=bins, color='gray', edgecolor='black')
-        plt.title('Distribution of Initial Distances')
-        plt.xlabel('Initial COM Distance at Frame 2 (nm)')
+        # plt.title('Distribution of Initial Distances')
+        plt.xlabel('Initial COM Distance (nm)')
         plt.ylabel('Number of Protein Pairs (Frequency)')
         plt.yscale('log')
         plt.grid(True, linestyle='--', alpha=0.6)
+        plt.xlim(2.5, 17.5)
 
         # --- MODIFICATION: Add requested annotation lines ---
-        # Add a horizontal line at y=10
-        plt.axhline(y=10, color='red', linestyle='--', linewidth=2)
+        # Get the current x-axis limits to draw segmented lines
+        x_min, x_max = plt.xlim()
+
+        # Add a horizontal line at y=10, but only outside the range [4.2, 14.6]
+        plt.hlines(y=10, xmin=x_min, xmax=4.2, color='red', linestyle='--', linewidth=2)
+        plt.hlines(y=10, xmin=14.6, xmax=x_max, color='red', linestyle='--', linewidth=2)
+
         # Add vertical lines at x=4.2 and x=14.6
         plt.axvline(x=4.2, color='red', linestyle='--', linewidth=2)
         plt.axvline(x=14.6, color='red', linestyle='--', linewidth=2)
 
         plt.tight_layout()
-        plt.savefig("Initial_Distance_Distribution.png", dpi=300)
+        plt.savefig("Initial_Distance_Distribution.png", dpi=600)
 
     plt.show()
     return None
