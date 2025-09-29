@@ -35,7 +35,15 @@ def plot_diffusion_coefficients(csv_path):
     means_converted = means * conversion_factor
     stds_converted = stds * conversion_factor
 
-    # --- 3. Plotting ---
+    # --- 3. Print Summary Statistics ---
+    # The calculated mean and standard deviation for each force field were printed.
+    print("--- Diffusion Coefficients (D ± SD) ---")
+    for ff_name in means_converted.index:
+        print(f"{ff_name}: {means_converted[ff_name]:.2f} ± {stds_converted[ff_name]:.2f} (1 x 10^7 nm^2/s)")
+    print("-" * 39)
+
+
+    # --- 4. Plotting ---
 
     # A color mapping was created to associate each force field with its specific color.
     color_map = {
@@ -47,7 +55,10 @@ def plot_diffusion_coefficients(csv_path):
     legend_order = ['CHARMM', 'M2PW', 'SIRAH hybrid', 'AMBER', 'M3', 'M2']
 
     # The figure size for the plot was set.
-    plt.figure(figsize=(6, 5))
+    plt.figure(figsize=(4.5, 5))
+
+    plt.axhspan(230, 292, color='lime', alpha=0.3, label='Experimental')
+
 
     # A loop was used to plot each force field in the specified order.
     # This ensures the legend is generated in the correct sequence.
@@ -79,7 +90,7 @@ def plot_diffusion_coefficients(csv_path):
     # The plot was saved as a high-resolution PNG file.
     output_filename = 'diffusion_coefficients_water_plot.png'
     plt.savefig(output_filename, dpi=600, bbox_inches='tight')
-    print(f"Plot saved successfully as '{output_filename}'")
+    print(f"\nPlot saved successfully as '{output_filename}'")
 
     # The plot was displayed on the screen.
     plt.show()
