@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-This script performs a focused hydrogen bond analysis within a pre-defined
-protein binding site.
+This script performs a focused hydrogen bond analysis across multiple
+trajectories and multiple force field (FF) setups.
 
-It generates an overall occupancy table and a single, combined timeline plot
-that visualizes H-bond dynamics from multiple trajectories, with each
-trajectory color-coded for direct comparison.
+For each defined FF, it generates an overall occupancy table and a single,
+combined timeline plot that visualizes H-bond dynamics from all "Takes"
+for that FF.
 """
-
 import os
 from collections import Counter
 import MDAnalysis as mda
@@ -18,16 +17,35 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import yaml
 
-# --- Configuration: Main Analysis ---
-BASE_DIR = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/1_monomer/"
-force_field = "CHARMM"
-TAKE_FOLDERS = [f"Take_{i}" for i in range(1, 6)]
-PDB_FILENAME = "md_0_1002ns.pdb"
-XTC_FILENAME = "md_noWater_PBC_unwrapped_1000FRAMES.xtc"
-YAML_PATH = os.path.join(BASE_DIR, "protein_names.yaml")
-PROTEIN_OF_INTEREST = "RbsB"
+# --- Central Configuration ---
+# Define the setups for each force field to be analyzed.
+FF_CONFIGS = [
+    {
+        "name": "SIRAH",
+        "base_dir": "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/13_SIRAH/",
+        "pdb": "md_0_1Mu.pdb",
+        "xtc": "md_noWater_PBC_unwrapped_1000FRAMES.xtc",
+    },
+    {
+        "name": "AMBER",
+        "base_dir": "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/20_AMBER/",
+        "pdb": "md_0_1002ns.pdb",
+        "xtc": "md_noWater_PBC_unwrapped_1000FRAMES.xtc",
+    },
+    {
+        "name": "CHARMM",
+        "base_dir": "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/12_AA/1_monomer/",
+        "pdb": "md_0_1002ns.pdb",
+        "xtc": "md_noWater_PBC_unwrapped_1000FRAMES.xtc",
+    }
+]
 
-# --- Configuration: Binding Site Definition ---
+# Shared configuration for all analyses
+TAKE_FOLDERS = [f"Take_{i}" for i in range(1, 6)]
+PROTEIN_OF_INTEREST = "RbsB"
+TOP_N_BONDS_TO_PLOT = 15
+
+# --- Shared Configuration: Binding Site Definition ---
 REF_FOLDER_DIR = "/ceph/users/akv16273/34_Elcock_13abundant_inEColi/21_Analysis_Datastructure/26_RbsB_only/2DRI_withRibose_AMBER/Take_5/"
 REF_TOPOLOGY_PATH = os.path.join(REF_FOLDER_DIR, "md_0_1002ns.gro")
 REF_XTC_PATH = os.path.join(REF_FOLDER_DIR, "md_2_1002ns.xtc")
@@ -35,10 +53,8 @@ LIGAND_SELECTION = "resname 0RB or resname ROH or resname BRIBP"
 BINDING_SITE_CUTOFF_A = 4.0
 RESIDUE_ID_OFFSET = 25
 
-# --- Analysis Parameters ---
-TOP_N_BONDS_TO_PLOT = 15
-OUTPUT_PLOT_FILE = f"binding_site_hbond_timeline_{force_field}.png"
 
+# --- Helper Functions ---
 
 def define_binding_site_resids(ref_topo, ref_traj, ligand_sel, cutoff, offset):
     """Defines binding site from a reference simulation."""
@@ -51,12 +67,11 @@ def define_binding_site_resids(ref_topo, ref_traj, ligand_sel, cutoff, offset):
         return None
     ligand = ref_u.select_atoms(ligand_sel)
     if not ligand:
-        print(f"Error: No ligand found in reference using selection: '{ligand_sel}'")
+        print(f"Error: No ligand found: '{ligand_sel}'")
         return None
     ref_u.trajectory[0]
     site_atoms = ref_u.select_atoms(f"protein and around {cutoff} ({ligand_sel})")
     if not site_atoms:
-        print(f"Warning: No protein atoms found within {cutoff} Å of the ligand.")
         return None
     original_resids = np.unique(site_atoms.resids)
     shifted_resids = original_resids + offset
@@ -65,7 +80,7 @@ def define_binding_site_resids(ref_topo, ref_traj, ligand_sel, cutoff, offset):
 
 
 def get_chain_id_for_protein(yaml_path, protein_name):
-    """Reads a YAML file to find the chain ID for a given protein name."""
+    """Reads a YAML file to find the chain ID."""
     print("\n--- Looking up Chain ID ---")
     if not os.path.exists(yaml_path):
         print(f"ERROR: YAML file not found at '{os.path.abspath(yaml_path)}'")
@@ -75,7 +90,7 @@ def get_chain_id_for_protein(yaml_path, protein_name):
     name_to_chain = {name: chain for chain, name in data.get('chain_labels', {}).items()}
     chain_id = name_to_chain.get(protein_name)
     if not chain_id:
-        print(f"ERROR: Protein '{protein_name}' not found in '{yaml_path}'")
+        print(f"ERROR: Protein '{protein_name}' not found.")
         return None
     print(f"Found protein '{protein_name}' on chain '{chain_id}'.")
     return chain_id
@@ -97,19 +112,21 @@ def find_continuous_blocks(frames):
     return [(block[0], block[-1]) for block in frame_blocks if len(block) > 0]
 
 
-def analyze_and_summarize_hbonds(base_dir, take_folders, pdb, xtc, chain_id, site_resids, top_n):
+# --- Core Logic Functions ---
+
+def analyze_and_summarize_hbonds(config, chain_id, site_resids):
     """
-    First pass: find top H-bonds in the binding site, print summary, and return labels.
+    First pass: find top H-bonds for one FF, print summary, and return labels.
     """
-    print("\n--- First Pass: Identifying Top Binding Site Hydrogen Bonds ---")
+    base_dir, pdb, xtc, top_n = config['base_dir'], config['pdb'], config['xtc'], TOP_N_BONDS_TO_PLOT
+    print(f"\n--- First Pass: Identifying Top Bonds for {config['name']} ---")
     global_bond_counts = Counter()
     total_frames = 0
 
-    for take in take_folders:
+    for take in TAKE_FOLDERS:
         pdb_path = os.path.join(base_dir, take, pdb)
         xtc_path = os.path.join(base_dir, take, xtc)
         print(f"Scanning '{take}'...")
-
         if not all([os.path.exists(pdb_path), os.path.exists(xtc_path)]):
             continue
 
@@ -133,50 +150,38 @@ def analyze_and_summarize_hbonds(base_dir, take_folders, pdb, xtc, chain_id, sit
         return []
 
     print("\n--- Overall Binding Site Hydrogen Bond Occupancy ---")
-    print(f"Total frames analyzed: {total_frames}")
     df = pd.DataFrame(global_bond_counts.items(), columns=['label', 'count'])
     df['occupancy'] = df['count'] / total_frames
     summary_df = df.sort_values(by='occupancy', ascending=False).reset_index(drop=True)
 
-    print(f"\nTop {top_n} most persistent hydrogen bonds in binding site:")
-    print(summary_df.head(top_n).to_string(
-        index=False,
-        formatters={'occupancy': '{:.3f}'.format, 'count': '{:d}'.format}
-    ))
+    print(f"Top {top_n} bonds for {config['name']}:")
+    print(summary_df.head(top_n).to_string(index=False, formatters={'occupancy': '{:.3f}'.format}))
 
-    top_labels = list(summary_df['label'].head(top_n))
-    print(f"\nIdentified top {len(top_labels)} bonds for timeline plotting.")
-    return top_labels
+    return list(summary_df['label'].head(top_n))
 
 
-def plot_combined_timelines(all_plot_data, top_labels, take_folders):
+def plot_combined_timelines(all_plot_data, top_labels, ff_name):
     """
-    Generates a single, combined timeline plot for all trajectories.
+    Generates a single, combined timeline plot for one force field.
     """
-    print(f"\n--- Generating Combined Timeline Plot ---")
+    print(f"\n--- Generating Combined Plot for {ff_name} ---")
     fig, ax = plt.subplots(figsize=(15, 10))
 
-    # --- UPDATED --- Use the specified list of colors.
-    # This list must have the same number of colors as there are Take_Folders.
     color_list = ['blue', 'orange', 'green', 'red', 'purple']
-    color_map = {take: color for take, color in zip(take_folders, color_list)}
+    color_map = {take: color for take, color in zip(TAKE_FOLDERS, color_list)}
 
-    # Define vertical positions and offsets for bars
     y_positions = {label: i for i, label in enumerate(top_labels)}
-    num_takes = len(take_folders)
-    offsets = np.linspace(-0.3, 0.3, num_takes)
-    bar_height = 0.6 / num_takes
+    offsets = np.linspace(-0.3, 0.3, len(TAKE_FOLDERS))
+    bar_height = 0.6 / len(TAKE_FOLDERS)
 
-    # Plot the data for each take
-    for i, take in enumerate(take_folders):
+    for i, take in enumerate(TAKE_FOLDERS):
         if take in all_plot_data:
             for label, intervals in all_plot_data[take].items():
-                y_pos = y_positions[label]
-                ax.broken_barh(intervals, (y_pos + offsets[i], bar_height),
-                               facecolors=color_map[take])
+                if label in y_positions:
+                    y_pos = y_positions[label]
+                    ax.broken_barh(intervals, (y_pos + offsets[i], bar_height), facecolors=color_map[take])
 
-    # Create legend
-    legend_patches = [mpatches.Patch(color=color_map[take], label=take) for take in take_folders]
+    legend_patches = [mpatches.Patch(color=color_map[take], label=take) for take in TAKE_FOLDERS]
     ax.legend(handles=legend_patches, bbox_to_anchor=(1.01, 1), loc='upper left')
 
     ax.set_yticks(range(len(top_labels)))
@@ -184,43 +189,43 @@ def plot_combined_timelines(all_plot_data, top_labels, take_folders):
     ax.invert_yaxis()
     ax.set_xlabel("Time (ns)", fontsize=14)
     ax.set_ylabel("Hydrogen Bond", fontsize=14)
-    ax.set_title(f"Binding Site H-Bond Timelines - {force_field}", fontsize=16, fontweight='bold')
+    ax.set_title(f"Binding Site H-Bond Timelines - {ff_name}", fontsize=16, fontweight='bold')
     ax.grid(axis='x', linestyle='--', alpha=0.6)
 
-    fig.tight_layout(rect=[0, 0, 0.9, 1])  # Adjust layout to make space for legend
+    fig.tight_layout(rect=[0, 0, 0.9, 1])
 
-    plt.savefig(OUTPUT_PLOT_FILE, dpi=600)
-    print(f"Plot saved to '{OUTPUT_PLOT_FILE}'")
+    # --- UPDATED --- Save as PNG with DPI=600
+    output_file = f"bindingsite_hbond_timeline_{ff_name}.png"
+    plt.savefig(output_file, dpi=600)
+    print(f"Plot saved to '{output_file}'")
     plt.show()
 
 
-def main():
-    """Main orchestrator function."""
-    site_resids = define_binding_site_resids(
-        REF_TOPOLOGY_PATH, REF_XTC_PATH, LIGAND_SELECTION, BINDING_SITE_CUTOFF_A, RESIDUE_ID_OFFSET
-    )
-    if not site_resids:
-        print("Aborting: failed to define binding site.")
-        return
+# --- Main Workflow ---
 
-    chain_id = get_chain_id_for_protein(YAML_PATH, PROTEIN_OF_INTEREST)
+def run_analysis_for_ff(config, site_resids):
+    """
+    Executes the full analysis workflow for a single force field configuration.
+    """
+    print(f"\n{'=' * 70}\nRunning Analysis for Force Field: {config['name']}\n{'=' * 70}")
+
+    # --- UPDATED --- YAML path is now specific to each FF's base_dir
+    yaml_path = os.path.join(config['base_dir'], "protein_names.yaml")
+    chain_id = get_chain_id_for_protein(yaml_path, PROTEIN_OF_INTEREST)
     if not chain_id:
-        print("Aborting: chain ID lookup failed.")
+        print(f"Aborting analysis for {config['name']}: chain ID lookup failed.")
         return
 
-    top_labels = analyze_and_summarize_hbonds(
-        BASE_DIR, TAKE_FOLDERS, PDB_FILENAME, XTC_FILENAME, chain_id, site_resids, TOP_N_BONDS_TO_PLOT
-    )
+    top_labels = analyze_and_summarize_hbonds(config, chain_id, site_resids)
     if not top_labels:
-        print("Analysis failed: No binding site H-bonds found.")
+        print(f"Analysis failed for {config['name']}: No binding site H-bonds found.")
         return
 
-    # --- Second Pass: Data Collection for Plotting ---
-    print("\n--- Second Pass: Collecting Data for Combined Plot ---")
+    print(f"\n--- Second Pass: Collecting Data for {config['name']} ---")
     all_plot_data = {}
     for take in TAKE_FOLDERS:
-        pdb_path = os.path.join(BASE_DIR, take, PDB_FILENAME)
-        xtc_path = os.path.join(BASE_DIR, take, XTC_FILENAME)
+        pdb_path = os.path.join(config['base_dir'], take, config['pdb'])
+        xtc_path = os.path.join(config['base_dir'], take, config['xtc'])
         if not all([os.path.exists(pdb_path), os.path.exists(xtc_path)]):
             print(f"Skipping '{take}': PDB or XTC file is missing.")
             continue
@@ -238,11 +243,10 @@ def main():
         for bond in hba.results.hbonds:
             donor_atom = u.atoms[int(bond[1])]
             acceptor_atom = u.atoms[int(bond[3])]
-            if donor_atom.resid in site_resids and acceptor_atom.resid in site_resids:
-                records.append({
-                    'frame': bond[0],
-                    'label': get_bond_label(u, int(bond[1]), int(bond[3]))
-                })
+            if donor_atom.resid in site_resids:
+                label = get_bond_label(u, int(bond[1]), int(bond[3]))
+                if label in top_labels:
+                    records.append({'frame': bond[0], 'label': label})
 
         take_plot_data = {}
         if records:
@@ -256,12 +260,19 @@ def main():
                     take_plot_data[label] = intervals
         all_plot_data[take] = take_plot_data
 
-    # --- Final Step: Generate the single, combined plot ---
     if all_plot_data:
-        plot_combined_timelines(all_plot_data, top_labels, TAKE_FOLDERS)
-
-    print("\n--- Analysis Complete ---")
+        plot_combined_timelines(all_plot_data, top_labels, config['name'])
 
 
 if __name__ == "__main__":
-    main()
+    site_resids = define_binding_site_resids(
+        REF_TOPOLOGY_PATH, REF_XTC_PATH, LIGAND_SELECTION, BINDING_SITE_CUTOFF_A, RESIDUE_ID_OFFSET
+    )
+    if not site_resids:
+        print("Aborting: failed to define binding site.")
+    else:
+        # Loop through each FF configuration and run the full analysis
+        for ff_config in FF_CONFIGS:
+            run_analysis_for_ff(ff_config, site_resids)
+
+    print("\n--- All Analyses Complete ---")
