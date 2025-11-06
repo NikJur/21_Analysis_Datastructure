@@ -14,6 +14,16 @@ The scripts cover a wide range of custom MD analyses, including:
 * **System-Specific:** Scripts tailored for specific proteins (RbsB, FkpA, SpeA) and simulation conditions (crowded, different force fields).
 * **Utilities:** Trajectory processing (e.g., `Rid_the_water.py`), data aggregation, and plotting functions.
 etc etc
+
+---
+
+## 🌿 Branching Strategy
+
+This repository uses two primary branches:
+
+* **`master`**: This branch may contain tested or stable versions of the code.
+* **`VC_VM` (Version Control Virtual Machine)**: This is the main development branch. Most analyses were conducted using the scripts from this branch, as the work was performed on virtual machines. In some cases, working scripts might be on VC_VM but not master yet.
+
 ---
 
 ## ✍️ Note on Code Annotation
