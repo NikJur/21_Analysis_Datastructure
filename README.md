@@ -13,7 +13,7 @@ The scripts cover a wide range of custom MD analyses, including:
 * **Interactions & Environment:** Contact analysis, hydrogen bond analysis, water/ion residency, and diffusion calculations.
 * **System-Specific:** Scripts tailored for specific proteins (RbsB, FkpA, SpeA) and simulation conditions (crowded, different force fields).
 * **Utilities:** Trajectory processing (e.g., `Rid_the_water.py`), data aggregation, and plotting functions.
-* *  etc etc
+*  etc etc
 
 ---
 
