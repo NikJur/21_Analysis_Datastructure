@@ -1,10 +1,10 @@
-# 21_Analysis_Datastructure
+# Analysis_Datastructure
 
-This repository contains a collection of custom Python scripts developed for my thesis research. The primary focus is the analysis of molecular dynamics (MD) simulations.
+This repository contains a collection of custom (Python) scripts developed for this publication. The primary focus is the analysis of molecular dynamics (MD) simulations.
 
 ## Repository Content
 
-This repository is a working collection of analysis scripts. While many scripts are located in the root directory, some system-specific data and analyses are grouped into sub-directories (e.g., `26_RbsB_only`, `9_Martini3`, `PCA`).
+This repository is a collection of analysis scripts. While many scripts are located in the root directory, some system-specific data and analyses are grouped into sub-directories (e.g., `26_RbsB_only`, `9_Martini3`, `PCA`).
 
 The scripts cover a wide range of custom MD analyses, including:
 
@@ -17,14 +17,6 @@ The scripts cover a wide range of custom MD analyses, including:
 
 ---
 
-## 🌿 Branching Strategy
-
-This repository uses two primary branches:
-
-* **`master`**: This branch may contain tested or stable versions of the code.
-* **`VC_VM` (Version Control Virtual Machine)**: This is the main development branch. Most analyses were conducted using the scripts from this branch, as the work was performed on virtual machines. In some cases, working scripts might be on VC_VM but not master yet.
-
----
 
 ## ✍️ Note on Code Annotation
 
